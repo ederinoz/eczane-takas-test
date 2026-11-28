@@ -1,0 +1,24 @@
+[
+  {
+    "id": "admin-1",
+    "email": "soguksuecz@gmail.com",
+    "passwordHash": "51a413f4345fe42ab1c28483c0a19c0ff7b04d23651871527be250933dcd27ed",
+    "pharmacyName": "Soğuksu Eczanesi (Admin)",
+    "gln": "8680001105274",
+    "role": "admin",
+    "status": "APPROVED",
+    "createdAt": "2026-11-05T11:00:53.952Z",
+    "approvedAt": "2026-11-05T11:00:53.953Z"
+  },
+  {
+    "id": "user-1793879754423",
+    "email": "ornek@gg.com",
+    "passwordHash": "f6e64fcaa61874767c3e178d2ef81d22a29ebec19590dd9fa0b327ca6e50dc64",
+    "pharmacyName": "Turgut Eczanesi",
+    "gln": "",
+    "role": "pharmacy",
+    "status": "APPROVED",
+    "createdAt": "2026-11-05T11:55:54.423Z",
+    "approvedAt": "2026-11-05T11:56:17.830Z"
+  }
+]

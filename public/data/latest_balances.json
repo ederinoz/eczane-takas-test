@@ -1,0 +1,6246 @@
+{
+  "updatedAt": "2026-11-06T19:39:16.739Z",
+  "totalPharmacies": 30,
+  "totalVolumeInFlight": 690230.83,
+  "openOffersCount": 273,
+  "topDebtor": {
+    "name": "Kavak Eczanesi",
+    "gln": "8680001101573",
+    "officialBalance": -49110.57,
+    "pendingReceivable": 1061.5,
+    "pendingPayable": 40737.96,
+    "liveBalance": -88787.03,
+    "receivableDetails": [
+      {
+        "offerId": "3237",
+        "offerTitle": "VENTOLIN 100 MCG IN...",
+        "buyer": "Araştırma Eczanesi",
+        "quantity": 10,
+        "unitPrice": 106.15,
+        "amount": 1061.5,
+        "status": "Bekliyor",
+        "date": "2026-10-30 12:02:08"
+      }
+    ],
+    "payableDetails": [
+      {
+        "offerId": "3703",
+        "offerTitle": "QUELEPT 50 MG 30 FT...",
+        "seller": "Yeni Yaşam Eczanesi",
+        "quantity": 5,
+        "unitPrice": 66.05,
+        "amount": 330.25,
+        "status": "Bekliyor",
+        "date": "2026-11-05 09:10:53"
+      },
+      {
+        "offerId": "3698",
+        "offerTitle": "ERTES 72 1,5 MG 1 T...",
+        "seller": "Sahil Eczanesi",
+        "quantity": 10,
+        "unitPrice": 306.81,
+        "amount": 3068.1,
+        "status": "Gönderildi",
+        "date": "2026-11-05 09:10:33"
+      },
+      {
+        "offerId": "3713",
+        "offerTitle": "FULSAC 20 MG 24 KAP",
+        "seller": "Sevgi Eczanesi",
+        "quantity": 10,
+        "unitPrice": 92.68,
+        "amount": 926.8,
+        "status": "Gönderildi",
+        "date": "2026-11-05 09:09:23"
+      },
+      {
+        "offerId": "3714",
+        "offerTitle": "SEF 1 GR 16 TB",
+        "seller": "Sevgi Eczanesi",
+        "quantity": 5,
+        "unitPrice": 220.11,
+        "amount": 1100.55,
+        "status": "Bekliyor",
+        "date": "2026-11-05 09:09:06"
+      },
+      {
+        "offerId": "3683",
+        "offerTitle": "MISOL 100 MG 28 TB",
+        "seller": "Dokuz Eylül Eczanesi",
+        "quantity": 10,
+        "unitPrice": 121.64,
+        "amount": 1216.4,
+        "status": "Bekliyor",
+        "date": "2026-11-04 15:15:48"
+      },
+      {
+        "offerId": "3677",
+        "offerTitle": "THIOCILLINE 5 GR OF...",
+        "seller": "Dokuz Eylül Eczanesi",
+        "quantity": 20,
+        "unitPrice": 79.37,
+        "amount": 1587.4,
+        "status": "Bekliyor",
+        "date": "2026-11-04 12:29:00"
+      },
+      {
+        "offerId": "3678",
+        "offerTitle": "MOXAI %0.5 GOZ DAML...",
+        "seller": "Dokuz Eylül Eczanesi",
+        "quantity": 10,
+        "unitPrice": 73.05,
+        "amount": 730.5,
+        "status": "Bekliyor",
+        "date": "2026-11-04 12:28:49"
+      },
+      {
+        "offerId": "3682",
+        "offerTitle": "MISOL 50 MG 28 TB",
+        "seller": "Dokuz Eylül Eczanesi",
+        "quantity": 10,
+        "unitPrice": 71.55,
+        "amount": 715.5,
+        "status": "Bekliyor",
+        "date": "2026-11-04 12:28:33"
+      },
+      {
+        "offerId": "3688",
+        "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+        "seller": "Dokuz Eylül Eczanesi",
+        "quantity": 15,
+        "unitPrice": 103.27,
+        "amount": 1549.05,
+        "status": "Bekliyor",
+        "date": "2026-11-04 12:07:40"
+      },
+      {
+        "offerId": "3671",
+        "offerTitle": "MAJEZIK 100 MG 15 T...",
+        "seller": "Çatalçam Eczanesi",
+        "quantity": 150,
+        "unitPrice": 99.62,
+        "amount": 14943,
+        "status": "Bekliyor",
+        "date": "2026-11-03 17:59:33"
+      },
+      {
+        "offerId": "3635",
+        "offerTitle": "DULESTER 60 MG 28 C...",
+        "seller": "Yeni Yaşam Eczanesi",
+        "quantity": 10,
+        "unitPrice": 123.15,
+        "amount": 1231.5,
+        "status": "Gönderildi",
+        "date": "2026-11-02 17:30:47"
+      },
+      {
+        "offerId": "3637",
+        "offerTitle": "DODEX 1 MG 1 ML 5 A...",
+        "seller": "Yeni Yaşam Eczanesi",
+        "quantity": 30,
+        "unitPrice": 0,
+        "amount": 0,
+        "status": "Gönderildi",
+        "date": "2026-11-02 17:30:32"
+      },
+      {
+        "offerId": "3521",
+        "offerTitle": "DICETEL 50 MG 40 FT...",
+        "seller": "Yeni Yaşam Eczanesi",
+        "quantity": 1,
+        "unitPrice": 137.8,
+        "amount": 137.8,
+        "status": "Bekliyor",
+        "date": "2026-11-02 14:36:29"
+      },
+      {
+        "offerId": "3348",
+        "offerTitle": "BENSERI 50 MG 30 FT...",
+        "seller": "Terme Eczanesi",
+        "quantity": 10,
+        "unitPrice": 97.18,
+        "amount": 971.8,
+        "status": "Bekliyor",
+        "date": "2026-11-02 08:22:13"
+      },
+      {
+        "offerId": "3733",
+        "offerTitle": "TILANTA 90 MG 56 FT...",
+        "seller": "Malkoçoğlu Eczanesi",
+        "quantity": 10,
+        "unitPrice": 587.68,
+        "amount": 5876.8,
+        "status": "Bekliyor",
+        "date": "2026-11-06 11:34:34"
+      },
+      {
+        "offerId": "3734",
+        "offerTitle": "CEFTINEX 600 MG 14 ...",
+        "seller": "Sahil Eczanesi",
+        "quantity": 5,
+        "unitPrice": 452.55,
+        "amount": 2262.75,
+        "status": "Bekliyor",
+        "date": "2026-11-06 11:34:22"
+      },
+      {
+        "offerId": "3715",
+        "offerTitle": "MACROL MR 500 MG 14...",
+        "seller": "Çatalçam Eczanesi",
+        "quantity": 5,
+        "unitPrice": 249.72,
+        "amount": 1248.6,
+        "status": "Bekliyor",
+        "date": "2026-11-05 13:10:43"
+      },
+      {
+        "offerId": "3720",
+        "offerTitle": "GASVIN 500 MG 200 M...",
+        "seller": "Çatalçam Eczanesi",
+        "quantity": 10,
+        "unitPrice": 0,
+        "amount": 0,
+        "status": "Bekliyor",
+        "date": "2026-11-05 13:10:14"
+      },
+      {
+        "offerId": "3551",
+        "offerTitle": "CANLOX 16 MG/5 MG 2...",
+        "seller": "Soğuksu Eczanesi",
+        "quantity": 1,
+        "unitPrice": 74.71,
+        "amount": 74.71,
+        "status": "Rezerve",
+        "date": "2026-10-21"
+      },
+      {
+        "offerId": "3735",
+        "offerTitle": "PROTONEX 40 MG 28 T...",
+        "seller": "Cankor Eczanesi",
+        "quantity": 15,
+        "unitPrice": 90.69,
+        "amount": 1360.35,
+        "status": "Rezerve",
+        "date": "2026-11-06 16:28:27"
+      },
+      {
+        "offerId": "3741",
+        "offerTitle": "FERROSANOL DUO 567....",
+        "seller": "Soğuksu Eczanesi",
+        "quantity": 10,
+        "unitPrice": 140.61,
+        "amount": 1406.1,
+        "status": "Rezerve",
+        "date": "2026-11-06"
+      }
+    ],
+    "rank": 1,
+    "status": "KAMPANYA_AC",
+    "statusLabel": "🚨 Kampanya Açmalı (En Borçlu)",
+    "statusBadge": "danger"
+  },
+  "topCreditor": {
+    "name": "Ağabali Eczanesi",
+    "gln": "8680001706402",
+    "officialBalance": 75405.64,
+    "pendingReceivable": 0,
+    "pendingPayable": 11934.38,
+    "liveBalance": 63471.26,
+    "receivableDetails": [],
+    "payableDetails": [
+      {
+        "offerId": "3712",
+        "offerTitle": "D-COLEFOR 20.000 I....",
+        "seller": "Gökdelen Kule Eczanesi",
+        "quantity": 20,
+        "unitPrice": 106.45,
+        "amount": 2129,
+        "status": "Gönderildi",
+        "date": "2026-11-05 10:53:46"
+      },
+      {
+        "offerId": "3683",
+        "offerTitle": "MISOL 100 MG 28 TB",
+        "seller": "Dokuz Eylül Eczanesi",
+        "quantity": 12,
+        "unitPrice": 121.64,
+        "amount": 1459.68,
+        "status": "Bekliyor",
+        "date": "2026-11-04 15:47:44"
+      },
+      {
+        "offerId": "3695",
+        "offerTitle": "MAJEZIK 100 MG 15 T...",
+        "seller": "Annelerparkı eczanesi",
+        "quantity": 50,
+        "unitPrice": 99.62,
+        "amount": 4981,
+        "status": "Bekliyor",
+        "date": "2026-11-04 14:54:07"
+      },
+      {
+        "offerId": "3692",
+        "offerTitle": "RENNIE CIG 680 MG 4...",
+        "seller": "Hülya Eczanesi",
+        "quantity": 40,
+        "unitPrice": 0,
+        "amount": 0,
+        "status": "Bekliyor",
+        "date": "2026-11-04 12:29:44"
+      },
+      {
+        "offerId": "3408",
+        "offerTitle": "GLIFIX PLUS 15/850 ...",
+        "seller": "Terme Gümüş Eczanesi",
+        "quantity": 10,
+        "unitPrice": 125.77,
+        "amount": 1257.7,
+        "status": "Bekliyor",
+        "date": "2026-10-30 17:34:47"
+      },
+      {
+        "offerId": "3743",
+        "offerTitle": "CORASPIN 100 MG 30 ...",
+        "seller": "Sevgi Eczanesi",
+        "quantity": 50,
+        "unitPrice": 42.14,
+        "amount": 2107,
+        "status": "Rezerve",
+        "date": "2026-11-06 17:59:04"
+      }
+    ],
+    "rank": 30,
+    "status": "ALACAKLI",
+    "statusLabel": "✅ Alacaklı",
+    "statusBadge": "success"
+  },
+  "pharmacies": [
+    {
+      "name": "Kavak Eczanesi",
+      "gln": "8680001101573",
+      "officialBalance": -49110.57,
+      "pendingReceivable": 1061.5,
+      "pendingPayable": 40737.96,
+      "liveBalance": -88787.03,
+      "receivableDetails": [
+        {
+          "offerId": "3237",
+          "offerTitle": "VENTOLIN 100 MCG IN...",
+          "buyer": "Araştırma Eczanesi",
+          "quantity": 10,
+          "unitPrice": 106.15,
+          "amount": 1061.5,
+          "status": "Bekliyor",
+          "date": "2026-10-30 12:02:08"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3703",
+          "offerTitle": "QUELEPT 50 MG 30 FT...",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 5,
+          "unitPrice": 66.05,
+          "amount": 330.25,
+          "status": "Bekliyor",
+          "date": "2026-11-05 09:10:53"
+        },
+        {
+          "offerId": "3698",
+          "offerTitle": "ERTES 72 1,5 MG 1 T...",
+          "seller": "Sahil Eczanesi",
+          "quantity": 10,
+          "unitPrice": 306.81,
+          "amount": 3068.1,
+          "status": "Gönderildi",
+          "date": "2026-11-05 09:10:33"
+        },
+        {
+          "offerId": "3713",
+          "offerTitle": "FULSAC 20 MG 24 KAP",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 10,
+          "unitPrice": 92.68,
+          "amount": 926.8,
+          "status": "Gönderildi",
+          "date": "2026-11-05 09:09:23"
+        },
+        {
+          "offerId": "3714",
+          "offerTitle": "SEF 1 GR 16 TB",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 5,
+          "unitPrice": 220.11,
+          "amount": 1100.55,
+          "status": "Bekliyor",
+          "date": "2026-11-05 09:09:06"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 121.64,
+          "amount": 1216.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 15:15:48"
+        },
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 79.37,
+          "amount": 1587.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:29:00"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 73.05,
+          "amount": 730.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:28:49"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 71.55,
+          "amount": 715.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:28:33"
+        },
+        {
+          "offerId": "3688",
+          "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 15,
+          "unitPrice": 103.27,
+          "amount": 1549.05,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:07:40"
+        },
+        {
+          "offerId": "3671",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 150,
+          "unitPrice": 99.62,
+          "amount": 14943,
+          "status": "Bekliyor",
+          "date": "2026-11-03 17:59:33"
+        },
+        {
+          "offerId": "3635",
+          "offerTitle": "DULESTER 60 MG 28 C...",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 123.15,
+          "amount": 1231.5,
+          "status": "Gönderildi",
+          "date": "2026-11-02 17:30:47"
+        },
+        {
+          "offerId": "3637",
+          "offerTitle": "DODEX 1 MG 1 ML 5 A...",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 30,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Gönderildi",
+          "date": "2026-11-02 17:30:32"
+        },
+        {
+          "offerId": "3521",
+          "offerTitle": "DICETEL 50 MG 40 FT...",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 1,
+          "unitPrice": 137.8,
+          "amount": 137.8,
+          "status": "Bekliyor",
+          "date": "2026-11-02 14:36:29"
+        },
+        {
+          "offerId": "3348",
+          "offerTitle": "BENSERI 50 MG 30 FT...",
+          "seller": "Terme Eczanesi",
+          "quantity": 10,
+          "unitPrice": 97.18,
+          "amount": 971.8,
+          "status": "Bekliyor",
+          "date": "2026-11-02 08:22:13"
+        },
+        {
+          "offerId": "3733",
+          "offerTitle": "TILANTA 90 MG 56 FT...",
+          "seller": "Malkoçoğlu Eczanesi",
+          "quantity": 10,
+          "unitPrice": 587.68,
+          "amount": 5876.8,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:34:34"
+        },
+        {
+          "offerId": "3734",
+          "offerTitle": "CEFTINEX 600 MG 14 ...",
+          "seller": "Sahil Eczanesi",
+          "quantity": 5,
+          "unitPrice": 452.55,
+          "amount": 2262.75,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:34:22"
+        },
+        {
+          "offerId": "3715",
+          "offerTitle": "MACROL MR 500 MG 14...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 5,
+          "unitPrice": 249.72,
+          "amount": 1248.6,
+          "status": "Bekliyor",
+          "date": "2026-11-05 13:10:43"
+        },
+        {
+          "offerId": "3720",
+          "offerTitle": "GASVIN 500 MG 200 M...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-05 13:10:14"
+        },
+        {
+          "offerId": "3551",
+          "offerTitle": "CANLOX 16 MG/5 MG 2...",
+          "seller": "Soğuksu Eczanesi",
+          "quantity": 1,
+          "unitPrice": 74.71,
+          "amount": 74.71,
+          "status": "Rezerve",
+          "date": "2026-10-21"
+        },
+        {
+          "offerId": "3735",
+          "offerTitle": "PROTONEX 40 MG 28 T...",
+          "seller": "Cankor Eczanesi",
+          "quantity": 15,
+          "unitPrice": 90.69,
+          "amount": 1360.35,
+          "status": "Rezerve",
+          "date": "2026-11-06 16:28:27"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "seller": "Soğuksu Eczanesi",
+          "quantity": 10,
+          "unitPrice": 140.61,
+          "amount": 1406.1,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        }
+      ],
+      "rank": 1,
+      "status": "KAMPANYA_AC",
+      "statusLabel": "🚨 Kampanya Açmalı (En Borçlu)",
+      "statusBadge": "danger"
+    },
+    {
+      "name": "Soğuksu Eczanesi",
+      "gln": "8680001105274",
+      "officialBalance": 13221.01,
+      "pendingReceivable": 39445.51,
+      "pendingPayable": 97175.4,
+      "liveBalance": -44508.88,
+      "receivableDetails": [
+        {
+          "offerId": "3551",
+          "offerTitle": "CANLOX 16 MG/5 MG 2...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 1,
+          "unitPrice": 74.71,
+          "amount": 74.71,
+          "status": "Rezerve",
+          "date": "2026-10-21"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "buyer": "Annelerparkı eczanesi",
+          "quantity": 35,
+          "unitPrice": 140.61,
+          "amount": 4921.35,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "buyer": "Gökdelen Kule Eczanesi",
+          "quantity": 30,
+          "unitPrice": 140.61,
+          "amount": 4218.3,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 10,
+          "unitPrice": 140.61,
+          "amount": 1406.1,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 30,
+          "unitPrice": 140.61,
+          "amount": 4218.3,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 75,
+          "unitPrice": 140.61,
+          "amount": 10545.75,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "buyer": "Sahil Eczanesi",
+          "quantity": 30,
+          "unitPrice": 140.61,
+          "amount": 4218.3,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 20,
+          "unitPrice": 140.61,
+          "amount": 2812.2,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "buyer": "Sevgi Eczanesi",
+          "quantity": 30,
+          "unitPrice": 140.61,
+          "amount": 4218.3,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 20,
+          "unitPrice": 140.61,
+          "amount": 2812.2,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "seller": "Hülya Eczanesi",
+          "quantity": 50,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:03:58"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 71.55,
+          "amount": 1431,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:57:41"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 25,
+          "unitPrice": 121.64,
+          "amount": 3041,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:54:15"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "seller": "Terme Eczanesi",
+          "quantity": 3,
+          "unitPrice": 334.7,
+          "amount": 1004.1,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:53:37"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 15,
+          "unitPrice": 73.05,
+          "amount": 1095.75,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:50:50"
+        },
+        {
+          "offerId": "3688",
+          "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 15,
+          "unitPrice": 103.27,
+          "amount": 1549.05,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:49:28"
+        },
+        {
+          "offerId": "3671",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 100,
+          "unitPrice": 99.62,
+          "amount": 9962,
+          "status": "Bekliyor",
+          "date": "2026-11-03 17:58:08"
+        },
+        {
+          "offerId": "3668",
+          "offerTitle": "ACETUDIL FORT 60 MG...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 25,
+          "unitPrice": 88.45,
+          "amount": 2211.25,
+          "status": "Bekliyor",
+          "date": "2026-11-03 17:40:07"
+        },
+        {
+          "offerId": "3621",
+          "offerTitle": "ZADISOL 1 MG 100 ML...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 15,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-10-30 19:37:42"
+        },
+        {
+          "offerId": "3733",
+          "offerTitle": "TILANTA 90 MG 56 FT...",
+          "seller": "Malkoçoğlu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 587.68,
+          "amount": 11753.6,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:15:47"
+        },
+        {
+          "offerId": "3714",
+          "offerTitle": "SEF 1 GR 16 TB",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 35,
+          "unitPrice": 220.11,
+          "amount": 7703.85,
+          "status": "Bekliyor",
+          "date": "2026-11-05 15:32:30"
+        },
+        {
+          "offerId": "3712",
+          "offerTitle": "D-COLEFOR 20.000 I....",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 20,
+          "unitPrice": 106.45,
+          "amount": 2129,
+          "status": "Gönderildi",
+          "date": "2026-11-05 15:32:17"
+        },
+        {
+          "offerId": "alim_1",
+          "offerTitle": "COLEDAN-D3 10ML...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 20,
+          "unitPrice": 94.48,
+          "amount": 1889.6,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "alim_2",
+          "offerTitle": "GRIPIN 100 LU (...",
+          "seller": "Araştırma Eczanesi",
+          "quantity": 1,
+          "unitPrice": 1318,
+          "amount": 1318,
+          "status": "Gönderildi",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "alim_3",
+          "offerTitle": "TILANTA 90 MG 5...",
+          "seller": "Malkoçoğlu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 587.68,
+          "amount": 11753.6,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "alim_4",
+          "offerTitle": "SEF 1 GR 16 TB",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 35,
+          "unitPrice": 220.11,
+          "amount": 7703.85,
+          "status": "Rezerve",
+          "date": "2026-11-05"
+        },
+        {
+          "offerId": "alim_5",
+          "offerTitle": "D-COLEFOR 20.00...",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 20,
+          "unitPrice": 106.45,
+          "amount": 2129,
+          "status": "Gönderildi",
+          "date": "2026-11-05"
+        },
+        {
+          "offerId": "alim_6",
+          "offerTitle": "RENNIE CIG 680 ...",
+          "seller": "Hülya Eczanesi",
+          "quantity": 50,
+          "unitPrice": 139.98,
+          "amount": 6999,
+          "status": "Rezerve",
+          "date": "2026-11-04"
+        },
+        {
+          "offerId": "alim_7",
+          "offerTitle": "MISOL 50 MG 28 ...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 71.55,
+          "amount": 1431,
+          "status": "Rezerve",
+          "date": "2026-11-04"
+        },
+        {
+          "offerId": "alim_8",
+          "offerTitle": "MISOL 100 MG 28...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 25,
+          "unitPrice": 121.64,
+          "amount": 3041,
+          "status": "Rezerve",
+          "date": "2026-11-04"
+        },
+        {
+          "offerId": "alim_9",
+          "offerTitle": "UMCA 20 ML SOL",
+          "seller": "Terme Eczanesi",
+          "quantity": 3,
+          "unitPrice": 334.7,
+          "amount": 1004.1,
+          "status": "Rezerve",
+          "date": "2026-11-04"
+        },
+        {
+          "offerId": "alim_12",
+          "offerTitle": "MOXAI %0.5 GOZ ...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 15,
+          "unitPrice": 73.05,
+          "amount": 1095.75,
+          "status": "Rezerve",
+          "date": "2026-11-04"
+        },
+        {
+          "offerId": "alim_13",
+          "offerTitle": "MOXIDEXA %0.5+0...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 15,
+          "unitPrice": 103.27,
+          "amount": 1549.05,
+          "status": "Rezerve",
+          "date": "2026-11-04"
+        },
+        {
+          "offerId": "3737",
+          "offerTitle": "GRIPIN 100 LU (NECI...",
+          "seller": "Araştırma Eczanesi",
+          "quantity": 1,
+          "unitPrice": 1318,
+          "amount": 1318,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:39:35"
+        },
+        {
+          "offerId": "alim_15",
+          "offerTitle": "ACETUDIL FORT 6...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 25,
+          "unitPrice": 88.45,
+          "amount": 2211.25,
+          "status": "Rezerve",
+          "date": "2026-11-03"
+        },
+        {
+          "offerId": "3747",
+          "offerTitle": "COLEDAN-D3 10ML ORA...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 20,
+          "unitPrice": 94.48,
+          "amount": 1889.6,
+          "status": "Rezerve",
+          "date": "2026-11-06 18:02:03"
+        },
+        {
+          "offerId": "alim_14",
+          "offerTitle": "MAJEZIK 100 MG ...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 100,
+          "unitPrice": 99.62,
+          "amount": 9962,
+          "status": "Rezerve",
+          "date": "2026-11-03"
+        }
+      ],
+      "rank": 2,
+      "status": "YUKSEK_BORCLU",
+      "statusLabel": "⚠️ Yüksek Borçlu",
+      "statusBadge": "warning"
+    },
+    {
+      "name": "Sahil Eczanesi",
+      "gln": "8680001714094",
+      "officialBalance": -35635.53,
+      "pendingReceivable": 22328.25,
+      "pendingPayable": 26878.83,
+      "liveBalance": -40186.11,
+      "receivableDetails": [
+        {
+          "offerId": "3698",
+          "offerTitle": "ERTES 72 1,5 MG 1 T...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 10,
+          "unitPrice": 306.81,
+          "amount": 3068.1,
+          "status": "Gönderildi",
+          "date": "2026-11-05 09:10:33"
+        },
+        {
+          "offerId": "3698",
+          "offerTitle": "ERTES 72 1,5 MG 1 T...",
+          "buyer": "Simge Eczanesi",
+          "quantity": 10,
+          "unitPrice": 306.81,
+          "amount": 3068.1,
+          "status": "Gönderildi",
+          "date": "2026-11-04 16:29:52"
+        },
+        {
+          "offerId": "3698",
+          "offerTitle": "ERTES 72 1,5 MG 1 T...",
+          "buyer": "Erturan Eczanesi",
+          "quantity": 10,
+          "unitPrice": 306.81,
+          "amount": 3068.1,
+          "status": "Bekliyor",
+          "date": "2026-11-04 15:33:36"
+        },
+        {
+          "offerId": "3734",
+          "offerTitle": "CEFTINEX 600 MG 14 ...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 5,
+          "unitPrice": 452.55,
+          "amount": 2262.75,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:34:22"
+        },
+        {
+          "offerId": "3734",
+          "offerTitle": "CEFTINEX 600 MG 14 ...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 5,
+          "unitPrice": 452.55,
+          "amount": 2262.75,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:26:46"
+        },
+        {
+          "offerId": "3734",
+          "offerTitle": "CEFTINEX 600 MG 14 ...",
+          "buyer": "Cankor Eczanesi",
+          "quantity": 4,
+          "unitPrice": 452.55,
+          "amount": 1810.2,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:20:09"
+        },
+        {
+          "offerId": "3734",
+          "offerTitle": "CEFTINEX 600 MG 14 ...",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 3,
+          "unitPrice": 452.55,
+          "amount": 1357.65,
+          "status": "Rezerve",
+          "date": "2026-11-06 13:01:21"
+        },
+        {
+          "offerId": "3734",
+          "offerTitle": "CEFTINEX 600 MG 14 ...",
+          "buyer": "Vural Eczanesi/Tekkeköy",
+          "quantity": 7,
+          "unitPrice": 452.55,
+          "amount": 3167.85,
+          "status": "Rezerve",
+          "date": "2026-11-06 16:11:26"
+        },
+        {
+          "offerId": "3734",
+          "offerTitle": "CEFTINEX 600 MG 14 ...",
+          "buyer": "Terme Eczanesi",
+          "quantity": 5,
+          "unitPrice": 452.55,
+          "amount": 2262.75,
+          "status": "Rezerve",
+          "date": "2026-11-06 14:40:28"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3712",
+          "offerTitle": "D-COLEFOR 20.000 I....",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 20,
+          "unitPrice": 106.45,
+          "amount": 2129,
+          "status": "Gönderildi",
+          "date": "2026-11-05 10:41:57"
+        },
+        {
+          "offerId": "3715",
+          "offerTitle": "MACROL MR 500 MG 14...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 249.72,
+          "amount": 2497.2,
+          "status": "Bekliyor",
+          "date": "2026-11-05 10:40:52"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "seller": "Hülya Eczanesi",
+          "quantity": 40,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:01:13"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 73.05,
+          "amount": 730.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:27:29"
+        },
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 79.37,
+          "amount": 793.7,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:27:04"
+        },
+        {
+          "offerId": "3623",
+          "offerTitle": "PANOCER 40 MG 28 TB",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-02 10:32:07"
+        },
+        {
+          "offerId": "3625",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 40,
+          "unitPrice": 99.62,
+          "amount": 3984.8,
+          "status": "Bekliyor",
+          "date": "2026-11-02 10:31:27"
+        },
+        {
+          "offerId": "3716",
+          "offerTitle": "JOSEI 30 MG 1 TAB.",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 10,
+          "unitPrice": 403.9,
+          "amount": 4039,
+          "status": "Bekliyor",
+          "date": "2026-11-05 13:27:25"
+        },
+        {
+          "offerId": "3469",
+          "offerTitle": "VIAGRA 100 MG 4 TB",
+          "seller": "Vural Eczanesi/Tekkeköy",
+          "quantity": 5,
+          "unitPrice": 763.08,
+          "amount": 3815.4,
+          "status": "Gönderildi",
+          "date": "2026-11-02 12:03:31"
+        },
+        {
+          "offerId": "3740",
+          "offerTitle": "JELGO JEL 50 GR",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 15,
+          "unitPrice": 96.08,
+          "amount": 1441.2,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:32:03"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "seller": "Soğuksu Eczanesi",
+          "quantity": 30,
+          "unitPrice": 140.61,
+          "amount": 4218.3,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "3738",
+          "offerTitle": "PANTACTIVE 40 MG 28...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 37,
+          "unitPrice": 87.29,
+          "amount": 3229.73,
+          "status": "Gönderildi",
+          "date": "2026-11-06 15:27:11"
+        }
+      ],
+      "rank": 3,
+      "status": "YUKSEK_BORCLU",
+      "statusLabel": "⚠️ Yüksek Borçlu",
+      "statusBadge": "warning"
+    },
+    {
+      "name": "Terme Eczanesi",
+      "gln": "8680001487905",
+      "officialBalance": -44790.81,
+      "pendingReceivable": 34901.6,
+      "pendingPayable": 26104.8,
+      "liveBalance": -35994.01,
+      "receivableDetails": [
+        {
+          "offerId": "3694",
+          "offerTitle": "SERAIR 50/500 MCG ...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 494.3,
+          "amount": 4943,
+          "status": "Bekliyor",
+          "date": "2026-11-04 17:23:09"
+        },
+        {
+          "offerId": "3694",
+          "offerTitle": "SERAIR 50/500 MCG ...",
+          "buyer": "Cankor Eczanesi",
+          "quantity": 5,
+          "unitPrice": 494.3,
+          "amount": 2471.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 15:36:53"
+        },
+        {
+          "offerId": "3694",
+          "offerTitle": "SERAIR 50/500 MCG ...",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 5,
+          "unitPrice": 494.3,
+          "amount": 2471.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:09:22"
+        },
+        {
+          "offerId": "3694",
+          "offerTitle": "SERAIR 50/500 MCG ...",
+          "buyer": "Güney Eczanesi",
+          "quantity": 10,
+          "unitPrice": 494.3,
+          "amount": 4943,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:43:09"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 334.7,
+          "amount": 3347,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:26:54"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 3,
+          "unitPrice": 334.7,
+          "amount": 1004.1,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:53:37"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "buyer": "Gökdelen Kule Eczanesi",
+          "quantity": 15,
+          "unitPrice": 334.7,
+          "amount": 5020.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:34:51"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 5,
+          "unitPrice": 334.7,
+          "amount": 1673.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:32:20"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 2,
+          "unitPrice": 334.7,
+          "amount": 669.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 10:53:47"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "buyer": "Araştırma Eczanesi",
+          "quantity": 5,
+          "unitPrice": 334.7,
+          "amount": 1673.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 08:49:30"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "buyer": "Akalın Eczanesi",
+          "quantity": 5,
+          "unitPrice": 334.7,
+          "amount": 1673.5,
+          "status": "Bekliyor",
+          "date": "2026-11-03 23:15:18"
+        },
+        {
+          "offerId": "3348",
+          "offerTitle": "BENSERI 50 MG 30 FT...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 10,
+          "unitPrice": 97.18,
+          "amount": 971.8,
+          "status": "Bekliyor",
+          "date": "2026-11-02 08:22:13"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "buyer": "Cankor Eczanesi",
+          "quantity": 2,
+          "unitPrice": 334.7,
+          "amount": 669.4,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:02:09"
+        },
+        {
+          "offerId": "3126",
+          "offerTitle": "DICLOFLAM 50 MG 20 ...",
+          "buyer": "Araştırma Eczanesi",
+          "quantity": 30,
+          "unitPrice": 78.86,
+          "amount": 2365.8,
+          "status": "Gönderildi",
+          "date": "2026-11-04 15:58:59"
+        },
+        {
+          "offerId": "alim_9",
+          "offerTitle": "UMCA 20 ML SOL",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 3,
+          "unitPrice": 334.7,
+          "amount": 1004.1,
+          "status": "Rezerve",
+          "date": "2026-11-04"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 73.05,
+          "amount": 730.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:16:06"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 71.55,
+          "amount": 715.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:15:41"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 15,
+          "unitPrice": 121.64,
+          "amount": 1824.6,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:14:58"
+        },
+        {
+          "offerId": "3688",
+          "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 103.27,
+          "amount": 2065.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:14:03"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "seller": "Hülya Eczanesi",
+          "quantity": 70,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:12:49"
+        },
+        {
+          "offerId": "3230",
+          "offerTitle": "DERMOVATE MERHEM 50...",
+          "seller": "Simge Eczanesi",
+          "quantity": 25,
+          "unitPrice": 87.93,
+          "amount": 2198.25,
+          "status": "Gönderildi",
+          "date": "2026-11-03 21:38:28"
+        },
+        {
+          "offerId": "3588",
+          "offerTitle": "ZALAIN % 2 KREM",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 5,
+          "unitPrice": 79.54,
+          "amount": 397.7,
+          "status": "Bekliyor",
+          "date": "2026-11-03 21:35:16"
+        },
+        {
+          "offerId": "3635",
+          "offerTitle": "DULESTER 60 MG 28 C...",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 15,
+          "unitPrice": 123.15,
+          "amount": 1847.25,
+          "status": "Gönderildi",
+          "date": "2026-11-03 21:06:29"
+        },
+        {
+          "offerId": "3648",
+          "offerTitle": "RABIZA 20 MG 28 TB",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 20,
+          "unitPrice": 83.23,
+          "amount": 1664.6,
+          "status": "Gönderildi",
+          "date": "2026-11-03 21:05:00"
+        },
+        {
+          "offerId": "3704",
+          "offerTitle": "GRIPIN 100 LU (NECI...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 1,
+          "unitPrice": 89.8,
+          "amount": 89.8,
+          "status": "Gönderildi",
+          "date": "2026-11-05 15:31:16"
+        },
+        {
+          "offerId": "3712",
+          "offerTitle": "D-COLEFOR 20.000 I....",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 30,
+          "unitPrice": 106.45,
+          "amount": 3193.5,
+          "status": "Gönderildi",
+          "date": "2026-11-06 17:13:57"
+        },
+        {
+          "offerId": "3735",
+          "offerTitle": "PROTONEX 40 MG 28 T...",
+          "seller": "Cankor Eczanesi",
+          "quantity": 25,
+          "unitPrice": 90.69,
+          "amount": 2267.25,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:12:36"
+        },
+        {
+          "offerId": "3709",
+          "offerTitle": "LIVERCOL 10 MG 28 T...",
+          "seller": "Akalın Eczanesi",
+          "quantity": 20,
+          "unitPrice": 98.97,
+          "amount": 1979.4,
+          "status": "Gönderildi",
+          "date": "2026-11-06 15:59:53"
+        },
+        {
+          "offerId": "3738",
+          "offerTitle": "PANTACTIVE 40 MG 28...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 25,
+          "unitPrice": 87.29,
+          "amount": 2182.25,
+          "status": "Gönderildi",
+          "date": "2026-11-06 15:27:12"
+        },
+        {
+          "offerId": "3703",
+          "offerTitle": "QUELEPT 50 MG 30 FT...",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 5,
+          "unitPrice": 66.05,
+          "amount": 330.25,
+          "status": "Rezerve",
+          "date": "2026-11-06 14:42:42"
+        },
+        {
+          "offerId": "3711",
+          "offerTitle": "D-COLEFOR 50.000 I....",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 20,
+          "unitPrice": 117.79,
+          "amount": 2355.8,
+          "status": "Rezerve",
+          "date": "2026-11-06 14:41:28"
+        },
+        {
+          "offerId": "3734",
+          "offerTitle": "CEFTINEX 600 MG 14 ...",
+          "seller": "Sahil Eczanesi",
+          "quantity": 5,
+          "unitPrice": 452.55,
+          "amount": 2262.75,
+          "status": "Rezerve",
+          "date": "2026-11-06 14:40:28"
+        }
+      ],
+      "rank": 4,
+      "status": "YUKSEK_BORCLU",
+      "statusLabel": "⚠️ Yüksek Borçlu",
+      "statusBadge": "warning"
+    },
+    {
+      "name": "Çatalçam Eczanesi",
+      "gln": "8680001117185",
+      "officialBalance": -19488.7,
+      "pendingReceivable": 72360,
+      "pendingPayable": 85263.36,
+      "liveBalance": -32392.06,
+      "receivableDetails": [
+        {
+          "offerId": "3715",
+          "offerTitle": "MACROL MR 500 MG 14...",
+          "buyer": "Sahil Eczanesi",
+          "quantity": 10,
+          "unitPrice": 249.72,
+          "amount": 2497.2,
+          "status": "Bekliyor",
+          "date": "2026-11-05 10:40:52"
+        },
+        {
+          "offerId": "3130",
+          "offerTitle": "VEGAFERON FORT 30 T...",
+          "buyer": "Akalın Eczanesi",
+          "quantity": 10,
+          "unitPrice": 123.85,
+          "amount": 1238.5,
+          "status": "Bekliyor",
+          "date": "2026-11-05 00:21:27"
+        },
+        {
+          "offerId": "3648",
+          "offerTitle": "RABIZA 20 MG 28 TB",
+          "buyer": "Terme Eczanesi",
+          "quantity": 20,
+          "unitPrice": 83.23,
+          "amount": 1664.6,
+          "status": "Gönderildi",
+          "date": "2026-11-03 21:05:00"
+        },
+        {
+          "offerId": "3671",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Dereköy Muşta",
+          "quantity": 30,
+          "unitPrice": 99.62,
+          "amount": 2988.6,
+          "status": "Bekliyor",
+          "date": "2026-11-03 19:55:27"
+        },
+        {
+          "offerId": "3671",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Sevgi Eczanesi",
+          "quantity": 30,
+          "unitPrice": 99.62,
+          "amount": 2988.6,
+          "status": "Bekliyor",
+          "date": "2026-11-03 18:43:54"
+        },
+        {
+          "offerId": "3671",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Hasköy Malkoç Eczanesi",
+          "quantity": 30,
+          "unitPrice": 99.62,
+          "amount": 2988.6,
+          "status": "Bekliyor",
+          "date": "2026-11-03 18:02:28"
+        },
+        {
+          "offerId": "3671",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 150,
+          "unitPrice": 99.62,
+          "amount": 14943,
+          "status": "Bekliyor",
+          "date": "2026-11-03 17:59:33"
+        },
+        {
+          "offerId": "3671",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Erturan Eczanesi",
+          "quantity": 40,
+          "unitPrice": 99.62,
+          "amount": 3984.8,
+          "status": "Bekliyor",
+          "date": "2026-11-03 17:58:56"
+        },
+        {
+          "offerId": "3671",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 100,
+          "unitPrice": 99.62,
+          "amount": 9962,
+          "status": "Bekliyor",
+          "date": "2026-11-03 17:58:08"
+        },
+        {
+          "offerId": "3648",
+          "offerTitle": "RABIZA 20 MG 28 TB",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 20,
+          "unitPrice": 83.23,
+          "amount": 1664.6,
+          "status": "Gönderildi",
+          "date": "2026-11-02 16:16:25"
+        },
+        {
+          "offerId": "3623",
+          "offerTitle": "PANOCER 40 MG 28 TB",
+          "buyer": "Sahil Eczanesi",
+          "quantity": 10,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-02 10:32:07"
+        },
+        {
+          "offerId": "3718",
+          "offerTitle": "GLIFLOMED 25 MG 30 ...",
+          "buyer": "Sevgi Eczanesi",
+          "quantity": 20,
+          "unitPrice": 327.29,
+          "amount": 6545.8,
+          "status": "Bekliyor",
+          "date": "2026-11-05 14:55:15"
+        },
+        {
+          "offerId": "3718",
+          "offerTitle": "GLIFLOMED 25 MG 30 ...",
+          "buyer": "Akalın Eczanesi",
+          "quantity": 10,
+          "unitPrice": 327.29,
+          "amount": 3272.9,
+          "status": "Bekliyor",
+          "date": "2026-11-05 14:19:37"
+        },
+        {
+          "offerId": "3715",
+          "offerTitle": "MACROL MR 500 MG 14...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 5,
+          "unitPrice": 249.72,
+          "amount": 1248.6,
+          "status": "Bekliyor",
+          "date": "2026-11-05 13:10:43"
+        },
+        {
+          "offerId": "3720",
+          "offerTitle": "GASVIN 500 MG 200 M...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 10,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-05 13:10:14"
+        },
+        {
+          "offerId": "3720",
+          "offerTitle": "GASVIN 500 MG 200 M...",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-05 12:37:17"
+        },
+        {
+          "offerId": "3731",
+          "offerTitle": "GASVIN 500 MG 200 M...",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 15,
+          "unitPrice": 112.06,
+          "amount": 1680.9,
+          "status": "Gönderildi",
+          "date": "2026-11-06 13:01:32"
+        },
+        {
+          "offerId": "3715",
+          "offerTitle": "MACROL MR 500 MG 14...",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 15,
+          "unitPrice": 249.72,
+          "amount": 3745.8,
+          "status": "Rezerve",
+          "date": "2026-11-06 17:30:33"
+        },
+        {
+          "offerId": "3730",
+          "offerTitle": "ZINCO 25 MG 5 ML 10...",
+          "buyer": "Sevgi Eczanesi",
+          "quantity": 10,
+          "unitPrice": 98.35,
+          "amount": 983.5,
+          "status": "Rezerve",
+          "date": "2026-11-06 18:33:27"
+        },
+        {
+          "offerId": "alim_14",
+          "offerTitle": "MAJEZIK 100 MG ...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 100,
+          "unitPrice": 99.62,
+          "amount": 9962,
+          "status": "Rezerve",
+          "date": "2026-11-03"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3703",
+          "offerTitle": "QUELEPT 50 MG 30 FT...",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 5,
+          "unitPrice": 66.05,
+          "amount": 330.25,
+          "status": "Bekliyor",
+          "date": "2026-11-05 09:23:15"
+        },
+        {
+          "offerId": "3693",
+          "offerTitle": "MUKOTIK 100 ML COCU...",
+          "seller": "Terme Gümüş Eczanesi",
+          "quantity": 5,
+          "unitPrice": 57.36,
+          "amount": 286.8,
+          "status": "Bekliyor",
+          "date": "2026-11-04 19:56:01"
+        },
+        {
+          "offerId": "3714",
+          "offerTitle": "SEF 1 GR 16 TB",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 25,
+          "unitPrice": 220.11,
+          "amount": 5502.75,
+          "status": "Bekliyor",
+          "date": "2026-11-04 17:56:51"
+        },
+        {
+          "offerId": "3694",
+          "offerTitle": "SERAIR 50/500 MCG ...",
+          "seller": "Terme Eczanesi",
+          "quantity": 10,
+          "unitPrice": 494.3,
+          "amount": 4943,
+          "status": "Bekliyor",
+          "date": "2026-11-04 17:23:09"
+        },
+        {
+          "offerId": "3709",
+          "offerTitle": "LIVERCOL 10 MG 28 T...",
+          "seller": "Akalın Eczanesi",
+          "quantity": 20,
+          "unitPrice": 98.97,
+          "amount": 1979.4,
+          "status": "Gönderildi",
+          "date": "2026-11-04 17:13:18"
+        },
+        {
+          "offerId": "3688",
+          "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 15,
+          "unitPrice": 103.27,
+          "amount": 1549.05,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:36:57"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 60,
+          "unitPrice": 71.55,
+          "amount": 4293,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:35:32"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 60,
+          "unitPrice": 121.64,
+          "amount": 7298.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:35:17"
+        },
+        {
+          "offerId": "3681",
+          "offerTitle": "LETU 2,5 MG 30 FILM...",
+          "seller": "Akalın Eczanesi",
+          "quantity": 3,
+          "unitPrice": 294.7,
+          "amount": 884.1,
+          "status": "Gönderildi",
+          "date": "2026-11-04 12:30:06"
+        },
+        {
+          "offerId": "3675",
+          "offerTitle": "DEVIT-3 15 ML DAMLA",
+          "seller": "Akalın Eczanesi",
+          "quantity": 15,
+          "unitPrice": 99.37,
+          "amount": 1490.55,
+          "status": "Gönderildi",
+          "date": "2026-11-04 12:28:11"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "seller": "Terme Eczanesi",
+          "quantity": 10,
+          "unitPrice": 334.7,
+          "amount": 3347,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:26:54"
+        },
+        {
+          "offerId": "3663",
+          "offerTitle": "CINKOPAST NANE+ZENC...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 2,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-03 18:51:57"
+        },
+        {
+          "offerId": "3666",
+          "offerTitle": "CINKOPAST PORTAKAL+...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 2,
+          "unitPrice": 141,
+          "amount": 282,
+          "status": "Bekliyor",
+          "date": "2026-11-03 18:51:33"
+        },
+        {
+          "offerId": "3672",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 30,
+          "unitPrice": 79.37,
+          "amount": 2381.1,
+          "status": "Gönderildi",
+          "date": "2026-11-03 18:50:46"
+        },
+        {
+          "offerId": "3656",
+          "offerTitle": "FLUREND PLUS 30 ML ...",
+          "seller": "Terme Gümüş Eczanesi",
+          "quantity": 15,
+          "unitPrice": 117.86,
+          "amount": 1767.9,
+          "status": "Bekliyor",
+          "date": "2026-11-03 10:54:50"
+        },
+        {
+          "offerId": "3642",
+          "offerTitle": "DRYEX % 0.15 GOZ 10...",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 25,
+          "unitPrice": 71.39,
+          "amount": 1784.75,
+          "status": "Gönderildi",
+          "date": "2026-11-02 15:54:06"
+        },
+        {
+          "offerId": "3638",
+          "offerTitle": "APIKOBAL 30 TB",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 20,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Gönderildi",
+          "date": "2026-11-02 14:45:14"
+        },
+        {
+          "offerId": "3636",
+          "offerTitle": "DAPLIG 10 MG 28 FTB...",
+          "seller": "Terme Gümüş Eczanesi",
+          "quantity": 15,
+          "unitPrice": 238.08,
+          "amount": 3571.2,
+          "status": "Gönderildi",
+          "date": "2026-11-02 14:44:32"
+        },
+        {
+          "offerId": "3635",
+          "offerTitle": "DULESTER 60 MG 28 C...",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 15,
+          "unitPrice": 123.15,
+          "amount": 1847.25,
+          "status": "Gönderildi",
+          "date": "2026-11-02 13:00:59"
+        },
+        {
+          "offerId": "3611",
+          "offerTitle": "SUPRAX 400 MG 10 FT...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 10,
+          "unitPrice": 160.74,
+          "amount": 1607.4,
+          "status": "Bekliyor",
+          "date": "2026-10-30 11:43:05"
+        },
+        {
+          "offerId": "3733",
+          "offerTitle": "TILANTA 90 MG 56 FT...",
+          "seller": "Malkoçoğlu Eczanesi",
+          "quantity": 10,
+          "unitPrice": 587.68,
+          "amount": 5876.8,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:27:08"
+        },
+        {
+          "offerId": "3734",
+          "offerTitle": "CEFTINEX 600 MG 14 ...",
+          "seller": "Sahil Eczanesi",
+          "quantity": 5,
+          "unitPrice": 452.55,
+          "amount": 2262.75,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:26:46"
+        },
+        {
+          "offerId": "3717",
+          "offerTitle": "FLOBEN 2MG/2ML NEBU...",
+          "seller": "Vural Eczanesi/Tekkeköy",
+          "quantity": 10,
+          "unitPrice": 255.89,
+          "amount": 2558.9,
+          "status": "Gönderildi",
+          "date": "2026-11-06 11:07:52"
+        },
+        {
+          "offerId": "3696",
+          "offerTitle": "ARIPA 5 MG 28 TB",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 14,
+          "unitPrice": 199.83,
+          "amount": 2797.62,
+          "status": "Gönderildi",
+          "date": "2026-11-05 22:42:15"
+        },
+        {
+          "offerId": "3697",
+          "offerTitle": "ARIPA 20 MG TAB",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 11,
+          "unitPrice": 456.69,
+          "amount": 5023.59,
+          "status": "Gönderildi",
+          "date": "2026-11-05 22:42:07"
+        },
+        {
+          "offerId": "3725",
+          "offerTitle": "DOLVEN 100 ML PED S...",
+          "seller": "Güney Eczanesi",
+          "quantity": 20,
+          "unitPrice": 75.59,
+          "amount": 1511.8,
+          "status": "Bekliyor",
+          "date": "2026-11-05 22:41:45"
+        },
+        {
+          "offerId": "3722",
+          "offerTitle": "DOLGIT 50 GR KREM",
+          "seller": "Akalın Eczanesi",
+          "quantity": 35,
+          "unitPrice": 91.72,
+          "amount": 3210.2,
+          "status": "Gönderildi",
+          "date": "2026-11-05 12:50:33"
+        },
+        {
+          "offerId": "3558",
+          "offerTitle": "STREPSILS BAL-LIMON...",
+          "seller": "Cankor Eczanesi",
+          "quantity": 28,
+          "unitPrice": 196,
+          "amount": 5488,
+          "status": "Gönderildi",
+          "date": "2026-11-04 09:41:28"
+        },
+        {
+          "offerId": "3469",
+          "offerTitle": "VIAGRA 100 MG 4 TB",
+          "seller": "Vural Eczanesi/Tekkeköy",
+          "quantity": 10,
+          "unitPrice": 763.08,
+          "amount": 7630.8,
+          "status": "Gönderildi",
+          "date": "2026-11-02 12:03:24"
+        },
+        {
+          "offerId": "3747",
+          "offerTitle": "COLEDAN-D3 10ML ORA...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 10,
+          "unitPrice": 94.48,
+          "amount": 944.8,
+          "status": "Rezerve",
+          "date": "2026-11-06 18:04:05"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "seller": "Soğuksu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 140.61,
+          "amount": 2812.2,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        }
+      ],
+      "rank": 5,
+      "status": "YUKSEK_BORCLU",
+      "statusLabel": "⚠️ Yüksek Borçlu",
+      "statusBadge": "warning"
+    },
+    {
+      "name": "Hasköy Malkoç Eczanesi",
+      "gln": "8680001687763",
+      "officialBalance": -11417.26,
+      "pendingReceivable": 2652.75,
+      "pendingPayable": 23153.85,
+      "liveBalance": -31918.36,
+      "receivableDetails": [
+        {
+          "offerId": "3739",
+          "offerTitle": "BEKUNIS 30 DRJ",
+          "buyer": "Annelerparkı eczanesi",
+          "quantity": 25,
+          "unitPrice": 106.11,
+          "amount": 2652.75,
+          "status": "Rezerve",
+          "date": "2026-11-06 14:36:27"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 30,
+          "unitPrice": 79.37,
+          "amount": 2381.1,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:08:55"
+        },
+        {
+          "offerId": "3681",
+          "offerTitle": "LETU 2,5 MG 30 FILM...",
+          "seller": "Akalın Eczanesi",
+          "quantity": 6,
+          "unitPrice": 294.7,
+          "amount": 1768.2,
+          "status": "Gönderildi",
+          "date": "2026-11-04 11:08:32"
+        },
+        {
+          "offerId": "3686",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 11,
+          "unitPrice": 71.55,
+          "amount": 787.05,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:08:10"
+        },
+        {
+          "offerId": "3680",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 11,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 10:21:55"
+        },
+        {
+          "offerId": "3668",
+          "offerTitle": "ACETUDIL FORT 60 MG...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 88.45,
+          "amount": 884.5,
+          "status": "Bekliyor",
+          "date": "2026-11-03 18:02:49"
+        },
+        {
+          "offerId": "3671",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 30,
+          "unitPrice": 99.62,
+          "amount": 2988.6,
+          "status": "Bekliyor",
+          "date": "2026-11-03 18:02:28"
+        },
+        {
+          "offerId": "3656",
+          "offerTitle": "FLUREND PLUS 30 ML ...",
+          "seller": "Terme Gümüş Eczanesi",
+          "quantity": 10,
+          "unitPrice": 117.86,
+          "amount": 1178.6,
+          "status": "Bekliyor",
+          "date": "2026-11-03 13:43:44"
+        },
+        {
+          "offerId": "3729",
+          "offerTitle": "DOLVEN 100 ML PED S...",
+          "seller": "Güney Eczanesi",
+          "quantity": 120,
+          "unitPrice": 75.59,
+          "amount": 9070.8,
+          "status": "Bekliyor",
+          "date": "2026-11-05 15:47:08"
+        },
+        {
+          "offerId": "3727",
+          "offerTitle": "KLOROBEN GARGARA 20...",
+          "seller": "Güney Eczanesi",
+          "quantity": 60,
+          "unitPrice": 68.25,
+          "amount": 4095,
+          "status": "Gönderildi",
+          "date": "2026-11-05 15:45:50"
+        }
+      ],
+      "rank": 6,
+      "status": "YUKSEK_BORCLU",
+      "statusLabel": "⚠️ Yüksek Borçlu",
+      "statusBadge": "warning"
+    },
+    {
+      "name": "Benek Eczanesi",
+      "gln": "8680001118281",
+      "officialBalance": -15447.67,
+      "pendingReceivable": 0,
+      "pendingPayable": 12150,
+      "liveBalance": -27597.67,
+      "receivableDetails": [],
+      "payableDetails": [
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 25,
+          "unitPrice": 99.62,
+          "amount": 2490.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 17:19:57"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 50,
+          "unitPrice": 71.55,
+          "amount": 3577.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:39:42"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 50,
+          "unitPrice": 121.64,
+          "amount": 6082,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:39:32"
+        }
+      ],
+      "rank": 7,
+      "status": "YUKSEK_BORCLU",
+      "statusLabel": "⚠️ Yüksek Borçlu",
+      "statusBadge": "warning"
+    },
+    {
+      "name": "Vural Eczanesi/Tekkeköy",
+      "gln": "8680001118090",
+      "officialBalance": -5557.46,
+      "pendingReceivable": 14005.1,
+      "pendingPayable": 30349.1,
+      "liveBalance": -21901.46,
+      "receivableDetails": [
+        {
+          "offerId": "3717",
+          "offerTitle": "FLOBEN 2MG/2ML NEBU...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 255.89,
+          "amount": 2558.9,
+          "status": "Gönderildi",
+          "date": "2026-11-06 11:07:52"
+        },
+        {
+          "offerId": "3469",
+          "offerTitle": "VIAGRA 100 MG 4 TB",
+          "buyer": "Sahil Eczanesi",
+          "quantity": 5,
+          "unitPrice": 763.08,
+          "amount": 3815.4,
+          "status": "Gönderildi",
+          "date": "2026-11-02 12:03:31"
+        },
+        {
+          "offerId": "3469",
+          "offerTitle": "VIAGRA 100 MG 4 TB",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 763.08,
+          "amount": 7630.8,
+          "status": "Gönderildi",
+          "date": "2026-11-02 12:03:24"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 150,
+          "unitPrice": 99.62,
+          "amount": 14943,
+          "status": "Bekliyor",
+          "date": "2026-11-04 15:50:40"
+        },
+        {
+          "offerId": "3668",
+          "offerTitle": "ACETUDIL FORT 60 MG...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 25,
+          "unitPrice": 88.45,
+          "amount": 2211.25,
+          "status": "Bekliyor",
+          "date": "2026-11-04 09:10:10"
+        },
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 79.37,
+          "amount": 1587.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 09:08:23"
+        },
+        {
+          "offerId": "3558",
+          "offerTitle": "STREPSILS BAL-LIMON...",
+          "seller": "Cankor Eczanesi",
+          "quantity": 21,
+          "unitPrice": 196,
+          "amount": 4116,
+          "status": "Gönderildi",
+          "date": "2026-11-04 09:41:39"
+        },
+        {
+          "offerId": "3740",
+          "offerTitle": "JELGO JEL 50 GR",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 45,
+          "unitPrice": 96.08,
+          "amount": 4323.6,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:31:55"
+        },
+        {
+          "offerId": "3734",
+          "offerTitle": "CEFTINEX 600 MG 14 ...",
+          "seller": "Sahil Eczanesi",
+          "quantity": 7,
+          "unitPrice": 452.55,
+          "amount": 3167.85,
+          "status": "Rezerve",
+          "date": "2026-11-06 16:11:26"
+        }
+      ],
+      "rank": 8,
+      "status": "YUKSEK_BORCLU",
+      "statusLabel": "⚠️ Yüksek Borçlu",
+      "statusBadge": "warning"
+    },
+    {
+      "name": "Güney Eczanesi",
+      "gln": "8680001600809",
+      "officialBalance": -28815.89,
+      "pendingReceivable": 26772,
+      "pendingPayable": 13248.25,
+      "liveBalance": -15292.14,
+      "receivableDetails": [
+        {
+          "offerId": "3725",
+          "offerTitle": "DOLVEN 100 ML PED S...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 20,
+          "unitPrice": 75.59,
+          "amount": 1511.8,
+          "status": "Bekliyor",
+          "date": "2026-11-05 22:41:45"
+        },
+        {
+          "offerId": "3725",
+          "offerTitle": "DOLVEN 100 ML PED S...",
+          "buyer": "Akalın Eczanesi",
+          "quantity": 100,
+          "unitPrice": 75.59,
+          "amount": 7559,
+          "status": "Bekliyor",
+          "date": "2026-11-05 16:19:33"
+        },
+        {
+          "offerId": "3729",
+          "offerTitle": "DOLVEN 100 ML PED S...",
+          "buyer": "Hasköy Malkoç Eczanesi",
+          "quantity": 120,
+          "unitPrice": 75.59,
+          "amount": 9070.8,
+          "status": "Bekliyor",
+          "date": "2026-11-05 15:47:08"
+        },
+        {
+          "offerId": "3727",
+          "offerTitle": "KLOROBEN GARGARA 20...",
+          "buyer": "Hasköy Malkoç Eczanesi",
+          "quantity": 60,
+          "unitPrice": 68.25,
+          "amount": 4095,
+          "status": "Gönderildi",
+          "date": "2026-11-05 15:45:50"
+        },
+        {
+          "offerId": "3725",
+          "offerTitle": "DOLVEN 100 ML PED S...",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 60,
+          "unitPrice": 75.59,
+          "amount": 4535.4,
+          "status": "Bekliyor",
+          "date": "2026-11-05 15:43:45"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3694",
+          "offerTitle": "SERAIR 50/500 MCG ...",
+          "seller": "Terme Eczanesi",
+          "quantity": 10,
+          "unitPrice": 494.3,
+          "amount": 4943,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:43:09"
+        },
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 25,
+          "unitPrice": 79.37,
+          "amount": 1984.25,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:42:10"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "seller": "Hülya Eczanesi",
+          "quantity": 30,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:41:04"
+        },
+        {
+          "offerId": "3742",
+          "offerTitle": "CORASPIN 100 MG 30 ...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 150,
+          "unitPrice": 42.14,
+          "amount": 6321,
+          "status": "Rezerve",
+          "date": "2026-11-06 16:22:57"
+        }
+      ],
+      "rank": 9,
+      "status": "BORCLU",
+      "statusLabel": "📉 Borçlu",
+      "statusBadge": "secondary"
+    },
+    {
+      "name": "Erturan Eczanesi",
+      "gln": "8680001101047",
+      "officialBalance": -5275.54,
+      "pendingReceivable": 0,
+      "pendingPayable": 8462.9,
+      "liveBalance": -13738.44,
+      "receivableDetails": [],
+      "payableDetails": [
+        {
+          "offerId": "3698",
+          "offerTitle": "ERTES 72 1,5 MG 1 T...",
+          "seller": "Sahil Eczanesi",
+          "quantity": 10,
+          "unitPrice": 306.81,
+          "amount": 3068.1,
+          "status": "Bekliyor",
+          "date": "2026-11-04 15:33:36"
+        },
+        {
+          "offerId": "3671",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 40,
+          "unitPrice": 99.62,
+          "amount": 3984.8,
+          "status": "Bekliyor",
+          "date": "2026-11-03 17:58:56"
+        },
+        {
+          "offerId": "3666",
+          "offerTitle": "CINKOPAST PORTAKAL+...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 10,
+          "unitPrice": 141,
+          "amount": 1410,
+          "status": "Bekliyor",
+          "date": "2026-11-03 16:44:08"
+        },
+        {
+          "offerId": "3663",
+          "offerTitle": "CINKOPAST NANE+ZENC...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 10,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-03 14:10:13"
+        },
+        {
+          "offerId": "3640",
+          "offerTitle": "MADECASSOL %1 40 GR...",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 30,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-02 13:28:49"
+        }
+      ],
+      "rank": 10,
+      "status": "BORCLU",
+      "statusLabel": "📉 Borçlu",
+      "statusBadge": "secondary"
+    },
+    {
+      "name": "Gökdelen Kule Eczanesi",
+      "gln": "8680001114474",
+      "officialBalance": -31118.39,
+      "pendingReceivable": 31558.7,
+      "pendingPayable": 11531.8,
+      "liveBalance": -11091.49,
+      "receivableDetails": [
+        {
+          "offerId": "3712",
+          "offerTitle": "D-COLEFOR 20.000 I....",
+          "buyer": "Ağabali Eczanesi",
+          "quantity": 20,
+          "unitPrice": 106.45,
+          "amount": 2129,
+          "status": "Gönderildi",
+          "date": "2026-11-05 10:53:46"
+        },
+        {
+          "offerId": "3712",
+          "offerTitle": "D-COLEFOR 20.000 I....",
+          "buyer": "Sahil Eczanesi",
+          "quantity": 20,
+          "unitPrice": 106.45,
+          "amount": 2129,
+          "status": "Gönderildi",
+          "date": "2026-11-05 10:41:57"
+        },
+        {
+          "offerId": "3711",
+          "offerTitle": "D-COLEFOR 50.000 I....",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 117.79,
+          "amount": 1177.9,
+          "status": "Bekliyor",
+          "date": "2026-11-04 17:46:15"
+        },
+        {
+          "offerId": "3712",
+          "offerTitle": "D-COLEFOR 20.000 I....",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 20,
+          "unitPrice": 106.45,
+          "amount": 2129,
+          "status": "Gönderildi",
+          "date": "2026-11-04 17:44:08"
+        },
+        {
+          "offerId": "3711",
+          "offerTitle": "D-COLEFOR 50.000 I....",
+          "buyer": "Simge Eczanesi",
+          "quantity": 10,
+          "unitPrice": 117.79,
+          "amount": 1177.9,
+          "status": "Bekliyor",
+          "date": "2026-11-04 17:43:31"
+        },
+        {
+          "offerId": "3711",
+          "offerTitle": "D-COLEFOR 50.000 I....",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 10,
+          "unitPrice": 117.79,
+          "amount": 1177.9,
+          "status": "Bekliyor",
+          "date": "2026-11-04 17:16:12"
+        },
+        {
+          "offerId": "3712",
+          "offerTitle": "D-COLEFOR 20.000 I....",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 20,
+          "unitPrice": 106.45,
+          "amount": 2129,
+          "status": "Gönderildi",
+          "date": "2026-11-04 17:15:47"
+        },
+        {
+          "offerId": "3712",
+          "offerTitle": "D-COLEFOR 20.000 I....",
+          "buyer": "Malkoçoğlu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 106.45,
+          "amount": 2129,
+          "status": "Gönderildi",
+          "date": "2026-11-06 10:51:03"
+        },
+        {
+          "offerId": "3712",
+          "offerTitle": "D-COLEFOR 20.000 I....",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 106.45,
+          "amount": 2129,
+          "status": "Gönderildi",
+          "date": "2026-11-05 15:32:17"
+        },
+        {
+          "offerId": "3711",
+          "offerTitle": "D-COLEFOR 50.000 I....",
+          "buyer": "Araştırma Eczanesi",
+          "quantity": 20,
+          "unitPrice": 117.79,
+          "amount": 2355.8,
+          "status": "Bekliyor",
+          "date": "2026-11-05 13:30:28"
+        },
+        {
+          "offerId": "3716",
+          "offerTitle": "JOSEI 30 MG 1 TAB.",
+          "buyer": "Sahil Eczanesi",
+          "quantity": 10,
+          "unitPrice": 403.9,
+          "amount": 4039,
+          "status": "Bekliyor",
+          "date": "2026-11-05 13:27:25"
+        },
+        {
+          "offerId": "alim_5",
+          "offerTitle": "D-COLEFOR 20.00...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 106.45,
+          "amount": 2129,
+          "status": "Gönderildi",
+          "date": "2026-11-05"
+        },
+        {
+          "offerId": "3712",
+          "offerTitle": "D-COLEFOR 20.000 I....",
+          "buyer": "Terme Eczanesi",
+          "quantity": 30,
+          "unitPrice": 106.45,
+          "amount": 3193.5,
+          "status": "Gönderildi",
+          "date": "2026-11-06 17:13:57"
+        },
+        {
+          "offerId": "3711",
+          "offerTitle": "D-COLEFOR 50.000 I....",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 10,
+          "unitPrice": 117.79,
+          "amount": 1177.9,
+          "status": "Rezerve",
+          "date": "2026-11-06 15:51:45"
+        },
+        {
+          "offerId": "3711",
+          "offerTitle": "D-COLEFOR 50.000 I....",
+          "buyer": "Terme Eczanesi",
+          "quantity": 20,
+          "unitPrice": 117.79,
+          "amount": 2355.8,
+          "status": "Rezerve",
+          "date": "2026-11-06 14:41:28"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "seller": "Terme Eczanesi",
+          "quantity": 15,
+          "unitPrice": 334.7,
+          "amount": 5020.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:34:51"
+        },
+        {
+          "offerId": "3722",
+          "offerTitle": "DOLGIT 50 GR KREM",
+          "seller": "Akalın Eczanesi",
+          "quantity": 25,
+          "unitPrice": 91.72,
+          "amount": 2293,
+          "status": "Gönderildi",
+          "date": "2026-11-05 12:45:59"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "seller": "Soğuksu Eczanesi",
+          "quantity": 30,
+          "unitPrice": 140.61,
+          "amount": 4218.3,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        }
+      ],
+      "rank": 11,
+      "status": "BORCLU",
+      "statusLabel": "📉 Borçlu",
+      "statusBadge": "secondary"
+    },
+    {
+      "name": "Dereköy Muşta",
+      "gln": "8680001113477",
+      "officialBalance": -6841.89,
+      "pendingReceivable": 3937,
+      "pendingPayable": 7574.6,
+      "liveBalance": -10479.49,
+      "receivableDetails": [
+        {
+          "offerId": "3690",
+          "offerTitle": "DOLVEN 100 ML PED S...",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 50,
+          "unitPrice": 78.74,
+          "amount": 3937,
+          "status": "Gönderildi",
+          "date": "2026-11-04 14:09:43"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "seller": "Hülya Eczanesi",
+          "quantity": 50,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:18:52"
+        },
+        {
+          "offerId": "3671",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 30,
+          "unitPrice": 99.62,
+          "amount": 2988.6,
+          "status": "Bekliyor",
+          "date": "2026-11-03 19:55:27"
+        },
+        {
+          "offerId": "3722",
+          "offerTitle": "DOLGIT 50 GR KREM",
+          "seller": "Akalın Eczanesi",
+          "quantity": 50,
+          "unitPrice": 91.72,
+          "amount": 4586,
+          "status": "Gönderildi",
+          "date": "2026-11-05 12:38:15"
+        }
+      ],
+      "rank": 12,
+      "status": "BORCLU",
+      "statusLabel": "📉 Borçlu",
+      "statusBadge": "secondary"
+    },
+    {
+      "name": "Terme Gümüş Eczanesi",
+      "gln": "8680001142989",
+      "officialBalance": 8755.39,
+      "pendingReceivable": 16679.51,
+      "pendingPayable": 35466.9,
+      "liveBalance": -10032,
+      "receivableDetails": [
+        {
+          "offerId": "3693",
+          "offerTitle": "MUKOTIK 100 ML COCU...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 5,
+          "unitPrice": 57.36,
+          "amount": 286.8,
+          "status": "Bekliyor",
+          "date": "2026-11-04 19:56:01"
+        },
+        {
+          "offerId": "3636",
+          "offerTitle": "DAPLIG 10 MG 28 FTB...",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 15,
+          "unitPrice": 238.08,
+          "amount": 3571.2,
+          "status": "Gönderildi",
+          "date": "2026-11-03 14:32:32"
+        },
+        {
+          "offerId": "3656",
+          "offerTitle": "FLUREND PLUS 30 ML ...",
+          "buyer": "Hasköy Malkoç Eczanesi",
+          "quantity": 10,
+          "unitPrice": 117.86,
+          "amount": 1178.6,
+          "status": "Bekliyor",
+          "date": "2026-11-03 13:43:44"
+        },
+        {
+          "offerId": "3656",
+          "offerTitle": "FLUREND PLUS 30 ML ...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 15,
+          "unitPrice": 117.86,
+          "amount": 1767.9,
+          "status": "Bekliyor",
+          "date": "2026-11-03 10:54:50"
+        },
+        {
+          "offerId": "3636",
+          "offerTitle": "DAPLIG 10 MG 28 FTB...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 15,
+          "unitPrice": 238.08,
+          "amount": 3571.2,
+          "status": "Gönderildi",
+          "date": "2026-11-02 14:44:32"
+        },
+        {
+          "offerId": "3636",
+          "offerTitle": "DAPLIG 10 MG 28 FTB...",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 238.08,
+          "amount": 4761.6,
+          "status": "Gönderildi",
+          "date": "2026-11-02 13:07:50"
+        },
+        {
+          "offerId": "3463",
+          "offerTitle": "POLİVİT ŞURUP",
+          "buyer": "Sevgi Eczanesi",
+          "quantity": 3,
+          "unitPrice": 71.04,
+          "amount": 213.12,
+          "status": "Bekliyor",
+          "date": "2026-10-30 23:46:41"
+        },
+        {
+          "offerId": "3408",
+          "offerTitle": "GLIFIX PLUS 15/850 ...",
+          "buyer": "Ağabali Eczanesi",
+          "quantity": 10,
+          "unitPrice": 125.77,
+          "amount": 1257.7,
+          "status": "Bekliyor",
+          "date": "2026-10-30 17:34:47"
+        },
+        {
+          "offerId": "3744",
+          "offerTitle": "DRYEX % 0.15 GOZ 10...",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 1,
+          "unitPrice": 71.39,
+          "amount": 71.39,
+          "status": "Gönderildi",
+          "date": "2026-11-06 17:06:01"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3714",
+          "offerTitle": "SEF 1 GR 16 TB",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 5,
+          "unitPrice": 220.11,
+          "amount": 1100.55,
+          "status": "Bekliyor",
+          "date": "2026-11-04 19:45:07"
+        },
+        {
+          "offerId": "3711",
+          "offerTitle": "D-COLEFOR 50.000 I....",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 10,
+          "unitPrice": 117.79,
+          "amount": 1177.9,
+          "status": "Bekliyor",
+          "date": "2026-11-04 17:16:12"
+        },
+        {
+          "offerId": "3712",
+          "offerTitle": "D-COLEFOR 20.000 I....",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 20,
+          "unitPrice": 106.45,
+          "amount": 2129,
+          "status": "Gönderildi",
+          "date": "2026-11-04 17:15:47"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "seller": "Hülya Eczanesi",
+          "quantity": 100,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:32:08"
+        },
+        {
+          "offerId": "3672",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 10,
+          "unitPrice": 79.37,
+          "amount": 793.7,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:05:37"
+        },
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 79.37,
+          "amount": 793.7,
+          "status": "Bekliyor",
+          "date": "2026-11-04 10:56:48"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "seller": "Terme Eczanesi",
+          "quantity": 2,
+          "unitPrice": 334.7,
+          "amount": 669.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 10:53:47"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 71.55,
+          "amount": 1431,
+          "status": "Bekliyor",
+          "date": "2026-11-04 10:52:50"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 121.64,
+          "amount": 2432.8,
+          "status": "Bekliyor",
+          "date": "2026-11-04 10:52:42"
+        },
+        {
+          "offerId": "3643",
+          "offerTitle": "A-FERIN FORT 30 TB",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 30,
+          "unitPrice": 69.69,
+          "amount": 2090.7,
+          "status": "Gönderildi",
+          "date": "2026-11-02 17:25:25"
+        },
+        {
+          "offerId": "3642",
+          "offerTitle": "DRYEX % 0.15 GOZ 10...",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 30,
+          "unitPrice": 71.39,
+          "amount": 2141.7,
+          "status": "Gönderildi",
+          "date": "2026-11-02 14:11:11"
+        },
+        {
+          "offerId": "3639",
+          "offerTitle": "HIRUDOID FORTE 40 G...",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 140.61,
+          "amount": 1406.1,
+          "status": "Gönderildi",
+          "date": "2026-11-02 14:10:31"
+        },
+        {
+          "offerId": "3625",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 60,
+          "unitPrice": 99.62,
+          "amount": 5977.2,
+          "status": "Bekliyor",
+          "date": "2026-11-02 10:30:26"
+        },
+        {
+          "offerId": "3725",
+          "offerTitle": "DOLVEN 100 ML PED S...",
+          "seller": "Güney Eczanesi",
+          "quantity": 60,
+          "unitPrice": 75.59,
+          "amount": 4535.4,
+          "status": "Bekliyor",
+          "date": "2026-11-05 15:43:45"
+        },
+        {
+          "offerId": "3558",
+          "offerTitle": "STREPSILS BAL-LIMON...",
+          "seller": "Cankor Eczanesi",
+          "quantity": 21,
+          "unitPrice": 196,
+          "amount": 4116,
+          "status": "Gönderildi",
+          "date": "2026-11-04 09:42:03"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "seller": "Soğuksu Eczanesi",
+          "quantity": 30,
+          "unitPrice": 140.61,
+          "amount": 4218.3,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "3735",
+          "offerTitle": "PROTONEX 40 MG 28 T...",
+          "seller": "Cankor Eczanesi",
+          "quantity": 5,
+          "unitPrice": 90.69,
+          "amount": 453.45,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:12:33"
+        }
+      ],
+      "rank": 13,
+      "status": "BORCLU",
+      "statusLabel": "📉 Borçlu",
+      "statusBadge": "secondary"
+    },
+    {
+      "name": "Dokuz Eylül Eczanesi",
+      "gln": "8680001260034",
+      "officialBalance": -82185.51,
+      "pendingReceivable": 116254.9,
+      "pendingPayable": 43402.55,
+      "liveBalance": -9333.16,
+      "receivableDetails": [
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "buyer": "Sevgi Eczanesi",
+          "quantity": 10,
+          "unitPrice": 73.05,
+          "amount": 730.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 23:12:44"
+        },
+        {
+          "offerId": "3688",
+          "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+          "buyer": "Sevgi Eczanesi",
+          "quantity": 10,
+          "unitPrice": 103.27,
+          "amount": 1032.7,
+          "status": "Bekliyor",
+          "date": "2026-11-04 23:11:56"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "buyer": "Ağabali Eczanesi",
+          "quantity": 12,
+          "unitPrice": 121.64,
+          "amount": 1459.68,
+          "status": "Bekliyor",
+          "date": "2026-11-04 15:47:44"
+        },
+        {
+          "offerId": "63",
+          "offerTitle": "BENEXOL B12 30 TB",
+          "buyer": "Araştırma Eczanesi",
+          "quantity": 20,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 15:37:24"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 10,
+          "unitPrice": 121.64,
+          "amount": 1216.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 15:15:48"
+        },
+        {
+          "offerId": "3684",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "buyer": "Akalın Eczanesi",
+          "quantity": 20,
+          "unitPrice": 71.55,
+          "amount": 1431,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:55:55"
+        },
+        {
+          "offerId": "3685",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "buyer": "Akalın Eczanesi",
+          "quantity": 40,
+          "unitPrice": 121.64,
+          "amount": 4865.6,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:55:08"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 5,
+          "unitPrice": 71.55,
+          "amount": 357.75,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:10:18"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 8,
+          "unitPrice": 121.64,
+          "amount": 973.12,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:10:06"
+        },
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "buyer": "Güney Eczanesi",
+          "quantity": 25,
+          "unitPrice": 79.37,
+          "amount": 1984.25,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:42:10"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "buyer": "Terme Eczanesi",
+          "quantity": 10,
+          "unitPrice": 73.05,
+          "amount": 730.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:16:06"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "buyer": "Terme Eczanesi",
+          "quantity": 10,
+          "unitPrice": 71.55,
+          "amount": 715.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:15:41"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "buyer": "Terme Eczanesi",
+          "quantity": 15,
+          "unitPrice": 121.64,
+          "amount": 1824.6,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:14:58"
+        },
+        {
+          "offerId": "3688",
+          "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+          "buyer": "Terme Eczanesi",
+          "quantity": 20,
+          "unitPrice": 103.27,
+          "amount": 2065.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:14:03"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "buyer": "Annelerparkı eczanesi",
+          "quantity": 20,
+          "unitPrice": 71.55,
+          "amount": 1431,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:54:36"
+        },
+        {
+          "offerId": "3688",
+          "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 15,
+          "unitPrice": 103.27,
+          "amount": 1549.05,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:36:57"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 60,
+          "unitPrice": 71.55,
+          "amount": 4293,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:35:32"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 60,
+          "unitPrice": 121.64,
+          "amount": 7298.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:35:17"
+        },
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 20,
+          "unitPrice": 79.37,
+          "amount": 1587.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:29:00"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 10,
+          "unitPrice": 73.05,
+          "amount": 730.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:28:49"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 10,
+          "unitPrice": 71.55,
+          "amount": 715.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:28:33"
+        },
+        {
+          "offerId": "3688",
+          "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 15,
+          "unitPrice": 103.27,
+          "amount": 1549.05,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:07:40"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 71.55,
+          "amount": 1431,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:57:41"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 25,
+          "unitPrice": 121.64,
+          "amount": 3041,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:54:15"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 15,
+          "unitPrice": 73.05,
+          "amount": 1095.75,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:50:50"
+        },
+        {
+          "offerId": "3688",
+          "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 15,
+          "unitPrice": 103.27,
+          "amount": 1549.05,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:49:28"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "buyer": "Cankor Eczanesi",
+          "quantity": 10,
+          "unitPrice": 73.05,
+          "amount": 730.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:47:43"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "buyer": "Cankor Eczanesi",
+          "quantity": 10,
+          "unitPrice": 121.64,
+          "amount": 1216.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:46:59"
+        },
+        {
+          "offerId": "3688",
+          "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+          "buyer": "Cankor Eczanesi",
+          "quantity": 10,
+          "unitPrice": 103.27,
+          "amount": 1032.7,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:46:21"
+        },
+        {
+          "offerId": "3688",
+          "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 103.27,
+          "amount": 1032.7,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:43:24"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 73.05,
+          "amount": 730.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:42:19"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "buyer": "Benek Eczanesi",
+          "quantity": 50,
+          "unitPrice": 71.55,
+          "amount": 3577.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:39:42"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "buyer": "Benek Eczanesi",
+          "quantity": 50,
+          "unitPrice": 121.64,
+          "amount": 6082,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:39:32"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "buyer": "Uysal Eczanesi",
+          "quantity": 20,
+          "unitPrice": 121.64,
+          "amount": 2432.8,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:34:59"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "buyer": "Uysal Eczanesi",
+          "quantity": 15,
+          "unitPrice": 73.05,
+          "amount": 1095.75,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:33:07"
+        },
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 79.37,
+          "amount": 793.7,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:31:17"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 70,
+          "unitPrice": 71.55,
+          "amount": 5008.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:30:41"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 120,
+          "unitPrice": 121.64,
+          "amount": 14596.8,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:30:23"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "buyer": "Sahil Eczanesi",
+          "quantity": 10,
+          "unitPrice": 73.05,
+          "amount": 730.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:27:29"
+        },
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "buyer": "Sahil Eczanesi",
+          "quantity": 10,
+          "unitPrice": 79.37,
+          "amount": 793.7,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:27:04"
+        },
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "buyer": "Hasköy Malkoç Eczanesi",
+          "quantity": 30,
+          "unitPrice": 79.37,
+          "amount": 2381.1,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:08:55"
+        },
+        {
+          "offerId": "3686",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "buyer": "Hasköy Malkoç Eczanesi",
+          "quantity": 11,
+          "unitPrice": 71.55,
+          "amount": 787.05,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:08:10"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "buyer": "Araştırma Eczanesi",
+          "quantity": 30,
+          "unitPrice": 121.64,
+          "amount": 3649.2,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:07:20"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "buyer": "Araştırma Eczanesi",
+          "quantity": 20,
+          "unitPrice": 71.55,
+          "amount": 1431,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:05:54"
+        },
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 10,
+          "unitPrice": 79.37,
+          "amount": 793.7,
+          "status": "Bekliyor",
+          "date": "2026-11-04 10:56:48"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 20,
+          "unitPrice": 71.55,
+          "amount": 1431,
+          "status": "Bekliyor",
+          "date": "2026-11-04 10:52:50"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 20,
+          "unitPrice": 121.64,
+          "amount": 2432.8,
+          "status": "Bekliyor",
+          "date": "2026-11-04 10:52:42"
+        },
+        {
+          "offerId": "3680",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "buyer": "Akalın Eczanesi",
+          "quantity": 20,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 10:34:24"
+        },
+        {
+          "offerId": "3679",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "buyer": "Akalın Eczanesi",
+          "quantity": 40,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 10:34:17"
+        },
+        {
+          "offerId": "3680",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "buyer": "Hasköy Malkoç Eczanesi",
+          "quantity": 11,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 10:21:55"
+        },
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "buyer": "Malkoçoğlu Eczanesi",
+          "quantity": 5,
+          "unitPrice": 79.37,
+          "amount": 396.85,
+          "status": "Bekliyor",
+          "date": "2026-11-04 09:24:22"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "buyer": "Malkoçoğlu Eczanesi",
+          "quantity": 10,
+          "unitPrice": 73.05,
+          "amount": 730.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 09:23:53"
+        },
+        {
+          "offerId": "3668",
+          "offerTitle": "ACETUDIL FORT 60 MG...",
+          "buyer": "Vural Eczanesi/Tekkeköy",
+          "quantity": 25,
+          "unitPrice": 88.45,
+          "amount": 2211.25,
+          "status": "Bekliyor",
+          "date": "2026-11-04 09:10:10"
+        },
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "buyer": "Vural Eczanesi/Tekkeköy",
+          "quantity": 20,
+          "unitPrice": 79.37,
+          "amount": 1587.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 09:08:23"
+        },
+        {
+          "offerId": "3588",
+          "offerTitle": "ZALAIN % 2 KREM",
+          "buyer": "Terme Eczanesi",
+          "quantity": 5,
+          "unitPrice": 79.54,
+          "amount": 397.7,
+          "status": "Bekliyor",
+          "date": "2026-11-03 21:35:16"
+        },
+        {
+          "offerId": "3668",
+          "offerTitle": "ACETUDIL FORT 60 MG...",
+          "buyer": "Hasköy Malkoç Eczanesi",
+          "quantity": 10,
+          "unitPrice": 88.45,
+          "amount": 884.5,
+          "status": "Bekliyor",
+          "date": "2026-11-03 18:02:49"
+        },
+        {
+          "offerId": "3668",
+          "offerTitle": "ACETUDIL FORT 60 MG...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 25,
+          "unitPrice": 88.45,
+          "amount": 2211.25,
+          "status": "Bekliyor",
+          "date": "2026-11-03 17:40:07"
+        },
+        {
+          "offerId": "3704",
+          "offerTitle": "GRIPIN 100 LU (NECI...",
+          "buyer": "Terme Eczanesi",
+          "quantity": 1,
+          "unitPrice": 89.8,
+          "amount": 89.8,
+          "status": "Gönderildi",
+          "date": "2026-11-05 15:31:16"
+        },
+        {
+          "offerId": "alim_7",
+          "offerTitle": "MISOL 50 MG 28 ...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 71.55,
+          "amount": 1431,
+          "status": "Rezerve",
+          "date": "2026-11-04"
+        },
+        {
+          "offerId": "alim_8",
+          "offerTitle": "MISOL 100 MG 28...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 25,
+          "unitPrice": 121.64,
+          "amount": 3041,
+          "status": "Rezerve",
+          "date": "2026-11-04"
+        },
+        {
+          "offerId": "alim_12",
+          "offerTitle": "MOXAI %0.5 GOZ ...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 15,
+          "unitPrice": 73.05,
+          "amount": 1095.75,
+          "status": "Rezerve",
+          "date": "2026-11-04"
+        },
+        {
+          "offerId": "alim_13",
+          "offerTitle": "MOXIDEXA %0.5+0...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 15,
+          "unitPrice": 103.27,
+          "amount": 1549.05,
+          "status": "Rezerve",
+          "date": "2026-11-04"
+        },
+        {
+          "offerId": "alim_15",
+          "offerTitle": "ACETUDIL FORT 6...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 25,
+          "unitPrice": 88.45,
+          "amount": 2211.25,
+          "status": "Rezerve",
+          "date": "2026-11-03"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3714",
+          "offerTitle": "SEF 1 GR 16 TB",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 5,
+          "unitPrice": 220.11,
+          "amount": 1100.55,
+          "status": "Bekliyor",
+          "date": "2026-11-05 09:37:13"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "seller": "Hülya Eczanesi",
+          "quantity": 40,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:40:35"
+        },
+        {
+          "offerId": "3663",
+          "offerTitle": "CINKOPAST NANE+ZENC...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 3,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-03 14:17:26"
+        },
+        {
+          "offerId": "3666",
+          "offerTitle": "CINKOPAST PORTAKAL+...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 3,
+          "unitPrice": 141,
+          "amount": 423,
+          "status": "Bekliyor",
+          "date": "2026-11-03 14:17:15"
+        },
+        {
+          "offerId": "3636",
+          "offerTitle": "DAPLIG 10 MG 28 FTB...",
+          "seller": "Terme Gümüş Eczanesi",
+          "quantity": 20,
+          "unitPrice": 238.08,
+          "amount": 4761.6,
+          "status": "Gönderildi",
+          "date": "2026-11-02 13:07:50"
+        },
+        {
+          "offerId": "3635",
+          "offerTitle": "DULESTER 60 MG 28 C...",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 15,
+          "unitPrice": 123.15,
+          "amount": 1847.25,
+          "status": "Gönderildi",
+          "date": "2026-11-02 13:06:33"
+        },
+        {
+          "offerId": "3625",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 30,
+          "unitPrice": 99.62,
+          "amount": 2988.6,
+          "status": "Bekliyor",
+          "date": "2026-11-02 10:31:32"
+        },
+        {
+          "offerId": "3621",
+          "offerTitle": "ZADISOL 1 MG 100 ML...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 15,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-10-31 16:59:15"
+        },
+        {
+          "offerId": "3617",
+          "offerTitle": "DESMONT 5/10 MG 30 ...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 25,
+          "unitPrice": 139.41,
+          "amount": 3485.25,
+          "status": "Gönderildi",
+          "date": "2026-10-30 18:15:34"
+        },
+        {
+          "offerId": "3618",
+          "offerTitle": "N-CORT NASAL SPREY",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 25,
+          "unitPrice": 127.24,
+          "amount": 3181,
+          "status": "Gönderildi",
+          "date": "2026-10-30 18:15:20"
+        },
+        {
+          "offerId": "3720",
+          "offerTitle": "GASVIN 500 MG 200 M...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 20,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-05 12:37:17"
+        },
+        {
+          "offerId": "3731",
+          "offerTitle": "GASVIN 500 MG 200 M...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 15,
+          "unitPrice": 112.06,
+          "amount": 1680.9,
+          "status": "Gönderildi",
+          "date": "2026-11-06 13:01:32"
+        },
+        {
+          "offerId": "3734",
+          "offerTitle": "CEFTINEX 600 MG 14 ...",
+          "seller": "Sahil Eczanesi",
+          "quantity": 3,
+          "unitPrice": 452.55,
+          "amount": 1357.65,
+          "status": "Rezerve",
+          "date": "2026-11-06 13:01:21"
+        },
+        {
+          "offerId": "3715",
+          "offerTitle": "MACROL MR 500 MG 14...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 15,
+          "unitPrice": 249.72,
+          "amount": 3745.8,
+          "status": "Rezerve",
+          "date": "2026-11-06 17:30:33"
+        },
+        {
+          "offerId": "3742",
+          "offerTitle": "CORASPIN 100 MG 30 ...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 150,
+          "unitPrice": 42.14,
+          "amount": 6321,
+          "status": "Rezerve",
+          "date": "2026-11-06 16:21:03"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "seller": "Soğuksu Eczanesi",
+          "quantity": 75,
+          "unitPrice": 140.61,
+          "amount": 10545.75,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "3748",
+          "offerTitle": "ERDOBIL 300 MG 20 C...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 20,
+          "unitPrice": 98.21,
+          "amount": 1964.2,
+          "status": "Gönderildi",
+          "date": "2026-11-06 17:38:48"
+        }
+      ],
+      "rank": 14,
+      "status": "BORCLU",
+      "statusLabel": "📉 Borçlu",
+      "statusBadge": "secondary"
+    },
+    {
+      "name": "Hülya Eczanesi",
+      "gln": "8680001423231",
+      "officialBalance": 17938.28,
+      "pendingReceivable": 9568,
+      "pendingPayable": 31578.19,
+      "liveBalance": -4071.91,
+      "receivableDetails": [
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "buyer": "Güney Eczanesi",
+          "quantity": 30,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:41:04"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 40,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:40:35"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "buyer": "Dereköy Muşta",
+          "quantity": 50,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:18:52"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "buyer": "Terme Eczanesi",
+          "quantity": 70,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:12:49"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 50,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:03:58"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "buyer": "Sahil Eczanesi",
+          "quantity": 40,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 13:01:13"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 100,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:32:08"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "buyer": "Ağabali Eczanesi",
+          "quantity": 40,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:29:44"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 30,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:29:25"
+        },
+        {
+          "offerId": "3604",
+          "offerTitle": "KONAZOL SAMPUAN",
+          "buyer": "Araştırma Eczanesi",
+          "quantity": 10,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-10-30 14:43:36"
+        },
+        {
+          "offerId": "3616",
+          "offerTitle": "OKSAPAR 4000 ANTI-X...",
+          "buyer": "Simge Eczanesi",
+          "quantity": 5,
+          "unitPrice": 513.8,
+          "amount": 2569,
+          "status": "Gönderildi",
+          "date": "2026-10-30 14:00:57"
+        },
+        {
+          "offerId": "alim_6",
+          "offerTitle": "RENNIE CIG 680 ...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 50,
+          "unitPrice": 139.98,
+          "amount": 6999,
+          "status": "Rezerve",
+          "date": "2026-11-04"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 5,
+          "unitPrice": 71.55,
+          "amount": 357.75,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:10:18"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 8,
+          "unitPrice": 121.64,
+          "amount": 973.12,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:10:06"
+        },
+        {
+          "offerId": "3690",
+          "offerTitle": "DOLVEN 100 ML PED S...",
+          "seller": "Dereköy Muşta",
+          "quantity": 50,
+          "unitPrice": 78.74,
+          "amount": 3937,
+          "status": "Gönderildi",
+          "date": "2026-11-04 14:09:43"
+        },
+        {
+          "offerId": "3694",
+          "offerTitle": "SERAIR 50/500 MCG ...",
+          "seller": "Terme Eczanesi",
+          "quantity": 5,
+          "unitPrice": 494.3,
+          "amount": 2471.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:09:22"
+        },
+        {
+          "offerId": "3669",
+          "offerTitle": "MUSKAZON TABLET",
+          "seller": "Akalın Eczanesi",
+          "quantity": 50,
+          "unitPrice": 73.9,
+          "amount": 3695,
+          "status": "Gönderildi",
+          "date": "2026-11-03 16:12:19"
+        },
+        {
+          "offerId": "3636",
+          "offerTitle": "DAPLIG 10 MG 28 FTB...",
+          "seller": "Terme Gümüş Eczanesi",
+          "quantity": 15,
+          "unitPrice": 238.08,
+          "amount": 3571.2,
+          "status": "Gönderildi",
+          "date": "2026-11-03 14:32:32"
+        },
+        {
+          "offerId": "3648",
+          "offerTitle": "RABIZA 20 MG 28 TB",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 20,
+          "unitPrice": 83.23,
+          "amount": 1664.6,
+          "status": "Gönderildi",
+          "date": "2026-11-02 16:16:25"
+        },
+        {
+          "offerId": "3640",
+          "offerTitle": "MADECASSOL %1 40 GR...",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Gönderildi",
+          "date": "2026-11-02 14:52:27"
+        },
+        {
+          "offerId": "3638",
+          "offerTitle": "APIKOBAL 30 TB",
+          "seller": "Yeni Yaşam Eczanesi",
+          "quantity": 15,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Gönderildi",
+          "date": "2026-11-02 14:44:27"
+        },
+        {
+          "offerId": "3645",
+          "offerTitle": "HAMAZINC 30 GR KREM",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 10,
+          "unitPrice": 59.14,
+          "amount": 591.4,
+          "status": "Gönderildi",
+          "date": "2026-11-02 14:42:16"
+        },
+        {
+          "offerId": "3625",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 20,
+          "unitPrice": 99.62,
+          "amount": 1992.4,
+          "status": "Bekliyor",
+          "date": "2026-11-02 10:35:27"
+        },
+        {
+          "offerId": "3558",
+          "offerTitle": "STREPSILS BAL-LIMON...",
+          "seller": "Cankor Eczanesi",
+          "quantity": 7,
+          "unitPrice": 196,
+          "amount": 1372,
+          "status": "Gönderildi",
+          "date": "2026-11-04 09:41:51"
+        },
+        {
+          "offerId": "3748",
+          "offerTitle": "ERDOBIL 300 MG 20 C...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 20,
+          "unitPrice": 98.21,
+          "amount": 1964.2,
+          "status": "Gönderildi",
+          "date": "2026-11-06 17:33:02"
+        },
+        {
+          "offerId": "3740",
+          "offerTitle": "JELGO JEL 50 GR",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 30,
+          "unitPrice": 96.08,
+          "amount": 2882.4,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:31:59"
+        },
+        {
+          "offerId": "3711",
+          "offerTitle": "D-COLEFOR 50.000 I....",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 10,
+          "unitPrice": 117.79,
+          "amount": 1177.9,
+          "status": "Rezerve",
+          "date": "2026-11-06 15:51:45"
+        },
+        {
+          "offerId": "3738",
+          "offerTitle": "PANTACTIVE 40 MG 28...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 8,
+          "unitPrice": 87.29,
+          "amount": 698.32,
+          "status": "Gönderildi",
+          "date": "2026-11-06 15:27:15"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "seller": "Soğuksu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 140.61,
+          "amount": 2812.2,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "3747",
+          "offerTitle": "COLEDAN-D3 10ML ORA...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 15,
+          "unitPrice": 94.48,
+          "amount": 1417.2,
+          "status": "Rezerve",
+          "date": "2026-11-06 17:37:24"
+        }
+      ],
+      "rank": 15,
+      "status": "BORCLU",
+      "statusLabel": "📉 Borçlu",
+      "statusBadge": "secondary"
+    },
+    {
+      "name": "Yörükler Eczanesi",
+      "gln": "8680001900374",
+      "officialBalance": 0,
+      "pendingReceivable": 0,
+      "pendingPayable": 0,
+      "liveBalance": 0,
+      "receivableDetails": [],
+      "payableDetails": [],
+      "rank": 16,
+      "status": "DENGEDE",
+      "statusLabel": "⚖️ Dengede",
+      "statusBadge": "info"
+    },
+    {
+      "name": "Turgut Eczanesi",
+      "gln": "8680001460069",
+      "officialBalance": 0,
+      "pendingReceivable": 0,
+      "pendingPayable": 0,
+      "liveBalance": 0,
+      "receivableDetails": [],
+      "payableDetails": [],
+      "rank": 17,
+      "status": "DENGEDE",
+      "statusLabel": "⚖️ Dengede",
+      "statusBadge": "info"
+    },
+    {
+      "name": "Yeni Ayvacık Eczanesi",
+      "gln": "8680001101085",
+      "officialBalance": 191.77,
+      "pendingReceivable": 0,
+      "pendingPayable": 0,
+      "liveBalance": 191.77,
+      "receivableDetails": [],
+      "payableDetails": [],
+      "rank": 18,
+      "status": "DENGEDE",
+      "statusLabel": "⚖️ Dengede",
+      "statusBadge": "info"
+    },
+    {
+      "name": "Simge Eczanesi",
+      "gln": "8680001487608",
+      "officialBalance": 18955.25,
+      "pendingReceivable": 2198.25,
+      "pendingPayable": 20640.6,
+      "liveBalance": 512.9,
+      "receivableDetails": [
+        {
+          "offerId": "3230",
+          "offerTitle": "DERMOVATE MERHEM 50...",
+          "buyer": "Terme Eczanesi",
+          "quantity": 25,
+          "unitPrice": 87.93,
+          "amount": 2198.25,
+          "status": "Gönderildi",
+          "date": "2026-11-03 21:38:28"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3711",
+          "offerTitle": "D-COLEFOR 50.000 I....",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 10,
+          "unitPrice": 117.79,
+          "amount": 1177.9,
+          "status": "Bekliyor",
+          "date": "2026-11-04 17:43:31"
+        },
+        {
+          "offerId": "3698",
+          "offerTitle": "ERTES 72 1,5 MG 1 T...",
+          "seller": "Sahil Eczanesi",
+          "quantity": 10,
+          "unitPrice": 306.81,
+          "amount": 3068.1,
+          "status": "Gönderildi",
+          "date": "2026-11-04 16:29:52"
+        },
+        {
+          "offerId": "3676",
+          "offerTitle": "HAMAZINC 30 GR KREM",
+          "seller": "Akalın Eczanesi",
+          "quantity": 20,
+          "unitPrice": 59.14,
+          "amount": 1182.8,
+          "status": "Gönderildi",
+          "date": "2026-11-04 15:15:59"
+        },
+        {
+          "offerId": "3625",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 80,
+          "unitPrice": 99.62,
+          "amount": 7969.6,
+          "status": "Bekliyor",
+          "date": "2026-11-02 10:56:50"
+        },
+        {
+          "offerId": "3616",
+          "offerTitle": "OKSAPAR 4000 ANTI-X...",
+          "seller": "Hülya Eczanesi",
+          "quantity": 5,
+          "unitPrice": 513.8,
+          "amount": 2569,
+          "status": "Gönderildi",
+          "date": "2026-10-30 14:00:57"
+        },
+        {
+          "offerId": "3722",
+          "offerTitle": "DOLGIT 50 GR KREM",
+          "seller": "Akalın Eczanesi",
+          "quantity": 30,
+          "unitPrice": 91.72,
+          "amount": 2751.6,
+          "status": "Gönderildi",
+          "date": "2026-11-05 12:41:41"
+        },
+        {
+          "offerId": "3740",
+          "offerTitle": "JELGO JEL 50 GR",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 20,
+          "unitPrice": 96.08,
+          "amount": 1921.6,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:32:05"
+        }
+      ],
+      "rank": 19,
+      "status": "DENGEDE",
+      "statusLabel": "⚖️ Dengede",
+      "statusBadge": "info"
+    },
+    {
+      "name": "Duruşehir Eczanesi",
+      "gln": "8680001515431",
+      "officialBalance": 25388.05,
+      "pendingReceivable": 0,
+      "pendingPayable": 15067,
+      "liveBalance": 10321.05,
+      "receivableDetails": [],
+      "payableDetails": [
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 100,
+          "unitPrice": 99.62,
+          "amount": 9962,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:52:19"
+        },
+        {
+          "offerId": "3669",
+          "offerTitle": "MUSKAZON TABLET",
+          "seller": "Akalın Eczanesi",
+          "quantity": 50,
+          "unitPrice": 73.9,
+          "amount": 3695,
+          "status": "Gönderildi",
+          "date": "2026-11-03 16:00:01"
+        },
+        {
+          "offerId": "3663",
+          "offerTitle": "CINKOPAST NANE+ZENC...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 10,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-03 14:46:15"
+        },
+        {
+          "offerId": "3666",
+          "offerTitle": "CINKOPAST PORTAKAL+...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 10,
+          "unitPrice": 141,
+          "amount": 1410,
+          "status": "Bekliyor",
+          "date": "2026-11-03 14:46:10"
+        }
+      ],
+      "rank": 20,
+      "status": "ALACAKLI",
+      "statusLabel": "✅ Alacaklı",
+      "statusBadge": "success"
+    },
+    {
+      "name": "Uysal Eczanesi",
+      "gln": "8680001484652",
+      "officialBalance": 16792.94,
+      "pendingReceivable": 0,
+      "pendingPayable": 3528.55,
+      "liveBalance": 13264.39,
+      "receivableDetails": [],
+      "payableDetails": [
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 121.64,
+          "amount": 2432.8,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:34:59"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 15,
+          "unitPrice": 73.05,
+          "amount": 1095.75,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:33:07"
+        }
+      ],
+      "rank": 21,
+      "status": "ALACAKLI",
+      "statusLabel": "✅ Alacaklı",
+      "statusBadge": "success"
+    },
+    {
+      "name": "Akalın Eczanesi",
+      "gln": "8680001446223",
+      "officialBalance": 31346.72,
+      "pendingReceivable": 29515.25,
+      "pendingPayable": 42226.05,
+      "liveBalance": 18635.92,
+      "receivableDetails": [
+        {
+          "offerId": "3709",
+          "offerTitle": "LIVERCOL 10 MG 28 T...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 20,
+          "unitPrice": 98.97,
+          "amount": 1979.4,
+          "status": "Gönderildi",
+          "date": "2026-11-04 17:13:18"
+        },
+        {
+          "offerId": "3676",
+          "offerTitle": "HAMAZINC 30 GR KREM",
+          "buyer": "Simge Eczanesi",
+          "quantity": 20,
+          "unitPrice": 59.14,
+          "amount": 1182.8,
+          "status": "Gönderildi",
+          "date": "2026-11-04 15:15:59"
+        },
+        {
+          "offerId": "3681",
+          "offerTitle": "LETU 2,5 MG 30 FILM...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 3,
+          "unitPrice": 294.7,
+          "amount": 884.1,
+          "status": "Gönderildi",
+          "date": "2026-11-04 12:30:06"
+        },
+        {
+          "offerId": "3675",
+          "offerTitle": "DEVIT-3 15 ML DAMLA",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 15,
+          "unitPrice": 99.37,
+          "amount": 1490.55,
+          "status": "Gönderildi",
+          "date": "2026-11-04 12:28:11"
+        },
+        {
+          "offerId": "3681",
+          "offerTitle": "LETU 2,5 MG 30 FILM...",
+          "buyer": "Hasköy Malkoç Eczanesi",
+          "quantity": 6,
+          "unitPrice": 294.7,
+          "amount": 1768.2,
+          "status": "Gönderildi",
+          "date": "2026-11-04 11:08:32"
+        },
+        {
+          "offerId": "3669",
+          "offerTitle": "MUSKAZON TABLET",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 50,
+          "unitPrice": 73.9,
+          "amount": 3695,
+          "status": "Gönderildi",
+          "date": "2026-11-03 16:12:19"
+        },
+        {
+          "offerId": "3669",
+          "offerTitle": "MUSKAZON TABLET",
+          "buyer": "Duruşehir Eczanesi",
+          "quantity": 50,
+          "unitPrice": 73.9,
+          "amount": 3695,
+          "status": "Gönderildi",
+          "date": "2026-11-03 16:00:01"
+        },
+        {
+          "offerId": "3722",
+          "offerTitle": "DOLGIT 50 GR KREM",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 35,
+          "unitPrice": 91.72,
+          "amount": 3210.2,
+          "status": "Gönderildi",
+          "date": "2026-11-05 12:50:33"
+        },
+        {
+          "offerId": "3722",
+          "offerTitle": "DOLGIT 50 GR KREM",
+          "buyer": "Gökdelen Kule Eczanesi",
+          "quantity": 25,
+          "unitPrice": 91.72,
+          "amount": 2293,
+          "status": "Gönderildi",
+          "date": "2026-11-05 12:45:59"
+        },
+        {
+          "offerId": "3722",
+          "offerTitle": "DOLGIT 50 GR KREM",
+          "buyer": "Simge Eczanesi",
+          "quantity": 30,
+          "unitPrice": 91.72,
+          "amount": 2751.6,
+          "status": "Gönderildi",
+          "date": "2026-11-05 12:41:41"
+        },
+        {
+          "offerId": "3722",
+          "offerTitle": "DOLGIT 50 GR KREM",
+          "buyer": "Dereköy Muşta",
+          "quantity": 50,
+          "unitPrice": 91.72,
+          "amount": 4586,
+          "status": "Gönderildi",
+          "date": "2026-11-05 12:38:15"
+        },
+        {
+          "offerId": "3709",
+          "offerTitle": "LIVERCOL 10 MG 28 T...",
+          "buyer": "Terme Eczanesi",
+          "quantity": 20,
+          "unitPrice": 98.97,
+          "amount": 1979.4,
+          "status": "Gönderildi",
+          "date": "2026-11-06 15:59:53"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3130",
+          "offerTitle": "VEGAFERON FORT 30 T...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 123.85,
+          "amount": 1238.5,
+          "status": "Bekliyor",
+          "date": "2026-11-05 00:21:27"
+        },
+        {
+          "offerId": "3714",
+          "offerTitle": "SEF 1 GR 16 TB",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 5,
+          "unitPrice": 220.11,
+          "amount": 1100.55,
+          "status": "Bekliyor",
+          "date": "2026-11-05 00:19:37"
+        },
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 40,
+          "unitPrice": 99.62,
+          "amount": 3984.8,
+          "status": "Bekliyor",
+          "date": "2026-11-04 16:45:23"
+        },
+        {
+          "offerId": "3684",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 71.55,
+          "amount": 1431,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:55:55"
+        },
+        {
+          "offerId": "3685",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 40,
+          "unitPrice": 121.64,
+          "amount": 4865.6,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:55:08"
+        },
+        {
+          "offerId": "3680",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 10:34:24"
+        },
+        {
+          "offerId": "3679",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 40,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 10:34:17"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "seller": "Terme Eczanesi",
+          "quantity": 5,
+          "unitPrice": 334.7,
+          "amount": 1673.5,
+          "status": "Bekliyor",
+          "date": "2026-11-03 23:15:18"
+        },
+        {
+          "offerId": "3733",
+          "offerTitle": "TILANTA 90 MG 56 FT...",
+          "seller": "Malkoçoğlu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 587.68,
+          "amount": 11753.6,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:24:28"
+        },
+        {
+          "offerId": "3725",
+          "offerTitle": "DOLVEN 100 ML PED S...",
+          "seller": "Güney Eczanesi",
+          "quantity": 100,
+          "unitPrice": 75.59,
+          "amount": 7559,
+          "status": "Bekliyor",
+          "date": "2026-11-05 16:19:33"
+        },
+        {
+          "offerId": "3718",
+          "offerTitle": "GLIFLOMED 25 MG 30 ...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 327.29,
+          "amount": 3272.9,
+          "status": "Bekliyor",
+          "date": "2026-11-05 14:19:37"
+        },
+        {
+          "offerId": "3738",
+          "offerTitle": "PANTACTIVE 40 MG 28...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 50,
+          "unitPrice": 87.29,
+          "amount": 4364.5,
+          "status": "Rezerve",
+          "date": "2026-11-06 14:12:10"
+        },
+        {
+          "offerId": "3748",
+          "offerTitle": "ERDOBIL 300 MG 20 C...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 10,
+          "unitPrice": 98.21,
+          "amount": 982.1,
+          "status": "Gönderildi",
+          "date": "2026-11-06 17:38:46"
+        }
+      ],
+      "rank": 22,
+      "status": "ALACAKLI",
+      "statusLabel": "✅ Alacaklı",
+      "statusBadge": "success"
+    },
+    {
+      "name": "Araştırma Eczanesi",
+      "gln": "8680001134861",
+      "officialBalance": 30737.89,
+      "pendingReceivable": 2636,
+      "pendingPayable": 12536.8,
+      "liveBalance": 20837.09,
+      "receivableDetails": [
+        {
+          "offerId": "alim_2",
+          "offerTitle": "GRIPIN 100 LU (...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 1,
+          "unitPrice": 1318,
+          "amount": 1318,
+          "status": "Gönderildi",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "3737",
+          "offerTitle": "GRIPIN 100 LU (NECI...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 1,
+          "unitPrice": 1318,
+          "amount": 1318,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:39:35"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "63",
+          "offerTitle": "BENEXOL B12 30 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 15:37:24"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 30,
+          "unitPrice": 121.64,
+          "amount": 3649.2,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:07:20"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 71.55,
+          "amount": 1431,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:05:54"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "seller": "Terme Eczanesi",
+          "quantity": 5,
+          "unitPrice": 334.7,
+          "amount": 1673.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 08:49:30"
+        },
+        {
+          "offerId": "3604",
+          "offerTitle": "KONAZOL SAMPUAN",
+          "seller": "Hülya Eczanesi",
+          "quantity": 10,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-10-30 14:43:36"
+        },
+        {
+          "offerId": "3237",
+          "offerTitle": "VENTOLIN 100 MCG IN...",
+          "seller": "Kavak Eczanesi",
+          "quantity": 10,
+          "unitPrice": 106.15,
+          "amount": 1061.5,
+          "status": "Bekliyor",
+          "date": "2026-10-30 12:02:08"
+        },
+        {
+          "offerId": "3711",
+          "offerTitle": "D-COLEFOR 50.000 I....",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 20,
+          "unitPrice": 117.79,
+          "amount": 2355.8,
+          "status": "Bekliyor",
+          "date": "2026-11-05 13:30:28"
+        },
+        {
+          "offerId": "3126",
+          "offerTitle": "DICLOFLAM 50 MG 20 ...",
+          "seller": "Terme Eczanesi",
+          "quantity": 30,
+          "unitPrice": 78.86,
+          "amount": 2365.8,
+          "status": "Gönderildi",
+          "date": "2026-11-04 15:58:59"
+        }
+      ],
+      "rank": 23,
+      "status": "ALACAKLI",
+      "statusLabel": "✅ Alacaklı",
+      "statusBadge": "success"
+    },
+    {
+      "name": "Sevgi Eczanesi",
+      "gln": "8680001108497",
+      "officialBalance": -23206.8,
+      "pendingReceivable": 68341.1,
+      "pendingPayable": 21651.22,
+      "liveBalance": 23483.08,
+      "receivableDetails": [
+        {
+          "offerId": "3714",
+          "offerTitle": "SEF 1 GR 16 TB",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 5,
+          "unitPrice": 220.11,
+          "amount": 1100.55,
+          "status": "Bekliyor",
+          "date": "2026-11-05 09:37:13"
+        },
+        {
+          "offerId": "3713",
+          "offerTitle": "FULSAC 20 MG 24 KAP",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 10,
+          "unitPrice": 92.68,
+          "amount": 926.8,
+          "status": "Gönderildi",
+          "date": "2026-11-05 09:09:23"
+        },
+        {
+          "offerId": "3714",
+          "offerTitle": "SEF 1 GR 16 TB",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 5,
+          "unitPrice": 220.11,
+          "amount": 1100.55,
+          "status": "Bekliyor",
+          "date": "2026-11-05 09:09:06"
+        },
+        {
+          "offerId": "3714",
+          "offerTitle": "SEF 1 GR 16 TB",
+          "buyer": "Akalın Eczanesi",
+          "quantity": 5,
+          "unitPrice": 220.11,
+          "amount": 1100.55,
+          "status": "Bekliyor",
+          "date": "2026-11-05 00:19:37"
+        },
+        {
+          "offerId": "3714",
+          "offerTitle": "SEF 1 GR 16 TB",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 5,
+          "unitPrice": 220.11,
+          "amount": 1100.55,
+          "status": "Bekliyor",
+          "date": "2026-11-04 19:45:07"
+        },
+        {
+          "offerId": "3713",
+          "offerTitle": "FULSAC 20 MG 24 KAP",
+          "buyer": "Annelerparkı eczanesi",
+          "quantity": 15,
+          "unitPrice": 92.68,
+          "amount": 1390.2,
+          "status": "Bekliyor",
+          "date": "2026-11-04 18:04:43"
+        },
+        {
+          "offerId": "3714",
+          "offerTitle": "SEF 1 GR 16 TB",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 25,
+          "unitPrice": 220.11,
+          "amount": 5502.75,
+          "status": "Bekliyor",
+          "date": "2026-11-04 17:56:51"
+        },
+        {
+          "offerId": "3672",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 10,
+          "unitPrice": 79.37,
+          "amount": 793.7,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:05:37"
+        },
+        {
+          "offerId": "3663",
+          "offerTitle": "CINKOPAST NANE+ZENC...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 2,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-03 18:51:57"
+        },
+        {
+          "offerId": "3666",
+          "offerTitle": "CINKOPAST PORTAKAL+...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 2,
+          "unitPrice": 141,
+          "amount": 282,
+          "status": "Bekliyor",
+          "date": "2026-11-03 18:51:33"
+        },
+        {
+          "offerId": "3672",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 30,
+          "unitPrice": 79.37,
+          "amount": 2381.1,
+          "status": "Gönderildi",
+          "date": "2026-11-03 18:50:46"
+        },
+        {
+          "offerId": "3666",
+          "offerTitle": "CINKOPAST PORTAKAL+...",
+          "buyer": "Erturan Eczanesi",
+          "quantity": 10,
+          "unitPrice": 141,
+          "amount": 1410,
+          "status": "Bekliyor",
+          "date": "2026-11-03 16:44:08"
+        },
+        {
+          "offerId": "3663",
+          "offerTitle": "CINKOPAST NANE+ZENC...",
+          "buyer": "Duruşehir Eczanesi",
+          "quantity": 10,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-03 14:46:15"
+        },
+        {
+          "offerId": "3666",
+          "offerTitle": "CINKOPAST PORTAKAL+...",
+          "buyer": "Duruşehir Eczanesi",
+          "quantity": 10,
+          "unitPrice": 141,
+          "amount": 1410,
+          "status": "Bekliyor",
+          "date": "2026-11-03 14:46:10"
+        },
+        {
+          "offerId": "3666",
+          "offerTitle": "CINKOPAST PORTAKAL+...",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 5,
+          "unitPrice": 141,
+          "amount": 705,
+          "status": "Bekliyor",
+          "date": "2026-11-03 14:30:12"
+        },
+        {
+          "offerId": "3663",
+          "offerTitle": "CINKOPAST NANE+ZENC...",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 3,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-03 14:17:26"
+        },
+        {
+          "offerId": "3666",
+          "offerTitle": "CINKOPAST PORTAKAL+...",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 3,
+          "unitPrice": 141,
+          "amount": 423,
+          "status": "Bekliyor",
+          "date": "2026-11-03 14:17:15"
+        },
+        {
+          "offerId": "3663",
+          "offerTitle": "CINKOPAST NANE+ZENC...",
+          "buyer": "Erturan Eczanesi",
+          "quantity": 10,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-03 14:10:13"
+        },
+        {
+          "offerId": "3663",
+          "offerTitle": "CINKOPAST NANE+ZENC...",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 5,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-03 14:09:57"
+        },
+        {
+          "offerId": "3645",
+          "offerTitle": "HAMAZINC 30 GR KREM",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 10,
+          "unitPrice": 59.14,
+          "amount": 591.4,
+          "status": "Gönderildi",
+          "date": "2026-11-02 14:42:16"
+        },
+        {
+          "offerId": "3621",
+          "offerTitle": "ZADISOL 1 MG 100 ML...",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 15,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-10-31 16:59:15"
+        },
+        {
+          "offerId": "3621",
+          "offerTitle": "ZADISOL 1 MG 100 ML...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 15,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-10-30 19:37:42"
+        },
+        {
+          "offerId": "3617",
+          "offerTitle": "DESMONT 5/10 MG 30 ...",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 25,
+          "unitPrice": 139.41,
+          "amount": 3485.25,
+          "status": "Gönderildi",
+          "date": "2026-10-30 18:15:34"
+        },
+        {
+          "offerId": "3618",
+          "offerTitle": "N-CORT NASAL SPREY",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 25,
+          "unitPrice": 127.24,
+          "amount": 3181,
+          "status": "Gönderildi",
+          "date": "2026-10-30 18:15:20"
+        },
+        {
+          "offerId": "3714",
+          "offerTitle": "SEF 1 GR 16 TB",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 35,
+          "unitPrice": 220.11,
+          "amount": 7703.85,
+          "status": "Bekliyor",
+          "date": "2026-11-05 15:32:30"
+        },
+        {
+          "offerId": "alim_1",
+          "offerTitle": "COLEDAN-D3 10ML...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 94.48,
+          "amount": 1889.6,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "alim_4",
+          "offerTitle": "SEF 1 GR 16 TB",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 35,
+          "unitPrice": 220.11,
+          "amount": 7703.85,
+          "status": "Rezerve",
+          "date": "2026-11-05"
+        },
+        {
+          "offerId": "3743",
+          "offerTitle": "CORASPIN 100 MG 30 ...",
+          "buyer": "Annelerparkı eczanesi",
+          "quantity": 100,
+          "unitPrice": 42.14,
+          "amount": 4214,
+          "status": "Rezerve",
+          "date": "2026-11-06 17:30:04"
+        },
+        {
+          "offerId": "3747",
+          "offerTitle": "COLEDAN-D3 10ML ORA...",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 94.48,
+          "amount": 944.8,
+          "status": "Rezerve",
+          "date": "2026-11-06 17:01:20"
+        },
+        {
+          "offerId": "3742",
+          "offerTitle": "CORASPIN 100 MG 30 ...",
+          "buyer": "Güney Eczanesi",
+          "quantity": 150,
+          "unitPrice": 42.14,
+          "amount": 6321,
+          "status": "Rezerve",
+          "date": "2026-11-06 16:22:57"
+        },
+        {
+          "offerId": "3742",
+          "offerTitle": "CORASPIN 100 MG 30 ...",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 150,
+          "unitPrice": 42.14,
+          "amount": 6321,
+          "status": "Rezerve",
+          "date": "2026-11-06 16:21:03"
+        },
+        {
+          "offerId": "3747",
+          "offerTitle": "COLEDAN-D3 10ML ORA...",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 15,
+          "unitPrice": 94.48,
+          "amount": 1417.2,
+          "status": "Rezerve",
+          "date": "2026-11-06 17:37:24"
+        },
+        {
+          "offerId": "3747",
+          "offerTitle": "COLEDAN-D3 10ML ORA...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 94.48,
+          "amount": 944.8,
+          "status": "Rezerve",
+          "date": "2026-11-06 18:04:05"
+        },
+        {
+          "offerId": "3747",
+          "offerTitle": "COLEDAN-D3 10ML ORA...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 94.48,
+          "amount": 1889.6,
+          "status": "Rezerve",
+          "date": "2026-11-06 18:02:03"
+        },
+        {
+          "offerId": "3743",
+          "offerTitle": "CORASPIN 100 MG 30 ...",
+          "buyer": "Ağabali Eczanesi",
+          "quantity": 50,
+          "unitPrice": 42.14,
+          "amount": 2107,
+          "status": "Rezerve",
+          "date": "2026-11-06 17:59:04"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 73.05,
+          "amount": 730.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 23:12:44"
+        },
+        {
+          "offerId": "3688",
+          "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 103.27,
+          "amount": 1032.7,
+          "status": "Bekliyor",
+          "date": "2026-11-04 23:11:56"
+        },
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 20,
+          "unitPrice": 99.62,
+          "amount": 1992.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 16:44:54"
+        },
+        {
+          "offerId": "3671",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 30,
+          "unitPrice": 99.62,
+          "amount": 2988.6,
+          "status": "Bekliyor",
+          "date": "2026-11-03 18:43:54"
+        },
+        {
+          "offerId": "3463",
+          "offerTitle": "POLİVİT ŞURUP",
+          "seller": "Terme Gümüş Eczanesi",
+          "quantity": 3,
+          "unitPrice": 71.04,
+          "amount": 213.12,
+          "status": "Bekliyor",
+          "date": "2026-10-30 23:46:41"
+        },
+        {
+          "offerId": "3718",
+          "offerTitle": "GLIFLOMED 25 MG 30 ...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 20,
+          "unitPrice": 327.29,
+          "amount": 6545.8,
+          "status": "Bekliyor",
+          "date": "2026-11-05 14:55:15"
+        },
+        {
+          "offerId": "3748",
+          "offerTitle": "ERDOBIL 300 MG 20 C...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 30,
+          "unitPrice": 98.21,
+          "amount": 2946.3,
+          "status": "Gönderildi",
+          "date": "2026-11-06 17:38:49"
+        },
+        {
+          "offerId": "3730",
+          "offerTitle": "ZINCO 25 MG 5 ML 10...",
+          "seller": "Çatalçam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 98.35,
+          "amount": 983.5,
+          "status": "Rezerve",
+          "date": "2026-11-06 18:33:27"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "seller": "Soğuksu Eczanesi",
+          "quantity": 30,
+          "unitPrice": 140.61,
+          "amount": 4218.3,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        }
+      ],
+      "rank": 24,
+      "status": "ALACAKLI",
+      "statusLabel": "✅ Alacaklı",
+      "statusBadge": "success"
+    },
+    {
+      "name": "Duygu Eczanesi",
+      "gln": "8680001511051",
+      "officialBalance": 38404.89,
+      "pendingReceivable": 0,
+      "pendingPayable": 0,
+      "liveBalance": 38404.89,
+      "receivableDetails": [],
+      "payableDetails": [],
+      "rank": 25,
+      "status": "ALACAKLI",
+      "statusLabel": "✅ Alacaklı",
+      "statusBadge": "success"
+    },
+    {
+      "name": "Malkoçoğlu Eczanesi",
+      "gln": "8680001127214",
+      "officialBalance": -109.52,
+      "pendingReceivable": 47014.4,
+      "pendingPayable": 5248.75,
+      "liveBalance": 41656.13,
+      "receivableDetails": [
+        {
+          "offerId": "3733",
+          "offerTitle": "TILANTA 90 MG 56 FT...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 10,
+          "unitPrice": 587.68,
+          "amount": 5876.8,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:34:34"
+        },
+        {
+          "offerId": "3733",
+          "offerTitle": "TILANTA 90 MG 56 FT...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 587.68,
+          "amount": 5876.8,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:27:08"
+        },
+        {
+          "offerId": "3733",
+          "offerTitle": "TILANTA 90 MG 56 FT...",
+          "buyer": "Akalın Eczanesi",
+          "quantity": 20,
+          "unitPrice": 587.68,
+          "amount": 11753.6,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:24:28"
+        },
+        {
+          "offerId": "3733",
+          "offerTitle": "TILANTA 90 MG 56 FT...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 587.68,
+          "amount": 11753.6,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:15:47"
+        },
+        {
+          "offerId": "alim_3",
+          "offerTitle": "TILANTA 90 MG 5...",
+          "buyer": "Soğuksu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 587.68,
+          "amount": 11753.6,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 5,
+          "unitPrice": 79.37,
+          "amount": 396.85,
+          "status": "Bekliyor",
+          "date": "2026-11-04 09:24:22"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 73.05,
+          "amount": 730.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 09:23:53"
+        },
+        {
+          "offerId": "3712",
+          "offerTitle": "D-COLEFOR 20.000 I....",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 20,
+          "unitPrice": 106.45,
+          "amount": 2129,
+          "status": "Gönderildi",
+          "date": "2026-11-06 10:51:03"
+        },
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 20,
+          "unitPrice": 99.62,
+          "amount": 1992.4,
+          "status": "Bekliyor",
+          "date": "2026-11-05 17:57:51"
+        }
+      ],
+      "rank": 26,
+      "status": "ALACAKLI",
+      "statusLabel": "✅ Alacaklı",
+      "statusBadge": "success"
+    },
+    {
+      "name": "Annelerparkı eczanesi",
+      "gln": "8680001181469",
+      "officialBalance": -41261.61,
+      "pendingReceivable": 106681.7,
+      "pendingPayable": 14609.3,
+      "liveBalance": 50810.79,
+      "receivableDetails": [
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Benek Eczanesi",
+          "quantity": 25,
+          "unitPrice": 99.62,
+          "amount": 2490.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 17:19:57"
+        },
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Akalın Eczanesi",
+          "quantity": 40,
+          "unitPrice": 99.62,
+          "amount": 3984.8,
+          "status": "Bekliyor",
+          "date": "2026-11-04 16:45:23"
+        },
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Sevgi Eczanesi",
+          "quantity": 20,
+          "unitPrice": 99.62,
+          "amount": 1992.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 16:44:54"
+        },
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Vural Eczanesi/Tekkeköy",
+          "quantity": 150,
+          "unitPrice": 99.62,
+          "amount": 14943,
+          "status": "Bekliyor",
+          "date": "2026-11-04 15:50:40"
+        },
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Ağabali Eczanesi",
+          "quantity": 50,
+          "unitPrice": 99.62,
+          "amount": 4981,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:54:07"
+        },
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 20,
+          "unitPrice": 99.62,
+          "amount": 1992.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:53:38"
+        },
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Duruşehir Eczanesi",
+          "quantity": 100,
+          "unitPrice": 99.62,
+          "amount": 9962,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:52:19"
+        },
+        {
+          "offerId": "3625",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Simge Eczanesi",
+          "quantity": 80,
+          "unitPrice": 99.62,
+          "amount": 7969.6,
+          "status": "Bekliyor",
+          "date": "2026-11-02 10:56:50"
+        },
+        {
+          "offerId": "3625",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 20,
+          "unitPrice": 99.62,
+          "amount": 1992.4,
+          "status": "Bekliyor",
+          "date": "2026-11-02 10:35:27"
+        },
+        {
+          "offerId": "3625",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 30,
+          "unitPrice": 99.62,
+          "amount": 2988.6,
+          "status": "Bekliyor",
+          "date": "2026-11-02 10:31:32"
+        },
+        {
+          "offerId": "3625",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Sahil Eczanesi",
+          "quantity": 40,
+          "unitPrice": 99.62,
+          "amount": 3984.8,
+          "status": "Bekliyor",
+          "date": "2026-11-02 10:31:27"
+        },
+        {
+          "offerId": "3625",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 60,
+          "unitPrice": 99.62,
+          "amount": 5977.2,
+          "status": "Bekliyor",
+          "date": "2026-11-02 10:30:26"
+        },
+        {
+          "offerId": "3625",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Cankor Eczanesi",
+          "quantity": 100,
+          "unitPrice": 99.62,
+          "amount": 9962,
+          "status": "Bekliyor",
+          "date": "2026-11-02 10:29:26"
+        },
+        {
+          "offerId": "3611",
+          "offerTitle": "SUPRAX 400 MG 10 FT...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 160.74,
+          "amount": 1607.4,
+          "status": "Bekliyor",
+          "date": "2026-10-30 11:43:05"
+        },
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "buyer": "Malkoçoğlu Eczanesi",
+          "quantity": 20,
+          "unitPrice": 99.62,
+          "amount": 1992.4,
+          "status": "Bekliyor",
+          "date": "2026-11-05 17:57:51"
+        },
+        {
+          "offerId": "3748",
+          "offerTitle": "ERDOBIL 300 MG 20 C...",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 20,
+          "unitPrice": 98.21,
+          "amount": 1964.2,
+          "status": "Gönderildi",
+          "date": "2026-11-06 17:33:02"
+        },
+        {
+          "offerId": "3740",
+          "offerTitle": "JELGO JEL 50 GR",
+          "buyer": "Simge Eczanesi",
+          "quantity": 20,
+          "unitPrice": 96.08,
+          "amount": 1921.6,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:32:05"
+        },
+        {
+          "offerId": "3740",
+          "offerTitle": "JELGO JEL 50 GR",
+          "buyer": "Sahil Eczanesi",
+          "quantity": 15,
+          "unitPrice": 96.08,
+          "amount": 1441.2,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:32:03"
+        },
+        {
+          "offerId": "3740",
+          "offerTitle": "JELGO JEL 50 GR",
+          "buyer": "Yeni Yaşam Eczanesi",
+          "quantity": 10,
+          "unitPrice": 96.08,
+          "amount": 960.8,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:32:01"
+        },
+        {
+          "offerId": "3740",
+          "offerTitle": "JELGO JEL 50 GR",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 30,
+          "unitPrice": 96.08,
+          "amount": 2882.4,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:31:59"
+        },
+        {
+          "offerId": "3740",
+          "offerTitle": "JELGO JEL 50 GR",
+          "buyer": "Vural Eczanesi/Tekkeköy",
+          "quantity": 45,
+          "unitPrice": 96.08,
+          "amount": 4323.6,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:31:55"
+        },
+        {
+          "offerId": "3738",
+          "offerTitle": "PANTACTIVE 40 MG 28...",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 8,
+          "unitPrice": 87.29,
+          "amount": 698.32,
+          "status": "Gönderildi",
+          "date": "2026-11-06 15:27:15"
+        },
+        {
+          "offerId": "3738",
+          "offerTitle": "PANTACTIVE 40 MG 28...",
+          "buyer": "Terme Eczanesi",
+          "quantity": 25,
+          "unitPrice": 87.29,
+          "amount": 2182.25,
+          "status": "Gönderildi",
+          "date": "2026-11-06 15:27:12"
+        },
+        {
+          "offerId": "3738",
+          "offerTitle": "PANTACTIVE 40 MG 28...",
+          "buyer": "Sahil Eczanesi",
+          "quantity": 37,
+          "unitPrice": 87.29,
+          "amount": 3229.73,
+          "status": "Gönderildi",
+          "date": "2026-11-06 15:27:11"
+        },
+        {
+          "offerId": "3738",
+          "offerTitle": "PANTACTIVE 40 MG 28...",
+          "buyer": "Akalın Eczanesi",
+          "quantity": 50,
+          "unitPrice": 87.29,
+          "amount": 4364.5,
+          "status": "Rezerve",
+          "date": "2026-11-06 14:12:10"
+        },
+        {
+          "offerId": "3748",
+          "offerTitle": "ERDOBIL 300 MG 20 C...",
+          "buyer": "Sevgi Eczanesi",
+          "quantity": 30,
+          "unitPrice": 98.21,
+          "amount": 2946.3,
+          "status": "Gönderildi",
+          "date": "2026-11-06 17:38:49"
+        },
+        {
+          "offerId": "3748",
+          "offerTitle": "ERDOBIL 300 MG 20 C...",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 98.21,
+          "amount": 1964.2,
+          "status": "Gönderildi",
+          "date": "2026-11-06 17:38:48"
+        },
+        {
+          "offerId": "3748",
+          "offerTitle": "ERDOBIL 300 MG 20 C...",
+          "buyer": "Akalın Eczanesi",
+          "quantity": 10,
+          "unitPrice": 98.21,
+          "amount": 982.1,
+          "status": "Gönderildi",
+          "date": "2026-11-06 17:38:46"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3713",
+          "offerTitle": "FULSAC 20 MG 24 KAP",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 15,
+          "unitPrice": 92.68,
+          "amount": 1390.2,
+          "status": "Bekliyor",
+          "date": "2026-11-04 18:04:43"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 20,
+          "unitPrice": 71.55,
+          "amount": 1431,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:54:36"
+        },
+        {
+          "offerId": "3743",
+          "offerTitle": "CORASPIN 100 MG 30 ...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 100,
+          "unitPrice": 42.14,
+          "amount": 4214,
+          "status": "Rezerve",
+          "date": "2026-11-06 17:30:04"
+        },
+        {
+          "offerId": "3741",
+          "offerTitle": "FERROSANOL DUO 567....",
+          "seller": "Soğuksu Eczanesi",
+          "quantity": 35,
+          "unitPrice": 140.61,
+          "amount": 4921.35,
+          "status": "Rezerve",
+          "date": "2026-11-06"
+        },
+        {
+          "offerId": "3739",
+          "offerTitle": "BEKUNIS 30 DRJ",
+          "seller": "Hasköy Malkoç Eczanesi",
+          "quantity": 25,
+          "unitPrice": 106.11,
+          "amount": 2652.75,
+          "status": "Rezerve",
+          "date": "2026-11-06 14:36:27"
+        }
+      ],
+      "rank": 27,
+      "status": "ALACAKLI",
+      "statusLabel": "✅ Alacaklı",
+      "statusBadge": "success"
+    },
+    {
+      "name": "Cankor Eczanesi",
+      "gln": "8680001119073",
+      "officialBalance": 52479.19,
+      "pendingReceivable": 19173.05,
+      "pendingPayable": 17892.7,
+      "liveBalance": 53759.54,
+      "receivableDetails": [
+        {
+          "offerId": "3558",
+          "offerTitle": "STREPSILS BAL-LIMON...",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 21,
+          "unitPrice": 196,
+          "amount": 4116,
+          "status": "Gönderildi",
+          "date": "2026-11-04 09:42:03"
+        },
+        {
+          "offerId": "3558",
+          "offerTitle": "STREPSILS BAL-LIMON...",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 7,
+          "unitPrice": 196,
+          "amount": 1372,
+          "status": "Gönderildi",
+          "date": "2026-11-04 09:41:51"
+        },
+        {
+          "offerId": "3558",
+          "offerTitle": "STREPSILS BAL-LIMON...",
+          "buyer": "Vural Eczanesi/Tekkeköy",
+          "quantity": 21,
+          "unitPrice": 196,
+          "amount": 4116,
+          "status": "Gönderildi",
+          "date": "2026-11-04 09:41:39"
+        },
+        {
+          "offerId": "3558",
+          "offerTitle": "STREPSILS BAL-LIMON...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 28,
+          "unitPrice": 196,
+          "amount": 5488,
+          "status": "Gönderildi",
+          "date": "2026-11-04 09:41:28"
+        },
+        {
+          "offerId": "3735",
+          "offerTitle": "PROTONEX 40 MG 28 T...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 15,
+          "unitPrice": 90.69,
+          "amount": 1360.35,
+          "status": "Rezerve",
+          "date": "2026-11-06 16:28:27"
+        },
+        {
+          "offerId": "3735",
+          "offerTitle": "PROTONEX 40 MG 28 T...",
+          "buyer": "Terme Eczanesi",
+          "quantity": 25,
+          "unitPrice": 90.69,
+          "amount": 2267.25,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:12:36"
+        },
+        {
+          "offerId": "3735",
+          "offerTitle": "PROTONEX 40 MG 28 T...",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 5,
+          "unitPrice": 90.69,
+          "amount": 453.45,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:12:33"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3694",
+          "offerTitle": "SERAIR 50/500 MCG ...",
+          "seller": "Terme Eczanesi",
+          "quantity": 5,
+          "unitPrice": 494.3,
+          "amount": 2471.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 15:36:53"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 73.05,
+          "amount": 730.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:47:43"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 121.64,
+          "amount": 1216.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:46:59"
+        },
+        {
+          "offerId": "3688",
+          "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 103.27,
+          "amount": 1032.7,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:46:21"
+        },
+        {
+          "offerId": "3625",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 100,
+          "unitPrice": 99.62,
+          "amount": 9962,
+          "status": "Bekliyor",
+          "date": "2026-11-02 10:29:26"
+        },
+        {
+          "offerId": "3734",
+          "offerTitle": "CEFTINEX 600 MG 14 ...",
+          "seller": "Sahil Eczanesi",
+          "quantity": 4,
+          "unitPrice": 452.55,
+          "amount": 1810.2,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:20:09"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "seller": "Terme Eczanesi",
+          "quantity": 2,
+          "unitPrice": 334.7,
+          "amount": 669.4,
+          "status": "Bekliyor",
+          "date": "2026-11-06 11:02:09"
+        }
+      ],
+      "rank": 28,
+      "status": "ALACAKLI",
+      "statusLabel": "✅ Alacaklı",
+      "statusBadge": "success"
+    },
+    {
+      "name": "Yeni Yaşam Eczanesi",
+      "gln": "8680001101023",
+      "officialBalance": 70646.13,
+      "pendingReceivable": 23146.26,
+      "pendingPayable": 31816.99,
+      "liveBalance": 61975.4,
+      "receivableDetails": [
+        {
+          "offerId": "3703",
+          "offerTitle": "QUELEPT 50 MG 30 FT...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 5,
+          "unitPrice": 66.05,
+          "amount": 330.25,
+          "status": "Bekliyor",
+          "date": "2026-11-05 09:23:15"
+        },
+        {
+          "offerId": "3703",
+          "offerTitle": "QUELEPT 50 MG 30 FT...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 5,
+          "unitPrice": 66.05,
+          "amount": 330.25,
+          "status": "Bekliyor",
+          "date": "2026-11-05 09:10:53"
+        },
+        {
+          "offerId": "3635",
+          "offerTitle": "DULESTER 60 MG 28 C...",
+          "buyer": "Terme Eczanesi",
+          "quantity": 15,
+          "unitPrice": 123.15,
+          "amount": 1847.25,
+          "status": "Gönderildi",
+          "date": "2026-11-03 21:06:29"
+        },
+        {
+          "offerId": "3635",
+          "offerTitle": "DULESTER 60 MG 28 C...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 10,
+          "unitPrice": 123.15,
+          "amount": 1231.5,
+          "status": "Gönderildi",
+          "date": "2026-11-02 17:30:47"
+        },
+        {
+          "offerId": "3637",
+          "offerTitle": "DODEX 1 MG 1 ML 5 A...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 30,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Gönderildi",
+          "date": "2026-11-02 17:30:32"
+        },
+        {
+          "offerId": "3643",
+          "offerTitle": "A-FERIN FORT 30 TB",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 30,
+          "unitPrice": 69.69,
+          "amount": 2090.7,
+          "status": "Gönderildi",
+          "date": "2026-11-02 17:25:25"
+        },
+        {
+          "offerId": "3642",
+          "offerTitle": "DRYEX % 0.15 GOZ 10...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 25,
+          "unitPrice": 71.39,
+          "amount": 1784.75,
+          "status": "Gönderildi",
+          "date": "2026-11-02 15:54:06"
+        },
+        {
+          "offerId": "3640",
+          "offerTitle": "MADECASSOL %1 40 GR...",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 10,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Gönderildi",
+          "date": "2026-11-02 14:52:27"
+        },
+        {
+          "offerId": "3638",
+          "offerTitle": "APIKOBAL 30 TB",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 20,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Gönderildi",
+          "date": "2026-11-02 14:45:14"
+        },
+        {
+          "offerId": "3638",
+          "offerTitle": "APIKOBAL 30 TB",
+          "buyer": "Hülya Eczanesi",
+          "quantity": 15,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Gönderildi",
+          "date": "2026-11-02 14:44:27"
+        },
+        {
+          "offerId": "3521",
+          "offerTitle": "DICETEL 50 MG 40 FT...",
+          "buyer": "Kavak Eczanesi",
+          "quantity": 1,
+          "unitPrice": 137.8,
+          "amount": 137.8,
+          "status": "Bekliyor",
+          "date": "2026-11-02 14:36:29"
+        },
+        {
+          "offerId": "3642",
+          "offerTitle": "DRYEX % 0.15 GOZ 10...",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 30,
+          "unitPrice": 71.39,
+          "amount": 2141.7,
+          "status": "Gönderildi",
+          "date": "2026-11-02 14:11:11"
+        },
+        {
+          "offerId": "3639",
+          "offerTitle": "HIRUDOID FORTE 40 G...",
+          "buyer": "Terme Gümüş Eczanesi",
+          "quantity": 10,
+          "unitPrice": 140.61,
+          "amount": 1406.1,
+          "status": "Gönderildi",
+          "date": "2026-11-02 14:10:31"
+        },
+        {
+          "offerId": "3640",
+          "offerTitle": "MADECASSOL %1 40 GR...",
+          "buyer": "Erturan Eczanesi",
+          "quantity": 30,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-02 13:28:49"
+        },
+        {
+          "offerId": "3635",
+          "offerTitle": "DULESTER 60 MG 28 C...",
+          "buyer": "Dokuz Eylül Eczanesi",
+          "quantity": 15,
+          "unitPrice": 123.15,
+          "amount": 1847.25,
+          "status": "Gönderildi",
+          "date": "2026-11-02 13:06:33"
+        },
+        {
+          "offerId": "3635",
+          "offerTitle": "DULESTER 60 MG 28 C...",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 15,
+          "unitPrice": 123.15,
+          "amount": 1847.25,
+          "status": "Gönderildi",
+          "date": "2026-11-02 13:00:59"
+        },
+        {
+          "offerId": "3696",
+          "offerTitle": "ARIPA 5 MG 28 TB",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 14,
+          "unitPrice": 199.83,
+          "amount": 2797.62,
+          "status": "Gönderildi",
+          "date": "2026-11-05 22:42:15"
+        },
+        {
+          "offerId": "3697",
+          "offerTitle": "ARIPA 20 MG TAB",
+          "buyer": "Çatalçam Eczanesi",
+          "quantity": 11,
+          "unitPrice": 456.69,
+          "amount": 5023.59,
+          "status": "Gönderildi",
+          "date": "2026-11-05 22:42:07"
+        },
+        {
+          "offerId": "3703",
+          "offerTitle": "QUELEPT 50 MG 30 FT...",
+          "buyer": "Terme Eczanesi",
+          "quantity": 5,
+          "unitPrice": 66.05,
+          "amount": 330.25,
+          "status": "Rezerve",
+          "date": "2026-11-06 14:42:42"
+        }
+      ],
+      "payableDetails": [
+        {
+          "offerId": "3711",
+          "offerTitle": "D-COLEFOR 50.000 I....",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 10,
+          "unitPrice": 117.79,
+          "amount": 1177.9,
+          "status": "Bekliyor",
+          "date": "2026-11-04 17:46:15"
+        },
+        {
+          "offerId": "3712",
+          "offerTitle": "D-COLEFOR 20.000 I....",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 20,
+          "unitPrice": 106.45,
+          "amount": 2129,
+          "status": "Gönderildi",
+          "date": "2026-11-04 17:44:08"
+        },
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 20,
+          "unitPrice": 99.62,
+          "amount": 1992.4,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:53:38"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "seller": "Hülya Eczanesi",
+          "quantity": 30,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:29:25"
+        },
+        {
+          "offerId": "3688",
+          "offerTitle": "MOXIDEXA %0.5+0.1 5...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 103.27,
+          "amount": 1032.7,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:43:24"
+        },
+        {
+          "offerId": "3678",
+          "offerTitle": "MOXAI %0.5 GOZ DAML...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 73.05,
+          "amount": 730.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:42:19"
+        },
+        {
+          "offerId": "3673",
+          "offerTitle": "UMCA 20 ML SOL",
+          "seller": "Terme Eczanesi",
+          "quantity": 5,
+          "unitPrice": 334.7,
+          "amount": 1673.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:32:20"
+        },
+        {
+          "offerId": "3677",
+          "offerTitle": "THIOCILLINE 5 GR OF...",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 10,
+          "unitPrice": 79.37,
+          "amount": 793.7,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:31:17"
+        },
+        {
+          "offerId": "3682",
+          "offerTitle": "MISOL 50 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 70,
+          "unitPrice": 71.55,
+          "amount": 5008.5,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:30:41"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 120,
+          "unitPrice": 121.64,
+          "amount": 14596.8,
+          "status": "Bekliyor",
+          "date": "2026-11-04 11:30:23"
+        },
+        {
+          "offerId": "3666",
+          "offerTitle": "CINKOPAST PORTAKAL+...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 5,
+          "unitPrice": 141,
+          "amount": 705,
+          "status": "Bekliyor",
+          "date": "2026-11-03 14:30:12"
+        },
+        {
+          "offerId": "3663",
+          "offerTitle": "CINKOPAST NANE+ZENC...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 5,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-03 14:09:57"
+        },
+        {
+          "offerId": "3744",
+          "offerTitle": "DRYEX % 0.15 GOZ 10...",
+          "seller": "Terme Gümüş Eczanesi",
+          "quantity": 1,
+          "unitPrice": 71.39,
+          "amount": 71.39,
+          "status": "Gönderildi",
+          "date": "2026-11-06 17:06:01"
+        },
+        {
+          "offerId": "3747",
+          "offerTitle": "COLEDAN-D3 10ML ORA...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 10,
+          "unitPrice": 94.48,
+          "amount": 944.8,
+          "status": "Rezerve",
+          "date": "2026-11-06 17:01:20"
+        },
+        {
+          "offerId": "3740",
+          "offerTitle": "JELGO JEL 50 GR",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 10,
+          "unitPrice": 96.08,
+          "amount": 960.8,
+          "status": "Gönderildi",
+          "date": "2026-11-06 16:32:01"
+        }
+      ],
+      "rank": 29,
+      "status": "ALACAKLI",
+      "statusLabel": "✅ Alacaklı",
+      "statusBadge": "success"
+    },
+    {
+      "name": "Ağabali Eczanesi",
+      "gln": "8680001706402",
+      "officialBalance": 75405.64,
+      "pendingReceivable": 0,
+      "pendingPayable": 11934.38,
+      "liveBalance": 63471.26,
+      "receivableDetails": [],
+      "payableDetails": [
+        {
+          "offerId": "3712",
+          "offerTitle": "D-COLEFOR 20.000 I....",
+          "seller": "Gökdelen Kule Eczanesi",
+          "quantity": 20,
+          "unitPrice": 106.45,
+          "amount": 2129,
+          "status": "Gönderildi",
+          "date": "2026-11-05 10:53:46"
+        },
+        {
+          "offerId": "3683",
+          "offerTitle": "MISOL 100 MG 28 TB",
+          "seller": "Dokuz Eylül Eczanesi",
+          "quantity": 12,
+          "unitPrice": 121.64,
+          "amount": 1459.68,
+          "status": "Bekliyor",
+          "date": "2026-11-04 15:47:44"
+        },
+        {
+          "offerId": "3695",
+          "offerTitle": "MAJEZIK 100 MG 15 T...",
+          "seller": "Annelerparkı eczanesi",
+          "quantity": 50,
+          "unitPrice": 99.62,
+          "amount": 4981,
+          "status": "Bekliyor",
+          "date": "2026-11-04 14:54:07"
+        },
+        {
+          "offerId": "3692",
+          "offerTitle": "RENNIE CIG 680 MG 4...",
+          "seller": "Hülya Eczanesi",
+          "quantity": 40,
+          "unitPrice": 0,
+          "amount": 0,
+          "status": "Bekliyor",
+          "date": "2026-11-04 12:29:44"
+        },
+        {
+          "offerId": "3408",
+          "offerTitle": "GLIFIX PLUS 15/850 ...",
+          "seller": "Terme Gümüş Eczanesi",
+          "quantity": 10,
+          "unitPrice": 125.77,
+          "amount": 1257.7,
+          "status": "Bekliyor",
+          "date": "2026-10-30 17:34:47"
+        },
+        {
+          "offerId": "3743",
+          "offerTitle": "CORASPIN 100 MG 30 ...",
+          "seller": "Sevgi Eczanesi",
+          "quantity": 50,
+          "unitPrice": 42.14,
+          "amount": 2107,
+          "status": "Rezerve",
+          "date": "2026-11-06 17:59:04"
+        }
+      ],
+      "rank": 30,
+      "status": "ALACAKLI",
+      "statusLabel": "✅ Alacaklı",
+      "statusBadge": "success"
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "name": "Ağabali Eczanesi",
+    "gln": "8680001706402",
+    "gonderilen": 241248.38,
+    "alinan": 162141.13,
+    "altiAylikRapor": 91540.9,
+    "toplamBakiye": 75405.64
+  },
+  {
+    "name": "Yeni Yaşam Eczanesi",
+    "gln": "8680001101023",
+    "gonderilen": 1216691.59,
+    "alinan": 1147044.76,
+    "altiAylikRapor": 103975.55,
+    "toplamBakiye": 70646.13
+  },
+  {
+    "name": "Cankor Eczanesi",
+    "gln": "8680001119073",
+    "gonderilen": 1421841.98,
+    "alinan": 1417381.74,
+    "altiAylikRapor": 65448.18,
+    "toplamBakiye": 52479.19
+  },
+  {
+    "name": "Duygu Eczanesi",
+    "gln": "8680001511051",
+    "gonderilen": 305963.28,
+    "alinan": 263911.13,
+    "altiAylikRapor": 31317.27,
+    "toplamBakiye": 38404.89
+  },
+  {
+    "name": "Akalın Eczanesi",
+    "gln": "8680001446223",
+    "gonderilen": 1776767.99,
+    "alinan": 1720817.53,
+    "altiAylikRapor": 26731.51,
+    "toplamBakiye": 31346.72
+  },
+  {
+    "name": "Araştırma Eczanesi",
+    "gln": "8680001134861",
+    "gonderilen": 452824.26,
+    "alinan": 413336.35,
+    "altiAylikRapor": -26418.89,
+    "toplamBakiye": 30737.89
+  },
+  {
+    "name": "Duruşehir Eczanesi",
+    "gln": "8680001515431",
+    "gonderilen": 356345.75,
+    "alinan": 316856.25,
+    "altiAylikRapor": -38262.68,
+    "toplamBakiye": 25388.05
+  },
+  {
+    "name": "Simge Eczanesi",
+    "gln": "8680001487608",
+    "gonderilen": 699475.15,
+    "alinan": 709609.42,
+    "altiAylikRapor": -5469.94,
+    "toplamBakiye": 18955.25
+  },
+  {
+    "name": "Hülya Eczanesi",
+    "gln": "8680001423231",
+    "gonderilen": 1165228.6,
+    "alinan": 1145784.12,
+    "altiAylikRapor": -1557.08,
+    "toplamBakiye": 17938.28
+  },
+  {
+    "name": "Uysal Eczanesi",
+    "gln": "8680001484652",
+    "gonderilen": 669814.91,
+    "alinan": 694480.48,
+    "altiAylikRapor": -17566.02,
+    "toplamBakiye": 16792.94
+  },
+  {
+    "name": "Terme Gümüş Eczanesi",
+    "gln": "8680001142989",
+    "gonderilen": 1261091.7,
+    "alinan": 1267726.97,
+    "altiAylikRapor": -22202.11,
+    "toplamBakiye": 8755.39
+  },
+  {
+    "name": "Yeni Ayvacık Eczanesi",
+    "gln": "8680001101085",
+    "gonderilen": 78033.06,
+    "alinan": 64093.82,
+    "altiAylikRapor": 5561.1,
+    "toplamBakiye": 191.77
+  },
+  {
+    "name": "Yörükler Eczanesi",
+    "gln": "8680001900374",
+    "gonderilen": 0,
+    "alinan": 0,
+    "altiAylikRapor": 0,
+    "toplamBakiye": 0
+  },
+  {
+    "name": "Turgut Eczanesi",
+    "gln": "8680001460069",
+    "gonderilen": 120473.66,
+    "alinan": 120473.66,
+    "altiAylikRapor": 0,
+    "toplamBakiye": 0
+  },
+  {
+    "name": "Malkoçoğlu Eczanesi",
+    "gln": "8680001127214",
+    "gonderilen": 1055178.05,
+    "alinan": 1041905.98,
+    "altiAylikRapor": 401.41,
+    "toplamBakiye": -109.52
+  },
+  {
+    "name": "Erturan Eczanesi",
+    "gln": "8680001101047",
+    "gonderilen": 730812.22,
+    "alinan": 748425.59,
+    "altiAylikRapor": 36603.54,
+    "toplamBakiye": -5275.54
+  },
+  {
+    "name": "Vural Eczanesi/Tekkeköy",
+    "gln": "8680001118090",
+    "gonderilen": 1348418.42,
+    "alinan": 1322785.11,
+    "altiAylikRapor": -4535.53,
+    "toplamBakiye": -5557.46
+  },
+  {
+    "name": "Dereköy Muşta",
+    "gln": "8680001113477",
+    "gonderilen": 582293.63,
+    "alinan": 584460.97,
+    "altiAylikRapor": 1155.15,
+    "toplamBakiye": -6841.89
+  },
+  {
+    "name": "Hasköy Malkoç Eczanesi",
+    "gln": "8680001687763",
+    "gonderilen": 1503917.71,
+    "alinan": 1506676.13,
+    "altiAylikRapor": 51301.98,
+    "toplamBakiye": -11417.26
+  },
+  {
+    "name": "Benek Eczanesi",
+    "gln": "8680001118281",
+    "gonderilen": 443964.83,
+    "alinan": 456242.23,
+    "altiAylikRapor": -18487.26,
+    "toplamBakiye": -15447.67
+  },
+  {
+    "name": "Çatalçam Eczanesi",
+    "gln": "8680001117185",
+    "gonderilen": 2048451.34,
+    "alinan": 2110191.76,
+    "altiAylikRapor": -45793.34,
+    "toplamBakiye": -19488.7
+  },
+  {
+    "name": "Sevgi Eczanesi",
+    "gln": "8680001108497",
+    "gonderilen": 1495428.66,
+    "alinan": 1536601.8,
+    "altiAylikRapor": -29489.05,
+    "toplamBakiye": -23206.8
+  },
+  {
+    "name": "Güney Eczanesi",
+    "gln": "8680001600809",
+    "gonderilen": 430686.55,
+    "alinan": 450690.08,
+    "altiAylikRapor": -13790.5,
+    "toplamBakiye": -28815.89
+  },
+  {
+    "name": "Gökdelen Kule Eczanesi",
+    "gln": "8680001114474",
+    "gonderilen": 183083.35,
+    "alinan": 216118.84,
+    "altiAylikRapor": -24981.67,
+    "toplamBakiye": -31118.39
+  },
+  {
+    "name": "Sahil Eczanesi",
+    "gln": "8680001714094",
+    "gonderilen": 571096.73,
+    "alinan": 601827.32,
+    "altiAylikRapor": -30169.5,
+    "toplamBakiye": -35635.53
+  },
+  {
+    "name": "Annelerparkı eczanesi",
+    "gln": "8680001181469",
+    "gonderilen": 1936340.58,
+    "alinan": 1967495.92,
+    "altiAylikRapor": -35051.84,
+    "toplamBakiye": -41261.61
+  },
+  {
+    "name": "Terme Eczanesi",
+    "gln": "8680001487905",
+    "gonderilen": 1295118.1,
+    "alinan": 1356886.61,
+    "altiAylikRapor": -65089.03,
+    "toplamBakiye": -44790.81
+  },
+  {
+    "name": "Kavak Eczanesi",
+    "gln": "8680001101573",
+    "gonderilen": 952892.43,
+    "alinan": 967871.53,
+    "altiAylikRapor": 8793.92,
+    "toplamBakiye": -49110.57
+  },
+  {
+    "name": "Dokuz Eylül Eczanesi",
+    "gln": "8680001260034",
+    "gonderilen": 1442265.6,
+    "alinan": 1508003.4,
+    "altiAylikRapor": -85458.55,
+    "toplamBakiye": -82185.51
+  },
+  {
+    "name": "Soğuksu Eczanesi",
+    "gln": "8680001105274",
+    "gonderilen": 752400,
+    "alinan": 765340.72,
+    "altiAylikRapor": -12940.72,
+    "toplamBakiye": -12940.72
+  }
+]

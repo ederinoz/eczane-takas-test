@@ -1,0 +1,194 @@
+[
+  {
+    "id": "3700",
+    "product": "AUGMENTIN-BID 1000 MG 14 TB",
+    "barcode": "8699525095435",
+    "depoPrice": 178.5,
+    "discountRule": "10+1",
+    "salePrice": 154.16
+  },
+  {
+    "id": "3701",
+    "product": "AUGMENTIN-BID 625 MG 14 TB",
+    "barcode": "8699525095442",
+    "depoPrice": 145.2,
+    "discountRule": "10+1",
+    "salePrice": 125.4
+  },
+  {
+    "id": "3702",
+    "product": "KLACID 500 MG 14 TB",
+    "barcode": "8699514092414",
+    "depoPrice": 284.1,
+    "discountRule": "20+5",
+    "salePrice": 204.55
+  },
+  {
+    "id": "3703",
+    "product": "MACROL MR 500 MG 14 TB",
+    "barcode": "8699546090123",
+    "depoPrice": 324.63,
+    "discountRule": "50+15",
+    "salePrice": 224.74
+  },
+  {
+    "id": "3704",
+    "product": "MAJEZIK 100 MG 15 TB",
+    "barcode": "8699569090011",
+    "depoPrice": 149.43,
+    "discountRule": "100+50",
+    "salePrice": 84.68
+  },
+  {
+    "id": "3705",
+    "product": "ARVELES 25 MG 20 TB",
+    "barcode": "8699508090547",
+    "depoPrice": 132.8,
+    "discountRule": "20+4",
+    "salePrice": 105.13
+  },
+  {
+    "id": "3706",
+    "product": "PAROL 500 MG 20 TB",
+    "barcode": "8699543090012",
+    "depoPrice": 68.4,
+    "discountRule": "50+10",
+    "salePrice": 57
+  },
+  {
+    "id": "3707",
+    "product": "PAROL PLUS 30 TB",
+    "barcode": "8699543090029",
+    "depoPrice": 94.2,
+    "discountRule": "30+6",
+    "salePrice": 74.58
+  },
+  {
+    "id": "3708",
+    "product": "APROL FORT 550 MG 20 TB",
+    "barcode": "8699522095513",
+    "depoPrice": 152.6,
+    "discountRule": "15+3",
+    "salePrice": 120.81
+  },
+  {
+    "id": "3709",
+    "product": "DOLOREX 50 MG 20 DRJ",
+    "barcode": "8699517091219",
+    "depoPrice": 118.9,
+    "discountRule": "20+5",
+    "salePrice": 90.36
+  },
+  {
+    "id": "3710",
+    "product": "GLIFLOMED 25 MG 30 TB",
+    "barcode": "8699546090222",
+    "depoPrice": 490.94,
+    "discountRule": "50+25",
+    "salePrice": 278.2
+  },
+  {
+    "id": "3711",
+    "product": "JOSEI 30 MG 1 TB",
+    "barcode": "8699569090448",
+    "depoPrice": 727.02,
+    "discountRule": "20+16",
+    "salePrice": 323.12
+  },
+  {
+    "id": "3712",
+    "product": "SEF 1 GR 16 TB",
+    "barcode": "8699508090660",
+    "depoPrice": 275.14,
+    "discountRule": "80+20",
+    "salePrice": 198.1
+  },
+  {
+    "id": "3713",
+    "product": "FULSAC 20 MG 24 KAP",
+    "barcode": "8699514092551",
+    "depoPrice": 123.57,
+    "discountRule": "75+25",
+    "salePrice": 83.41
+  },
+  {
+    "id": "3714",
+    "product": "D-COLEFOR 20.000 I.U.",
+    "barcode": "8699525095664",
+    "depoPrice": 159.68,
+    "discountRule": "100+50",
+    "salePrice": 90.49
+  },
+  {
+    "id": "3715",
+    "product": "LIVERCOL 10 MG 30 TB",
+    "barcode": "8699546090333",
+    "depoPrice": 148.45,
+    "discountRule": "150+75",
+    "salePrice": 84.12
+  },
+  {
+    "id": "3716",
+    "product": "BEBELAC GOLD 1 800 GR",
+    "barcode": "8699569090777",
+    "depoPrice": 860.4,
+    "discountRule": "10+1",
+    "salePrice": 743.07
+  },
+  {
+    "id": "3717",
+    "product": "BEPANJEL GEL TUP",
+    "barcode": "8699508090888",
+    "depoPrice": 385,
+    "discountRule": "10+1",
+    "salePrice": 332.5
+  },
+  {
+    "id": "3718",
+    "product": "GRIPIN 100 LU KUTU",
+    "barcode": "8699514092999",
+    "depoPrice": 516.9,
+    "discountRule": "5+1",
+    "salePrice": 387.68
+  },
+  {
+    "id": "3719",
+    "product": "HIRUDOID FORTE JEL 40 G",
+    "barcode": "8699525095888",
+    "depoPrice": 165.2,
+    "discountRule": "30+10",
+    "salePrice": 111.51
+  },
+  {
+    "id": "3720",
+    "product": "MUSKAZON 20 TB",
+    "barcode": "8699546090555",
+    "depoPrice": 98.3,
+    "discountRule": "40+10",
+    "salePrice": 70.78
+  },
+  {
+    "id": "3721",
+    "product": "PULMOREST FORT 60 MG SURUP",
+    "barcode": "8699569090999",
+    "depoPrice": 135,
+    "discountRule": "25+5",
+    "salePrice": 106.88
+  },
+  {
+    "id": "3722",
+    "product": "N-CORT NASAL SPREY",
+    "barcode": "8699508090111",
+    "depoPrice": 180,
+    "discountRule": "30+10",
+    "salePrice": 121.5
+  },
+  {
+    "id": "3723",
+    "product": "AGRILOR 90 MG 56 FTB",
+    "barcode": "8699514092222",
+    "depoPrice": 285.5,
+    "discountRule": "50+20",
+    "salePrice": 173.34
+  }
+]

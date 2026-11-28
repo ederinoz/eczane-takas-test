@@ -1,0 +1,167 @@
+[
+  {
+    "islem": "İptal Et",
+    "urun": "COLEDAN-D3 10ML...",
+    "adet": "20",
+    "durum": "Rezerve",
+    "ekleyen": "Sevgi Eczanesi",
+    "miad": "2030-11-30\n1484 Gün",
+    "depoPrice": "₺ 141.72",
+    "salePrice": "₺ 94.48\n(100+50)",
+    "tarih": "2026-11-06"
+  },
+  {
+    "islem": "Onayla",
+    "urun": "GRIPIN 100 LU (...",
+    "adet": "1",
+    "durum": "Gönderildi",
+    "ekleyen": "Araştırma Eczanesi",
+    "miad": "2029-12-06\n1125 Gün",
+    "depoPrice": "₺ 1318.00",
+    "salePrice": "₺ 1318.00\n(1+0)",
+    "tarih": "2026-11-06"
+  },
+  {
+    "islem": "İptal Et",
+    "urun": "TILANTA 90 MG 5...",
+    "adet": "20",
+    "durum": "Rezerve",
+    "ekleyen": "Malkoçoğlu Eczanesi",
+    "miad": "2028-11-30\n754 Gün",
+    "depoPrice": "₺ 763.99",
+    "salePrice": "₺ 587.68\n(100+30)",
+    "tarih": "2026-11-06"
+  },
+  {
+    "islem": "İptal Et",
+    "urun": "SEF 1 GR 16 TB",
+    "adet": "35",
+    "durum": "Rezerve",
+    "ekleyen": "Sevgi Eczanesi",
+    "miad": "2028-04-30\n540 Gün",
+    "depoPrice": "₺ 275.14",
+    "salePrice": "₺ 220.11\n(80+20)",
+    "tarih": "2026-11-05"
+  },
+  {
+    "islem": "Onayla",
+    "urun": "D-COLEFOR 20.00...",
+    "adet": "20",
+    "durum": "Gönderildi",
+    "ekleyen": "Gökdelen Kule Eczanesi",
+    "miad": "2027-11-30\n388 Gün",
+    "depoPrice": "₺ 159.68",
+    "salePrice": "₺ 106.45\n(100+50)",
+    "tarih": "2026-11-05"
+  },
+  {
+    "islem": "İptal Et",
+    "urun": "RENNIE CIG 680 ...",
+    "adet": "50",
+    "durum": "Rezerve",
+    "ekleyen": "Hülya Eczanesi",
+    "miad": "2029-11-30\n1119 Gün",
+    "depoPrice": "₺ 167.98",
+    "salePrice": "₺ 139.98\n(500+100)",
+    "tarih": "2026-11-04"
+  },
+  {
+    "islem": "İptal Et",
+    "urun": "MISOL 50 MG 28 ...",
+    "adet": "20",
+    "durum": "Rezerve",
+    "ekleyen": "Dokuz Eylül Eczanesi",
+    "miad": "2029-11-08\n1097 Gün",
+    "depoPrice": "₺ 107.32",
+    "salePrice": "₺ 71.55\n(10+5)",
+    "tarih": "2026-11-04"
+  },
+  {
+    "islem": "İptal Et",
+    "urun": "MISOL 100 MG 28...",
+    "adet": "25",
+    "durum": "Rezerve",
+    "ekleyen": "Dokuz Eylül Eczanesi",
+    "miad": "2028-11-03\n727 Gün",
+    "depoPrice": "₺ 182.46",
+    "salePrice": "₺ 121.64\n(100+50)",
+    "tarih": "2026-11-04"
+  },
+  {
+    "islem": "İptal Et",
+    "urun": "UMCA 20 ML SOL",
+    "adet": "3",
+    "durum": "Rezerve",
+    "ekleyen": "Terme Eczanesi",
+    "miad": "2027-11-30\n388 Gün",
+    "depoPrice": "₺ 408.34",
+    "salePrice": "₺ 334.70\n(100+22)",
+    "tarih": "2026-11-04"
+  },
+  {
+    "islem": "Tamamlandı",
+    "urun": "LETU 2,5 MG 30 ...",
+    "adet": "5",
+    "durum": "Tamamlandı",
+    "ekleyen": "Akalın Eczanesi",
+    "miad": "2028-11-03\n727 Gün",
+    "depoPrice": "₺ 324.17",
+    "salePrice": "₺ 294.70\n(30+3)",
+    "tarih": "2026-11-04"
+  },
+  {
+    "islem": "Tamamlandı",
+    "urun": "DEVIT-3 15 ML D...",
+    "adet": "30",
+    "durum": "Tamamlandı",
+    "ekleyen": "Akalın Eczanesi",
+    "miad": "2028-11-03\n727 Gün",
+    "depoPrice": "₺ 119.24",
+    "salePrice": "₺ 99.37\n(150+30)",
+    "tarih": "2026-11-04"
+  },
+  {
+    "islem": "İptal Et",
+    "urun": "MOXAI %0.5 GOZ ...",
+    "adet": "15",
+    "durum": "Rezerve",
+    "ekleyen": "Dokuz Eylül Eczanesi",
+    "miad": "2028-12-01\n755 Gün",
+    "depoPrice": "₺ 87.66",
+    "salePrice": "₺ 73.05\n(100+20)",
+    "tarih": "2026-11-04"
+  },
+  {
+    "islem": "İptal Et",
+    "urun": "MOXIDEXA %0.5+0...",
+    "adet": "15",
+    "durum": "Rezerve",
+    "ekleyen": "Dokuz Eylül Eczanesi",
+    "miad": "2028-11-30\n754 Gün",
+    "depoPrice": "₺ 123.92",
+    "salePrice": "₺ 103.27\n(100+20)",
+    "tarih": "2026-11-04"
+  },
+  {
+    "islem": "İptal Et",
+    "urun": "MAJEZIK 100 MG ...",
+    "adet": "100",
+    "durum": "Rezerve",
+    "ekleyen": "Çatalçam Eczanesi",
+    "miad": "2031-03-31\n1605 Gün",
+    "depoPrice": "₺ 99.62",
+    "salePrice": "₺ 99.62\n(1+)",
+    "tarih": "2026-11-03"
+  },
+  {
+    "islem": "İptal Et",
+    "urun": "ACETUDIL FORT 6...",
+    "adet": "25",
+    "durum": "Rezerve",
+    "ekleyen": "Dokuz Eylül Eczanesi",
+    "miad": "2029-11-30\n1119 Gün",
+    "depoPrice": "₺ 114.99",
+    "salePrice": "₺ 88.45\n(100+30)",
+    "tarih": "2026-11-03"
+  }
+]

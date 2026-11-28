@@ -1,0 +1,2002 @@
+[
+  {
+    "id": 1,
+    "islemYapan": "Ağabali Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3712",
+    "urunAdi": "D-COLEFOR 20.000 I. ...",
+    "adet": "20",
+    "muhatap": "Gökdelen Kule Eczanesi",
+    "islemTarihi": "2026-11-05 10:53:46"
+  },
+  {
+    "id": 2,
+    "islemYapan": "Kavak Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3644",
+    "urunAdi": "KALMOSAN LOSYON",
+    "adet": "10",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-05 10:45:33"
+  },
+  {
+    "id": 3,
+    "islemYapan": "Soğuksu Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3639",
+    "urunAdi": "HIRUDOID FORTE 40 G ...",
+    "adet": "30",
+    "muhatap": "Yeni Yaşam Eczanesi",
+    "islemTarihi": "2026-11-05 10:43:15"
+  },
+  {
+    "id": 4,
+    "islemYapan": "Soğuksu Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3669",
+    "urunAdi": "MUSKAZON TABLET",
+    "adet": "190",
+    "muhatap": "Akalın Eczanesi",
+    "islemTarihi": "2026-11-05 10:43:00"
+  },
+  {
+    "id": 5,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3615",
+    "urunAdi": "PULMOREST FORT 60 M ...",
+    "adet": "15",
+    "muhatap": "Hülya Eczanesi",
+    "islemTarihi": "2026-11-05 10:42:43"
+  },
+  {
+    "id": 6,
+    "islemYapan": "Sahil Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3712",
+    "urunAdi": "D-COLEFOR 20.000 I. ...",
+    "adet": "20",
+    "muhatap": "Gökdelen Kule Eczanesi",
+    "islemTarihi": "2026-11-05 10:41:57"
+  },
+  {
+    "id": 7,
+    "islemYapan": "Sahil Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3715",
+    "urunAdi": "MACROL MR 500 MG 14 ...",
+    "adet": "10",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-05 10:40:52"
+  },
+  {
+    "id": 8,
+    "islemYapan": "Terme Gümüş Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3648",
+    "urunAdi": "RABIZA 20 MG 28 TB",
+    "adet": "30",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-05 10:40:18"
+  },
+  {
+    "id": 9,
+    "islemYapan": "Terme Gümüş Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3644",
+    "urunAdi": "KALMOSAN LOSYON",
+    "adet": "5",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-05 10:40:16"
+  },
+  {
+    "id": 10,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3651",
+    "urunAdi": "BETABLOK SDK 50 MG ...",
+    "adet": "20",
+    "muhatap": "Hülya Eczanesi",
+    "islemTarihi": "2026-11-05 10:39:53"
+  },
+  {
+    "id": 11,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3632",
+    "urunAdi": "PANOCER 40 MG 28 TB",
+    "adet": "150",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-05 10:39:49"
+  },
+  {
+    "id": 12,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3614",
+    "urunAdi": "PINIX 40 / 80 MG TB",
+    "adet": "10",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-05 10:39:24"
+  },
+  {
+    "id": 13,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3489",
+    "urunAdi": "GYREX 200 MG 30 FTB ...",
+    "adet": "3",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-05 10:38:43"
+  },
+  {
+    "id": 14,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3488",
+    "urunAdi": "BACTROBAN KREM 15 G ...",
+    "adet": "5",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-05 10:38:40"
+  },
+  {
+    "id": 15,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "2941",
+    "urunAdi": "LOPROX %1.5 100 ML ...",
+    "adet": "5",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-05 10:38:36"
+  },
+  {
+    "id": 16,
+    "islemYapan": "Vural Eczanesi/Tekkeköy",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3717",
+    "urunAdi": "FLOBEN 2MG/2ML NEBU ...",
+    "adet": "10",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-05 10:38:17"
+  },
+  {
+    "id": 17,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3674",
+    "urunAdi": "ASPIRIN 100 MG 20 T ...",
+    "adet": "10",
+    "muhatap": "Akalın Eczanesi",
+    "islemTarihi": "2026-11-05 10:37:16"
+  },
+  {
+    "id": 18,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3690",
+    "urunAdi": "DOLVEN 100 ML PED S ...",
+    "adet": "100",
+    "muhatap": "Dereköy Muşta",
+    "islemTarihi": "2026-11-05 10:36:36"
+  },
+  {
+    "id": 19,
+    "islemYapan": "Ağabali Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3652",
+    "urunAdi": "IBURAMIN ZERO SUSP ...",
+    "adet": "55",
+    "muhatap": "Duruşehir Eczanesi",
+    "islemTarihi": "2026-11-05 10:19:08"
+  },
+  {
+    "id": 20,
+    "islemYapan": "Cankor Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3713",
+    "urunAdi": "FULSAC 20 MG 24 KAP",
+    "adet": "25",
+    "muhatap": "Sevgi Eczanesi",
+    "islemTarihi": "2026-11-05 10:15:15"
+  },
+  {
+    "id": 21,
+    "islemYapan": "Cankor Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3702",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-05 10:14:03"
+  },
+  {
+    "id": 22,
+    "islemYapan": "Kavak Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3624",
+    "urunAdi": "EXTRAIR 12 MCG-400 ...",
+    "adet": "5",
+    "muhatap": "Hülya Eczanesi",
+    "islemTarihi": "2026-11-05 09:43:43"
+  },
+  {
+    "id": 23,
+    "islemYapan": "Dokuz Eylül Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3714",
+    "urunAdi": "SEF 1 GR 16 TB",
+    "adet": "5",
+    "muhatap": "Sevgi Eczanesi",
+    "islemTarihi": "2026-11-05 09:37:13"
+  },
+  {
+    "id": 24,
+    "islemYapan": "Gökdelen Kule Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3716",
+    "urunAdi": "JOSEI 30 MG 1 TAB.",
+    "adet": "30",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-05 09:36:54"
+  },
+  {
+    "id": 25,
+    "islemYapan": "Malkoçoğlu Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3630",
+    "urunAdi": "PINADES 100 MG 80 F ...",
+    "adet": "5",
+    "muhatap": "Terme Gümüş Eczanesi",
+    "islemTarihi": "2026-11-05 09:36:48"
+  },
+  {
+    "id": 26,
+    "islemYapan": "Malkoçoğlu Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3627",
+    "urunAdi": "PINADES 50 MG 40 TB",
+    "adet": "5",
+    "muhatap": "Annelerparkı eczanesi",
+    "islemTarihi": "2026-11-05 09:36:42"
+  },
+  {
+    "id": 27,
+    "islemYapan": "Malkoçoğlu Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3628",
+    "urunAdi": "PINADES 50 MG 80 FT ...",
+    "adet": "3",
+    "muhatap": "Annelerparkı eczanesi",
+    "islemTarihi": "2026-11-05 09:36:40"
+  },
+  {
+    "id": 28,
+    "islemYapan": "Malkoçoğlu Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3630",
+    "urunAdi": "PINADES 100 MG 80 F ...",
+    "adet": "10",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-05 09:36:28"
+  },
+  {
+    "id": 29,
+    "islemYapan": "Malkoçoğlu Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3627",
+    "urunAdi": "PINADES 50 MG 40 TB",
+    "adet": "5",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-05 09:36:24"
+  },
+  {
+    "id": 30,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3715",
+    "urunAdi": "MACROL MR 500 MG 14 ...",
+    "adet": "50",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-05 09:33:07"
+  },
+  {
+    "id": 31,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3703",
+    "urunAdi": "QUELEPT 50 MG 30 FT ...",
+    "adet": "5",
+    "muhatap": "Yeni Yaşam Eczanesi",
+    "islemTarihi": "2026-11-05 09:23:15"
+  },
+  {
+    "id": 32,
+    "islemYapan": "Kavak Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3703",
+    "urunAdi": "QUELEPT 50 MG 30 FT ...",
+    "adet": "5",
+    "muhatap": "Yeni Yaşam Eczanesi",
+    "islemTarihi": "2026-11-05 09:10:53"
+  },
+  {
+    "id": 33,
+    "islemYapan": "Kavak Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3698",
+    "urunAdi": "ERTES 72 1,5 MG 1 T ...",
+    "adet": "10",
+    "muhatap": "Sahil Eczanesi",
+    "islemTarihi": "2026-11-05 09:10:33"
+  },
+  {
+    "id": 34,
+    "islemYapan": "Kavak Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3713",
+    "urunAdi": "FULSAC 20 MG 24 KAP",
+    "adet": "10",
+    "muhatap": "Sevgi Eczanesi",
+    "islemTarihi": "2026-11-05 09:09:23"
+  },
+  {
+    "id": 35,
+    "islemYapan": "Kavak Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3714",
+    "urunAdi": "SEF 1 GR 16 TB",
+    "adet": "5",
+    "muhatap": "Sevgi Eczanesi",
+    "islemTarihi": "2026-11-05 09:09:06"
+  },
+  {
+    "id": 36,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3648",
+    "urunAdi": "RABIZA 20 MG 28 TB",
+    "adet": "30",
+    "muhatap": "Terme Gümüş Eczanesi",
+    "islemTarihi": "2026-11-05 08:58:54"
+  },
+  {
+    "id": 37,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3648",
+    "urunAdi": "RABIZA 20 MG 28 TB",
+    "adet": "20",
+    "muhatap": "Hasköy Malkoç Eczanesi",
+    "islemTarihi": "2026-11-05 08:58:45"
+  },
+  {
+    "id": 38,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3648",
+    "urunAdi": "RABIZA 20 MG 28 TB",
+    "adet": "20",
+    "muhatap": "Hülya Eczanesi",
+    "islemTarihi": "2026-11-05 08:58:41"
+  },
+  {
+    "id": 39,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3644",
+    "urunAdi": "KALMOSAN LOSYON",
+    "adet": "10",
+    "muhatap": "Kavak Eczanesi",
+    "islemTarihi": "2026-11-05 08:58:30"
+  },
+  {
+    "id": 40,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3644",
+    "urunAdi": "KALMOSAN LOSYON",
+    "adet": "5",
+    "muhatap": "Terme Gümüş Eczanesi",
+    "islemTarihi": "2026-11-05 08:58:24"
+  },
+  {
+    "id": 41,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3648",
+    "urunAdi": "RABIZA 20 MG 28 TB",
+    "adet": "20",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-05 08:58:15"
+  },
+  {
+    "id": 42,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3489",
+    "urunAdi": "GYREX 200 MG 30 FTB ...",
+    "adet": "3",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-05 08:58:10"
+  },
+  {
+    "id": 43,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3488",
+    "urunAdi": "BACTROBAN KREM 15 G ...",
+    "adet": "5",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-05 08:58:07"
+  },
+  {
+    "id": 44,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "2941",
+    "urunAdi": "LOPROX %1.5 100 ML ...",
+    "adet": "5",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-05 08:58:02"
+  },
+  {
+    "id": 45,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3644",
+    "urunAdi": "KALMOSAN LOSYON",
+    "adet": "10",
+    "muhatap": "Ağabali Eczanesi",
+    "islemTarihi": "2026-11-05 08:57:59"
+  },
+  {
+    "id": 46,
+    "islemYapan": "Soğuksu Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3469",
+    "urunAdi": "VIAGRA 100 MG 4 TB",
+    "adet": "5",
+    "muhatap": "Vural Eczanesi/Tekkeköy",
+    "islemTarihi": "2026-11-05 08:31:44"
+  },
+  {
+    "id": 47,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3130",
+    "urunAdi": "VEGAFERON FORT 30 T ...",
+    "adet": "10",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-05 00:21:27"
+  },
+  {
+    "id": 48,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3714",
+    "urunAdi": "SEF 1 GR 16 TB",
+    "adet": "5",
+    "muhatap": "Sevgi Eczanesi",
+    "islemTarihi": "2026-11-05 00:19:37"
+  },
+  {
+    "id": 49,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Alım İptal Edildi",
+    "teklifNo": "3678",
+    "urunAdi": "MOXAI %0.5 GOZ DAML ...",
+    "adet": "10",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 23:16:17"
+  },
+  {
+    "id": 50,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3678",
+    "urunAdi": "MOXAI %0.5 GOZ DAML ...",
+    "adet": "10",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 23:12:44"
+  },
+  {
+    "id": 51,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3688",
+    "urunAdi": "MOXIDEXA %0.5+0.1 5 ...",
+    "adet": "10",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 23:11:56"
+  },
+  {
+    "id": 52,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3693",
+    "urunAdi": "MUKOTIK 100 ML COCU ...",
+    "adet": "5",
+    "muhatap": "Terme Gümüş Eczanesi",
+    "islemTarihi": "2026-11-04 19:56:01"
+  },
+  {
+    "id": 53,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3700",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 19:51:45"
+  },
+  {
+    "id": 54,
+    "islemYapan": "Terme Gümüş Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3713",
+    "urunAdi": "FULSAC 20 MG 24 KAP",
+    "adet": "25",
+    "muhatap": "Sevgi Eczanesi",
+    "islemTarihi": "2026-11-04 19:45:33"
+  },
+  {
+    "id": 55,
+    "islemYapan": "Terme Gümüş Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3714",
+    "urunAdi": "SEF 1 GR 16 TB",
+    "adet": "5",
+    "muhatap": "Sevgi Eczanesi",
+    "islemTarihi": "2026-11-04 19:45:07"
+  },
+  {
+    "id": 56,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3659",
+    "urunAdi": "OPILOX TIRNAK CILAS ...",
+    "adet": "15",
+    "muhatap": "Hasköy Malkoç Eczanesi",
+    "islemTarihi": "2026-11-04 18:17:00"
+  },
+  {
+    "id": 57,
+    "islemYapan": "Annelerparkı eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3713",
+    "urunAdi": "FULSAC 20 MG 24 KAP",
+    "adet": "15",
+    "muhatap": "Sevgi Eczanesi",
+    "islemTarihi": "2026-11-04 18:04:43"
+  },
+  {
+    "id": 58,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3469",
+    "urunAdi": "VIAGRA 100 MG 4 TB",
+    "adet": "2",
+    "muhatap": "Vural Eczanesi/Tekkeköy",
+    "islemTarihi": "2026-11-04 17:58:52"
+  },
+  {
+    "id": 59,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3714",
+    "urunAdi": "SEF 1 GR 16 TB",
+    "adet": "25",
+    "muhatap": "Sevgi Eczanesi",
+    "islemTarihi": "2026-11-04 17:56:51"
+  },
+  {
+    "id": 60,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3624",
+    "urunAdi": "EXTRAIR 12 MCG-400 ...",
+    "adet": "12",
+    "muhatap": "Hülya Eczanesi",
+    "islemTarihi": "2026-11-04 17:56:32"
+  },
+  {
+    "id": 61,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3667",
+    "urunAdi": "OROFERON 30 DRJ",
+    "adet": "10",
+    "muhatap": "Kavak Eczanesi",
+    "islemTarihi": "2026-11-04 17:50:25"
+  },
+  {
+    "id": 62,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3709",
+    "urunAdi": "LIVERCOL 10 MG 28 T ...",
+    "adet": "10",
+    "muhatap": "Hasköy Malkoç Eczanesi",
+    "islemTarihi": "2026-11-04 17:46:29"
+  },
+  {
+    "id": 63,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3709",
+    "urunAdi": "LIVERCOL 10 MG 28 T ...",
+    "adet": "75",
+    "muhatap": "Sevgi Eczanesi",
+    "islemTarihi": "2026-11-04 17:46:28"
+  },
+  {
+    "id": 64,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3709",
+    "urunAdi": "LIVERCOL 10 MG 28 T ...",
+    "adet": "20",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-04 17:46:26"
+  },
+  {
+    "id": 65,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3711",
+    "urunAdi": "D-COLEFOR 50.000 I. ...",
+    "adet": "10",
+    "muhatap": "Gökdelen Kule Eczanesi",
+    "islemTarihi": "2026-11-04 17:46:15"
+  },
+  {
+    "id": 66,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3712",
+    "urunAdi": "D-COLEFOR 20.000 I. ...",
+    "adet": "20",
+    "muhatap": "Gökdelen Kule Eczanesi",
+    "islemTarihi": "2026-11-04 17:44:08"
+  },
+  {
+    "id": 67,
+    "islemYapan": "Simge Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3711",
+    "urunAdi": "D-COLEFOR 50.000 I. ...",
+    "adet": "10",
+    "muhatap": "Gökdelen Kule Eczanesi",
+    "islemTarihi": "2026-11-04 17:43:31"
+  },
+  {
+    "id": 68,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3558",
+    "urunAdi": "STREPSILS BAL-LIMON ...",
+    "adet": "35",
+    "muhatap": "Cankor Eczanesi",
+    "islemTarihi": "2026-11-04 17:37:40"
+  },
+  {
+    "id": 69,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3714",
+    "urunAdi": "SEF 1 GR 16 TB",
+    "adet": "80",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 17:36:40"
+  },
+  {
+    "id": 70,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3694",
+    "urunAdi": "SERAIR 50/500 MCG ...",
+    "adet": "10",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-04 17:23:09"
+  },
+  {
+    "id": 71,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3713",
+    "urunAdi": "FULSAC 20 MG 24 KAP",
+    "adet": "75",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 17:22:45"
+  },
+  {
+    "id": 72,
+    "islemYapan": "Benek Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3695",
+    "urunAdi": "MAJEZIK 100 MG 15 T ...",
+    "adet": "25",
+    "muhatap": "Annelerparkı eczanesi",
+    "islemTarihi": "2026-11-04 17:19:57"
+  },
+  {
+    "id": 73,
+    "islemYapan": "Dokuz Eylül Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3700",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-04 17:19:13"
+  },
+  {
+    "id": 74,
+    "islemYapan": "Benek Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3652",
+    "urunAdi": "IBURAMIN ZERO SUSP ...",
+    "adet": "100",
+    "muhatap": "Duruşehir Eczanesi",
+    "islemTarihi": "2026-11-04 17:17:14"
+  },
+  {
+    "id": 75,
+    "islemYapan": "Benek Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3649",
+    "urunAdi": "IBURAMIN ZERO SUSP ...",
+    "adet": "45",
+    "muhatap": "Hasköy Malkoç Eczanesi",
+    "islemTarihi": "2026-11-04 17:17:12"
+  },
+  {
+    "id": 76,
+    "islemYapan": "Terme Gümüş Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3711",
+    "urunAdi": "D-COLEFOR 50.000 I. ...",
+    "adet": "10",
+    "muhatap": "Gökdelen Kule Eczanesi",
+    "islemTarihi": "2026-11-04 17:16:12"
+  },
+  {
+    "id": 77,
+    "islemYapan": "Terme Gümüş Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3712",
+    "urunAdi": "D-COLEFOR 20.000 I. ...",
+    "adet": "20",
+    "muhatap": "Gökdelen Kule Eczanesi",
+    "islemTarihi": "2026-11-04 17:15:47"
+  },
+  {
+    "id": 78,
+    "islemYapan": "Gökdelen Kule Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3712",
+    "urunAdi": "D-COLEFOR 20.000 I. ...",
+    "adet": "150",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 17:14:28"
+  },
+  {
+    "id": 79,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3709",
+    "urunAdi": "LIVERCOL 10 MG 28 T ...",
+    "adet": "20",
+    "muhatap": "Akalın Eczanesi",
+    "islemTarihi": "2026-11-04 17:13:18"
+  },
+  {
+    "id": 80,
+    "islemYapan": "Gökdelen Kule Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3711",
+    "urunAdi": "D-COLEFOR 50.000 I. ...",
+    "adet": "150",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 17:09:05"
+  },
+  {
+    "id": 81,
+    "islemYapan": "Çatalçam Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3700",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 17:04:40"
+  },
+  {
+    "id": 82,
+    "islemYapan": "Güney Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3706",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "Hasköy Malkoç Eczanesi",
+    "islemTarihi": "2026-11-04 17:03:48"
+  },
+  {
+    "id": 83,
+    "islemYapan": "Güney Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3707",
+    "urunAdi": "BEPANJEL GEL TUBE 5 ...",
+    "adet": "2",
+    "muhatap": "Malkoçoğlu Eczanesi",
+    "islemTarihi": "2026-11-04 17:03:47"
+  },
+  {
+    "id": 84,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3709",
+    "urunAdi": "LIVERCOL 10 MG 28 T ...",
+    "adet": "75",
+    "muhatap": "Akalın Eczanesi",
+    "islemTarihi": "2026-11-04 16:57:48"
+  },
+  {
+    "id": 85,
+    "islemYapan": "Gökdelen Kule Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3639",
+    "urunAdi": "HIRUDOID FORTE 40 G ...",
+    "adet": "15",
+    "muhatap": "Yeni Yaşam Eczanesi",
+    "islemTarihi": "2026-11-04 16:57:18"
+  },
+  {
+    "id": 86,
+    "islemYapan": "Gökdelen Kule Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3469",
+    "urunAdi": "VIAGRA 100 MG 4 TB",
+    "adet": "10",
+    "muhatap": "Vural Eczanesi/Tekkeköy",
+    "islemTarihi": "2026-11-04 16:55:56"
+  },
+  {
+    "id": 87,
+    "islemYapan": "Dokuz Eylül Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3702",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "Cankor Eczanesi",
+    "islemTarihi": "2026-11-04 16:53:51"
+  },
+  {
+    "id": 88,
+    "islemYapan": "Hasköy Malkoç Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3709",
+    "urunAdi": "LIVERCOL 10 MG 28 T ...",
+    "adet": "10",
+    "muhatap": "Akalın Eczanesi",
+    "islemTarihi": "2026-11-04 16:51:10"
+  },
+  {
+    "id": 89,
+    "islemYapan": "Hasköy Malkoç Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3706",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "Güney Eczanesi",
+    "islemTarihi": "2026-11-04 16:50:54"
+  },
+  {
+    "id": 90,
+    "islemYapan": "Hasköy Malkoç Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3710",
+    "urunAdi": "BEKUNIS 30 DRJ",
+    "adet": "30",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 16:50:42"
+  },
+  {
+    "id": 91,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3709",
+    "urunAdi": "LIVERCOL 10 MG 28 T ...",
+    "adet": "150",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 16:50:40"
+  },
+  {
+    "id": 92,
+    "islemYapan": "Hasköy Malkoç Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3708",
+    "urunAdi": "BEBELAC GOLD 1 900G ...",
+    "adet": "3",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 16:50:12"
+  },
+  {
+    "id": 93,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3695",
+    "urunAdi": "MAJEZIK 100 MG 15 T ...",
+    "adet": "40",
+    "muhatap": "Annelerparkı eczanesi",
+    "islemTarihi": "2026-11-04 16:45:23"
+  },
+  {
+    "id": 94,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3695",
+    "urunAdi": "MAJEZIK 100 MG 15 T ...",
+    "adet": "20",
+    "muhatap": "Annelerparkı eczanesi",
+    "islemTarihi": "2026-11-04 16:44:54"
+  },
+  {
+    "id": 95,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3699",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 16:39:55"
+  },
+  {
+    "id": 96,
+    "islemYapan": "Malkoçoğlu Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3707",
+    "urunAdi": "BEPANJEL GEL TUBE 5 ...",
+    "adet": "2",
+    "muhatap": "Güney Eczanesi",
+    "islemTarihi": "2026-11-04 16:32:22"
+  },
+  {
+    "id": 97,
+    "islemYapan": "Simge Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3698",
+    "urunAdi": "ERTES 72 1,5 MG 1 T ...",
+    "adet": "10",
+    "muhatap": "Sahil Eczanesi",
+    "islemTarihi": "2026-11-04 16:29:52"
+  },
+  {
+    "id": 98,
+    "islemYapan": "Cankor Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3702",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 16:20:10"
+  },
+  {
+    "id": 99,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3675",
+    "urunAdi": "DEVIT-3 15 ML DAMLA",
+    "adet": "10",
+    "muhatap": "Sahil Eczanesi",
+    "islemTarihi": "2026-11-04 16:11:01"
+  },
+  {
+    "id": 100,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3676",
+    "urunAdi": "HAMAZINC 30 GR KREM",
+    "adet": "20",
+    "muhatap": "Simge Eczanesi",
+    "islemTarihi": "2026-11-04 16:07:56"
+  },
+  {
+    "id": 101,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3674",
+    "urunAdi": "ASPIRIN 100 MG 20 T ...",
+    "adet": "10",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-04 16:05:46"
+  },
+  {
+    "id": 102,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3669",
+    "urunAdi": "MUSKAZON TABLET",
+    "adet": "200",
+    "muhatap": "Akalın Eczanesi",
+    "islemTarihi": "2026-11-04 16:03:01"
+  },
+  {
+    "id": 103,
+    "islemYapan": "Güney Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3639",
+    "urunAdi": "HIRUDOID FORTE 40 G ...",
+    "adet": "20",
+    "muhatap": "Yeni Yaşam Eczanesi",
+    "islemTarihi": "2026-11-04 16:01:41"
+  },
+  {
+    "id": 104,
+    "islemYapan": "Güney Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3707",
+    "urunAdi": "BEPANJEL GEL TUBE 5 ...",
+    "adet": "2",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 16:01:13"
+  },
+  {
+    "id": 105,
+    "islemYapan": "Güney Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3706",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 16:00:05"
+  },
+  {
+    "id": 106,
+    "islemYapan": "Dokuz Eylül Eczanesi",
+    "yapilanIslem": "Gönderim İptal Edildi",
+    "teklifNo": "63",
+    "urunAdi": "BENEXOL B12 30 TB",
+    "adet": "20",
+    "muhatap": "Araştırma Eczanesi",
+    "islemTarihi": "2026-11-04 15:59:22"
+  },
+  {
+    "id": 107,
+    "islemYapan": "Hülya Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3698",
+    "urunAdi": "ERTES 72 1,5 MG 1 T ...",
+    "adet": "5",
+    "muhatap": "Sahil Eczanesi",
+    "islemTarihi": "2026-11-04 15:59:18"
+  },
+  {
+    "id": 108,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3126",
+    "urunAdi": "DICLOFLAM 50 MG 20 ...",
+    "adet": "30",
+    "muhatap": "Araştırma Eczanesi",
+    "islemTarihi": "2026-11-04 15:58:59"
+  },
+  {
+    "id": 109,
+    "islemYapan": "Güney Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3554",
+    "urunAdi": "BELOC ZOK 50 MG 20 ...",
+    "adet": "45",
+    "muhatap": "Soğuksu Eczanesi",
+    "islemTarihi": "2026-11-04 15:58:35"
+  },
+  {
+    "id": 110,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3635",
+    "urunAdi": "DULESTER 60 MG 28 C ...",
+    "adet": "15",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-04 15:51:55"
+  },
+  {
+    "id": 111,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3635",
+    "urunAdi": "DULESTER 60 MG 28 C ...",
+    "adet": "15",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 15:51:53"
+  },
+  {
+    "id": 112,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3635",
+    "urunAdi": "DULESTER 60 MG 28 C ...",
+    "adet": "15",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-04 15:51:11"
+  },
+  {
+    "id": 113,
+    "islemYapan": "Vural Eczanesi/Tekkeköy",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3695",
+    "urunAdi": "MAJEZIK 100 MG 15 T ...",
+    "adet": "150",
+    "muhatap": "Annelerparkı eczanesi",
+    "islemTarihi": "2026-11-04 15:50:40"
+  },
+  {
+    "id": 114,
+    "islemYapan": "Erturan Eczanesi",
+    "yapilanIslem": "Alım İptal Edildi",
+    "teklifNo": "3698",
+    "urunAdi": "ERTES 72 1,5 MG 1 T ...",
+    "adet": "10",
+    "muhatap": "Sahil Eczanesi",
+    "islemTarihi": "2026-11-04 15:50:08"
+  },
+  {
+    "id": 115,
+    "islemYapan": "Ağabali Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3644",
+    "urunAdi": "KALMOSAN LOSYON",
+    "adet": "10",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-04 15:48:22"
+  },
+  {
+    "id": 116,
+    "islemYapan": "Ağabali Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3683",
+    "urunAdi": "MISOL 100 MG 28 TB",
+    "adet": "12",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 15:47:44"
+  },
+  {
+    "id": 117,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3624",
+    "urunAdi": "EXTRAIR 12 MCG-400 ...",
+    "adet": "10",
+    "muhatap": "Hülya Eczanesi",
+    "islemTarihi": "2026-11-04 15:43:45"
+  },
+  {
+    "id": 118,
+    "islemYapan": "Dereköy Muşta",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3690",
+    "urunAdi": "DOLVEN 100 ML PED S ...",
+    "adet": "50",
+    "muhatap": "Hülya Eczanesi",
+    "islemTarihi": "2026-11-04 15:42:27"
+  },
+  {
+    "id": 119,
+    "islemYapan": "Dereköy Muşta",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3690",
+    "urunAdi": "DOLVEN 100 ML PED S ...",
+    "adet": "100",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-04 15:42:25"
+  },
+  {
+    "id": 120,
+    "islemYapan": "Dereköy Muşta",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3690",
+    "urunAdi": "DOLVEN 100 ML PED S ...",
+    "adet": "50",
+    "muhatap": "Annelerparkı eczanesi",
+    "islemTarihi": "2026-11-04 15:42:23"
+  },
+  {
+    "id": 121,
+    "islemYapan": "Dereköy Muşta",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3690",
+    "urunAdi": "DOLVEN 100 ML PED S ...",
+    "adet": "50",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 15:42:21"
+  },
+  {
+    "id": 122,
+    "islemYapan": "Dokuz Eylül Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3699",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "Yeni Yaşam Eczanesi",
+    "islemTarihi": "2026-11-04 15:40:21"
+  },
+  {
+    "id": 123,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3699",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 15:40:04"
+  },
+  {
+    "id": 124,
+    "islemYapan": "Dokuz Eylül Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3704",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 15:39:15"
+  },
+  {
+    "id": 125,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3703",
+    "urunAdi": "QUELEPT 50 MG 30 FT ...",
+    "adet": "70",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 15:39:05"
+  },
+  {
+    "id": 126,
+    "islemYapan": "Dokuz Eylül Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3702",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 15:37:59"
+  },
+  {
+    "id": 127,
+    "islemYapan": "Araştırma Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "63",
+    "urunAdi": "BENEXOL B12 30 TB",
+    "adet": "20",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 15:37:24"
+  },
+  {
+    "id": 128,
+    "islemYapan": "Cankor Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3694",
+    "urunAdi": "SERAIR 50/500 MCG ...",
+    "adet": "5",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-04 15:36:53"
+  },
+  {
+    "id": 129,
+    "islemYapan": "Cankor Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3698",
+    "urunAdi": "ERTES 72 1,5 MG 1 T ...",
+    "adet": "10",
+    "muhatap": "Sahil Eczanesi",
+    "islemTarihi": "2026-11-04 15:36:09"
+  },
+  {
+    "id": 130,
+    "islemYapan": "Sahil Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3675",
+    "urunAdi": "DEVIT-3 15 ML DAMLA",
+    "adet": "10",
+    "muhatap": "Akalın Eczanesi",
+    "islemTarihi": "2026-11-04 15:34:08"
+  },
+  {
+    "id": 131,
+    "islemYapan": "Erturan Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3698",
+    "urunAdi": "ERTES 72 1,5 MG 1 T ...",
+    "adet": "10",
+    "muhatap": "Sahil Eczanesi",
+    "islemTarihi": "2026-11-04 15:33:36"
+  },
+  {
+    "id": 132,
+    "islemYapan": "Dokuz Eylül Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3700",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 15:33:16"
+  },
+  {
+    "id": 133,
+    "islemYapan": "Hasköy Malkoç Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3698",
+    "urunAdi": "ERTES 72 1,5 MG 1 T ...",
+    "adet": "20",
+    "muhatap": "Sahil Eczanesi",
+    "islemTarihi": "2026-11-04 15:32:28"
+  },
+  {
+    "id": 134,
+    "islemYapan": "Dokuz Eylül Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3699",
+    "urunAdi": "GRIPIN 100 LU (NECI ...",
+    "adet": "1",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 15:31:18"
+  },
+  {
+    "id": 135,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3647",
+    "urunAdi": "IBURAMIN ZERO SUSP ...",
+    "adet": "60",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-04 15:30:15"
+  },
+  {
+    "id": 136,
+    "islemYapan": "Sahil Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3698",
+    "urunAdi": "ERTES 72 1,5 MG 1 T ...",
+    "adet": "85",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 15:29:29"
+  },
+  {
+    "id": 137,
+    "islemYapan": "Soğuksu Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3554",
+    "urunAdi": "BELOC ZOK 50 MG 20 ...",
+    "adet": "200",
+    "muhatap": "Annelerparkı eczanesi",
+    "islemTarihi": "2026-11-04 15:27:34"
+  },
+  {
+    "id": 138,
+    "islemYapan": "Soğuksu Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3554",
+    "urunAdi": "BELOC ZOK 50 MG 20 ...",
+    "adet": "180",
+    "muhatap": "Erturan Eczanesi",
+    "islemTarihi": "2026-11-04 15:27:30"
+  },
+  {
+    "id": 139,
+    "islemYapan": "Soğuksu Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3554",
+    "urunAdi": "BELOC ZOK 50 MG 20 ...",
+    "adet": "45",
+    "muhatap": "Güney Eczanesi",
+    "islemTarihi": "2026-11-04 15:27:28"
+  },
+  {
+    "id": 140,
+    "islemYapan": "Soğuksu Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3554",
+    "urunAdi": "BELOC ZOK 50 MG 20 ...",
+    "adet": "150",
+    "muhatap": "Kavak Eczanesi",
+    "islemTarihi": "2026-11-04 15:27:26"
+  },
+  {
+    "id": 141,
+    "islemYapan": "Simge Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3676",
+    "urunAdi": "HAMAZINC 30 GR KREM",
+    "adet": "20",
+    "muhatap": "Akalın Eczanesi",
+    "islemTarihi": "2026-11-04 15:15:59"
+  },
+  {
+    "id": 142,
+    "islemYapan": "Kavak Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3683",
+    "urunAdi": "MISOL 100 MG 28 TB",
+    "adet": "10",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 15:15:48"
+  },
+  {
+    "id": 143,
+    "islemYapan": "Simge Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3493",
+    "urunAdi": "ACIDPASS 10/800/165 ...",
+    "adet": "30",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-04 15:07:53"
+  },
+  {
+    "id": 144,
+    "islemYapan": "Simge Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3230",
+    "urunAdi": "DERMOVATE MERHEM 50 ...",
+    "adet": "25",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-04 15:03:35"
+  },
+  {
+    "id": 145,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3697",
+    "urunAdi": "ARIPA 20 MG TAB",
+    "adet": "11",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 14:56:26"
+  },
+  {
+    "id": 146,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3684",
+    "urunAdi": "MISOL 50 MG 28 TB",
+    "adet": "20",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 14:55:55"
+  },
+  {
+    "id": 147,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3685",
+    "urunAdi": "MISOL 100 MG 28 TB",
+    "adet": "40",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 14:55:08"
+  },
+  {
+    "id": 148,
+    "islemYapan": "Annelerparkı eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3647",
+    "urunAdi": "IBURAMIN ZERO SUSP ...",
+    "adet": "60",
+    "muhatap": "Sevgi Eczanesi",
+    "islemTarihi": "2026-11-04 14:55:05"
+  },
+  {
+    "id": 149,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3696",
+    "urunAdi": "ARIPA 5 MG 28 TB",
+    "adet": "14",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 14:54:55"
+  },
+  {
+    "id": 150,
+    "islemYapan": "Ağabali Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3695",
+    "urunAdi": "MAJEZIK 100 MG 15 T ...",
+    "adet": "50",
+    "muhatap": "Annelerparkı eczanesi",
+    "islemTarihi": "2026-11-04 14:54:07"
+  },
+  {
+    "id": 151,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3695",
+    "urunAdi": "MAJEZIK 100 MG 15 T ...",
+    "adet": "20",
+    "muhatap": "Annelerparkı eczanesi",
+    "islemTarihi": "2026-11-04 14:53:38"
+  },
+  {
+    "id": 152,
+    "islemYapan": "Annelerparkı eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3645",
+    "urunAdi": "HAMAZINC 30 GR KREM",
+    "adet": "15",
+    "muhatap": "Sevgi Eczanesi",
+    "islemTarihi": "2026-11-04 14:52:24"
+  },
+  {
+    "id": 153,
+    "islemYapan": "Duruşehir Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3695",
+    "urunAdi": "MAJEZIK 100 MG 15 T ...",
+    "adet": "100",
+    "muhatap": "Annelerparkı eczanesi",
+    "islemTarihi": "2026-11-04 14:52:19"
+  },
+  {
+    "id": 154,
+    "islemYapan": "Duruşehir Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3641",
+    "urunAdi": "DOLGIT 50 GR KREM",
+    "adet": "35",
+    "muhatap": "Yeni Yaşam Eczanesi",
+    "islemTarihi": "2026-11-04 14:50:43"
+  },
+  {
+    "id": 155,
+    "islemYapan": "Annelerparkı eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3695",
+    "urunAdi": "MAJEZIK 100 MG 15 T ...",
+    "adet": "425",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 14:48:50"
+  },
+  {
+    "id": 156,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3617",
+    "urunAdi": "DESMONT 5/10 MG 30 ...",
+    "adet": "25",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-04 14:27:35"
+  },
+  {
+    "id": 157,
+    "islemYapan": "Hülya Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3682",
+    "urunAdi": "MISOL 50 MG 28 TB",
+    "adet": "5",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 14:10:18"
+  },
+  {
+    "id": 158,
+    "islemYapan": "Hülya Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3683",
+    "urunAdi": "MISOL 100 MG 28 TB",
+    "adet": "8",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 14:10:06"
+  },
+  {
+    "id": 159,
+    "islemYapan": "Hülya Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3690",
+    "urunAdi": "DOLVEN 100 ML PED S ...",
+    "adet": "50",
+    "muhatap": "Dereköy Muşta",
+    "islemTarihi": "2026-11-04 14:09:43"
+  },
+  {
+    "id": 160,
+    "islemYapan": "Hülya Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3694",
+    "urunAdi": "SERAIR 50/500 MCG ...",
+    "adet": "5",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-04 14:09:22"
+  },
+  {
+    "id": 161,
+    "islemYapan": "Sahil Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3558",
+    "urunAdi": "STREPSILS BAL-LIMON ...",
+    "adet": "14",
+    "muhatap": "Cankor Eczanesi",
+    "islemTarihi": "2026-11-04 13:44:50"
+  },
+  {
+    "id": 162,
+    "islemYapan": "Sahil Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3639",
+    "urunAdi": "HIRUDOID FORTE 40 G ...",
+    "adet": "10",
+    "muhatap": "Yeni Yaşam Eczanesi",
+    "islemTarihi": "2026-11-04 13:44:13"
+  },
+  {
+    "id": 163,
+    "islemYapan": "Sahil Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3642",
+    "urunAdi": "DRYEX % 0.15 GOZ 10 ...",
+    "adet": "10",
+    "muhatap": "Yeni Yaşam Eczanesi",
+    "islemTarihi": "2026-11-04 13:44:11"
+  },
+  {
+    "id": 164,
+    "islemYapan": "Sahil Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3641",
+    "urunAdi": "DOLGIT 50 GR KREM",
+    "adet": "15",
+    "muhatap": "Yeni Yaşam Eczanesi",
+    "islemTarihi": "2026-11-04 13:43:37"
+  },
+  {
+    "id": 165,
+    "islemYapan": "Güney Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3694",
+    "urunAdi": "SERAIR 50/500 MCG ...",
+    "adet": "10",
+    "muhatap": "Terme Eczanesi",
+    "islemTarihi": "2026-11-04 13:43:09"
+  },
+  {
+    "id": 166,
+    "islemYapan": "Sahil Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3645",
+    "urunAdi": "HAMAZINC 30 GR KREM",
+    "adet": "10",
+    "muhatap": "Sevgi Eczanesi",
+    "islemTarihi": "2026-11-04 13:42:48"
+  },
+  {
+    "id": 167,
+    "islemYapan": "Güney Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3677",
+    "urunAdi": "THIOCILLINE 5 GR OF ...",
+    "adet": "25",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 13:42:10"
+  },
+  {
+    "id": 168,
+    "islemYapan": "Güney Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3692",
+    "urunAdi": "RENNIE CIG 680 MG 4 ...",
+    "adet": "30",
+    "muhatap": "Hülya Eczanesi",
+    "islemTarihi": "2026-11-04 13:41:04"
+  },
+  {
+    "id": 169,
+    "islemYapan": "Dokuz Eylül Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3692",
+    "urunAdi": "RENNIE CIG 680 MG 4 ...",
+    "adet": "40",
+    "muhatap": "Hülya Eczanesi",
+    "islemTarihi": "2026-11-04 13:40:35"
+  },
+  {
+    "id": 170,
+    "islemYapan": "Güney Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3558",
+    "urunAdi": "STREPSILS BAL-LIMON ...",
+    "adet": "21",
+    "muhatap": "Cankor Eczanesi",
+    "islemTarihi": "2026-11-04 13:37:59"
+  },
+  {
+    "id": 171,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3469",
+    "urunAdi": "VIAGRA 100 MG 4 TB",
+    "adet": "20",
+    "muhatap": "Vural Eczanesi/Tekkeköy",
+    "islemTarihi": "2026-11-04 13:36:32"
+  },
+  {
+    "id": 172,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teklif Eklendi",
+    "teklifNo": "3694",
+    "urunAdi": "SERAIR 50/500 MCG ...",
+    "adet": "30",
+    "muhatap": "---",
+    "islemTarihi": "2026-11-04 13:35:44"
+  },
+  {
+    "id": 173,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3674",
+    "urunAdi": "ASPIRIN 100 MG 20 T ...",
+    "adet": "10",
+    "muhatap": "Akalın Eczanesi",
+    "islemTarihi": "2026-11-04 13:33:37"
+  },
+  {
+    "id": 174,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3645",
+    "urunAdi": "HAMAZINC 30 GR KREM",
+    "adet": "10",
+    "muhatap": "Sevgi Eczanesi",
+    "islemTarihi": "2026-11-04 13:32:43"
+  },
+  {
+    "id": 175,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3669",
+    "urunAdi": "MUSKAZON TABLET",
+    "adet": "40",
+    "muhatap": "Akalın Eczanesi",
+    "islemTarihi": "2026-11-04 13:31:33"
+  },
+  {
+    "id": 176,
+    "islemYapan": "Yeni Yaşam Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3648",
+    "urunAdi": "RABIZA 20 MG 28 TB",
+    "adet": "50",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-04 13:31:30"
+  },
+  {
+    "id": 177,
+    "islemYapan": "Dereköy Muşta",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3692",
+    "urunAdi": "RENNIE CIG 680 MG 4 ...",
+    "adet": "50",
+    "muhatap": "Hülya Eczanesi",
+    "islemTarihi": "2026-11-04 13:18:52"
+  },
+  {
+    "id": 178,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3678",
+    "urunAdi": "MOXAI %0.5 GOZ DAML ...",
+    "adet": "10",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 13:16:06"
+  },
+  {
+    "id": 179,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3682",
+    "urunAdi": "MISOL 50 MG 28 TB",
+    "adet": "10",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 13:15:41"
+  },
+  {
+    "id": 180,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3683",
+    "urunAdi": "MISOL 100 MG 28 TB",
+    "adet": "15",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 13:14:58"
+  },
+  {
+    "id": 181,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3645",
+    "urunAdi": "HAMAZINC 30 GR KREM",
+    "adet": "10",
+    "muhatap": "Hülya Eczanesi",
+    "islemTarihi": "2026-11-04 13:14:53"
+  },
+  {
+    "id": 182,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3688",
+    "urunAdi": "MOXIDEXA %0.5+0.1 5 ...",
+    "adet": "20",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 13:14:03"
+  },
+  {
+    "id": 183,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3690",
+    "urunAdi": "DOLVEN 100 ML PED S ...",
+    "adet": "100",
+    "muhatap": "Dereköy Muşta",
+    "islemTarihi": "2026-11-04 13:13:18"
+  },
+  {
+    "id": 184,
+    "islemYapan": "Terme Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3692",
+    "urunAdi": "RENNIE CIG 680 MG 4 ...",
+    "adet": "70",
+    "muhatap": "Hülya Eczanesi",
+    "islemTarihi": "2026-11-04 13:12:49"
+  },
+  {
+    "id": 185,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3645",
+    "urunAdi": "HAMAZINC 30 GR KREM",
+    "adet": "10",
+    "muhatap": "Yeni Yaşam Eczanesi",
+    "islemTarihi": "2026-11-04 13:12:39"
+  },
+  {
+    "id": 186,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3647",
+    "urunAdi": "IBURAMIN ZERO SUSP ...",
+    "adet": "50",
+    "muhatap": "Vural Eczanesi/Tekkeköy",
+    "islemTarihi": "2026-11-04 13:11:16"
+  },
+  {
+    "id": 187,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3647",
+    "urunAdi": "IBURAMIN ZERO SUSP ...",
+    "adet": "60",
+    "muhatap": "Annelerparkı eczanesi",
+    "islemTarihi": "2026-11-04 13:09:42"
+  },
+  {
+    "id": 188,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3645",
+    "urunAdi": "HAMAZINC 30 GR KREM",
+    "adet": "10",
+    "muhatap": "Sahil Eczanesi",
+    "islemTarihi": "2026-11-04 13:08:06"
+  },
+  {
+    "id": 189,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3645",
+    "urunAdi": "HAMAZINC 30 GR KREM",
+    "adet": "15",
+    "muhatap": "Annelerparkı eczanesi",
+    "islemTarihi": "2026-11-04 13:07:24"
+  },
+  {
+    "id": 190,
+    "islemYapan": "Sevgi Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3645",
+    "urunAdi": "HAMAZINC 30 GR KREM",
+    "adet": "15",
+    "muhatap": "Terme Gümüş Eczanesi",
+    "islemTarihi": "2026-11-04 13:06:34"
+  },
+  {
+    "id": 191,
+    "islemYapan": "Soğuksu Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3692",
+    "urunAdi": "RENNIE CIG 680 MG 4 ...",
+    "adet": "50",
+    "muhatap": "Hülya Eczanesi",
+    "islemTarihi": "2026-11-04 13:03:58"
+  },
+  {
+    "id": 192,
+    "islemYapan": "Uysal Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3691",
+    "urunAdi": "NAC 900 MG 20 EFF T ...",
+    "adet": "15",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-04 13:02:44"
+  },
+  {
+    "id": 193,
+    "islemYapan": "Uysal Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3689",
+    "urunAdi": "FORTEVIR 0.5MG.30FI ...",
+    "adet": "6",
+    "muhatap": "Çatalçam Eczanesi",
+    "islemTarihi": "2026-11-04 13:02:42"
+  },
+  {
+    "id": 194,
+    "islemYapan": "Sahil Eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3692",
+    "urunAdi": "RENNIE CIG 680 MG 4 ...",
+    "adet": "40",
+    "muhatap": "Hülya Eczanesi",
+    "islemTarihi": "2026-11-04 13:01:13"
+  },
+  {
+    "id": 195,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3687",
+    "urunAdi": "CALCITRON 2 MCG 1 M ...",
+    "adet": "1",
+    "muhatap": "Terme Gümüş Eczanesi",
+    "islemTarihi": "2026-11-04 13:00:15"
+  },
+  {
+    "id": 196,
+    "islemYapan": "Annelerparkı eczanesi",
+    "yapilanIslem": "Teklife Katıldı",
+    "teklifNo": "3690",
+    "urunAdi": "DOLVEN 100 ML PED S ...",
+    "adet": "50",
+    "muhatap": "Dereköy Muşta",
+    "islemTarihi": "2026-11-04 12:58:11"
+  },
+  {
+    "id": 197,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3675",
+    "urunAdi": "DEVIT-3 15 ML DAMLA",
+    "adet": "30",
+    "muhatap": "Soğuksu Eczanesi",
+    "islemTarihi": "2026-11-04 12:57:12"
+  },
+  {
+    "id": 198,
+    "islemYapan": "Akalın Eczanesi",
+    "yapilanIslem": "Alım Gönderildi",
+    "teklifNo": "3681",
+    "urunAdi": "LETU 2,5 MG 30 FILM ...",
+    "adet": "5",
+    "muhatap": "Soğuksu Eczanesi",
+    "islemTarihi": "2026-11-04 12:57:10"
+  },
+  {
+    "id": 199,
+    "islemYapan": "Annelerparkı eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3558",
+    "urunAdi": "STREPSILS BAL-LIMON ...",
+    "adet": "14",
+    "muhatap": "Cankor Eczanesi",
+    "islemTarihi": "2026-11-04 12:55:38"
+  },
+  {
+    "id": 200,
+    "islemYapan": "Annelerparkı eczanesi",
+    "yapilanIslem": "Teslimat Onaylandı",
+    "teklifNo": "3614",
+    "urunAdi": "PINIX 40 / 80 MG TB",
+    "adet": "10",
+    "muhatap": "Dokuz Eylül Eczanesi",
+    "islemTarihi": "2026-11-04 12:55:30"
+  }
+]
