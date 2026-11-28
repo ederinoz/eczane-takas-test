@@ -2,7 +2,6 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const config = require('./config');
-const { initSampleData } = require('./seed');
 const { generateComprehensiveAnalytics } = require('./analyticsEngine');
 const { ensureHistoricalData, realPharmacies, realProductCatalog } = require('./historicalDataService');
 const { exportToExcel } = require('./excelExporter');
@@ -61,7 +60,7 @@ function getLatestData() {
       console.error('JSON okuma hatası:', e);
     }
   }
-  return initSampleData();
+  return { pharmacies: [], pendingDebts: [], totalDebt: 0, totalCredit: 0 };
 }
 
 function parseJsonBody(req) {
@@ -1156,17 +1155,7 @@ const server = http.createServer(async (req, res) => {
 
   // 4. API: Siteden Verileri Çek ve Yenile (Admin Only)
   if (req.method === 'POST' && pathname === '/api/refresh') {
-    try {
-      console.log('Kullanıcı arayüzünden yenileme tetiklendi...');
-      delete require.cache[require.resolve('./scraper')];
-      delete require.cache[require.resolve('./calculator')];
-      const { runScraper } = require('./scraper');
-      const result = await runScraper();
-      return sendJson(200, result);
-    } catch (error) {
-      console.error('Refresh hatası:', error);
-      return sendJson(500, { success: false, error: error.message });
-    }
+    return sendJson(200, { success: true, message: 'Test sunucusu izole modda çalışmaktadır (canlı site bağlantısı kapalıdır).' });
   }
 
   // 5. API: Yönetici Excel Raporu İndir
