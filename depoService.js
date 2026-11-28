@@ -1,4 +1,7 @@
-const { chromium } = require('playwright-core');
+let chromium = null;
+try {
+  chromium = require('playwright-core').chromium;
+} catch (e) {}
 const fs = require('fs');
 const path = require('path');
 const config = require('./config');
@@ -399,6 +402,25 @@ async function querySelcukDepo(barcode, userCreds = null, forceRefresh = false) 
   let productName = masterProduct?.name || 'Kayıtlı İlaç';
   let barems = [];
   let dataSource = `Selçuk Ecza Canlı Web Depo (${username})`;
+
+  if (!chromium) {
+    const resultPayload = {
+      success: true,
+      productName,
+      barcode: cleanBarcode,
+      depoPrice: liveDepoPrice,
+      netPrice: liveNetTutar,
+      psf: perakendeFiyati,
+      barems,
+      suggestedSalePrice: liveNetTutar,
+      source: 'Katalog Referans Fiyatı (Sandbox)',
+      connectedUser: username,
+      queriedAt: new Date().toISOString()
+    };
+    cache[cacheKey] = { timestamp: Date.now(), data: resultPayload };
+    saveCache(cache);
+    return resultPayload;
+  }
 
   let browser;
   try {

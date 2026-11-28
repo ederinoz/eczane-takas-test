@@ -1,4 +1,7 @@
-const { chromium } = require('playwright-core');
+let chromium = null;
+try {
+  chromium = require('playwright-core').chromium;
+} catch (e) {}
 const fs = require('fs');
 const path = require('path');
 const config = require('./config');
@@ -12,6 +15,7 @@ let cachedOffers = [];
  * Oturum çerezini alır veya yeniler
  */
 async function getSessionCookie() {
+  if (!chromium) return null;
   if (cachedCookies && Date.now() < cookieExpiresAt) {
     return cachedCookies;
   }

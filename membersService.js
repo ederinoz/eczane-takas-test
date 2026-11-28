@@ -1,6 +1,9 @@
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('playwright-core');
+let chromium = null;
+try {
+  chromium = require('playwright-core').chromium;
+} catch (e) {}
 const config = require('./config');
 
 const membersFilePath = path.join(config.dataDir, 'official_members.json');
@@ -74,6 +77,9 @@ function parseRawMembers(raw) {
 }
 
 async function scrapeAndSaveMembers() {
+  if (!chromium) {
+    return getOfficialMembers();
+  }
   console.log('--- Eczanetakas Kayıtlı Üyeler Canlı Çekiliyor ---');
   const browser = await chromium.launch({
     executablePath: config.chromePath,
