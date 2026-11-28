@@ -57,6 +57,7 @@ function showAuthOverlay() {
   const headerBtn = document.getElementById('btnHeaderNewOffer');
   if (headerBtn) headerBtn.style.display = 'none';
   loadPharmacyOptionsForRegister();
+  loadTestUsersQuickSelect();
 }
 
 function setupAuthenticatedView(user) {
@@ -240,6 +241,34 @@ async function loadPharmacyOptionsForRegister() {
       opt.innerText = p.name;
       select.appendChild(opt);
     });
+  } catch (e) {}
+}
+
+// Test Kullanıcıları Hızlı Seçim Listesini Doldur
+async function loadTestUsersQuickSelect() {
+  const select = document.getElementById('quickPharmacySelect');
+  if (!select) return;
+  try {
+    const res = await fetch('/api/auth/test-users');
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data.users && data.users.length > 0) {
+      select.innerHTML = '<option value="">-- Eczanenizi seçerek tek tıkla doldurun --</option>';
+      data.users.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u.email;
+        opt.innerText = `${u.pharmacyName} (${u.email})`;
+        select.appendChild(opt);
+      });
+      select.onchange = () => {
+        if (select.value) {
+          const emailInput = document.getElementById('loginEmail');
+          const passInput = document.getElementById('loginPassword');
+          if (emailInput) emailInput.value = select.value;
+          if (passInput) passInput.value = '123456';
+        }
+      };
+    }
   } catch (e) {}
 }
 

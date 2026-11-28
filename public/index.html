@@ -27,6 +27,17 @@
 
       <!-- Giriş Formu -->
       <form id="formLogin" class="auth-form active">
+        <div class="form-group" style="background: rgba(37, 99, 235, 0.06); padding: 12px; border-radius: 8px; border: 1px dashed #2563eb; margin-bottom: 14px;">
+          <label style="font-weight: 700; color: #1d4ed8; display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+            <span>⚡ Hızlı Test Girişi (Eczaneni Seç)</span>
+          </label>
+          <select id="quickPharmacySelect" class="form-select" style="width: 100%; padding: 8px 10px; font-size: 0.92rem; border-radius: 6px; border: 1px solid #93c5fd; background: #fff; cursor: pointer;">
+            <option value="">-- Eczanenizi seçerek tek tıkla doldurun --</option>
+          </select>
+          <small style="color: #64748b; font-size: 0.78rem; display: block; margin-top: 6px;">
+            💡 Test sunucusunda tüm 30 eczanenin şifresi: <b style="color: #1e293b;">123456</b>
+          </small>
+        </div>
         <div class="form-group">
           <label>E-Posta Adresi</label>
           <input type="email" id="loginEmail" required placeholder="ornek@eczane.com" autocomplete="username">

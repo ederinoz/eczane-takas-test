@@ -97,6 +97,17 @@ const server = http.createServer(async (req, res) => {
 
   // ==================== KİMLİK DOĞRULAMA (AUTH) ROUTE'LARI ====================
 
+  // Test Kullanıcıları / Hızlı Eczane Listesi
+  if (req.method === 'GET' && pathname === '/api/auth/test-users') {
+    const users = getUsers();
+    const testList = users.map(u => ({
+      pharmacyName: u.pharmacyName,
+      email: u.email,
+      role: u.role
+    })).sort((a, b) => (a.pharmacyName || '').localeCompare(b.pharmacyName || '', 'tr'));
+    return sendJson(200, { success: true, users: testList });
+  }
+
   // Giriş Yap
   if (req.method === 'POST' && pathname === '/api/auth/login') {
     try {
