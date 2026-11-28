@@ -107,6 +107,25 @@ const server = http.createServer(async (req, res) => {
     return sendJson(200, { success: true, users: testList });
   }
 
+  // Admin: Eczane Test Şifreleri ve Giriş Takip Listesi
+  if (req.method === 'GET' && pathname === '/api/admin/pharmacy-logins') {
+    const authHeader = req.headers['authorization'];
+    const session = validateSession(authHeader);
+    if (!session || session.role !== 'admin') {
+      return sendJson(403, { error: 'Yetkisiz erişim. Sadece yönetici görüntüleyebilir.' });
+    }
+    const users = getUsers();
+    const list = users.map(u => ({
+      pharmacyName: u.pharmacyName,
+      email: u.email,
+      testPin: u.testPin || '-',
+      loginCount: u.loginCount || 0,
+      lastLoginAt: u.lastLoginAt,
+      hasLoggedIn: (u.loginCount || 0) > 0
+    })).sort((a, b) => (a.pharmacyName || '').localeCompare(b.pharmacyName || '', 'tr'));
+    return sendJson(200, { success: true, count: list.length, pharmacies: list });
+  }
+
   // Giriş Yap
   if (req.method === 'POST' && pathname === '/api/auth/login') {
     try {

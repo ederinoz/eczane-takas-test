@@ -253,11 +253,11 @@ async function loadTestUsersQuickSelect() {
     if (!res.ok) return;
     const data = await res.json();
     if (data.users && data.users.length > 0) {
-      select.innerHTML = '<option value="">-- Eczanenizi seçerek tek tıkla doldurun --</option>';
+      select.innerHTML = '<option value="">-- Eczanenizi listeden seçin --</option>';
       data.users.forEach(u => {
         const opt = document.createElement('option');
         opt.value = u.email;
-        opt.innerText = `${u.pharmacyName} (${u.email})`;
+        opt.innerText = u.pharmacyName;
         select.appendChild(opt);
       });
       select.onchange = () => {
@@ -265,7 +265,10 @@ async function loadTestUsersQuickSelect() {
           const emailInput = document.getElementById('loginEmail');
           const passInput = document.getElementById('loginPassword');
           if (emailInput) emailInput.value = select.value;
-          if (passInput) passInput.value = '123456';
+          if (passInput) {
+            passInput.value = '';
+            passInput.focus();
+          }
         }
       };
     }
@@ -5337,4 +5340,116 @@ window.copyBuyerItsBarcodes = function(transactionKey) {
 window.addEventListener('click', (e) => {
   const itsModal = document.getElementById('modalItsNotepad');
   if (e.target === itsModal) window.closeItsNotepadModal();
+  const auditModal = document.getElementById('modalAdminLoginAudit');
+  if (e.target === auditModal) window.closeAdminLoginAuditModal();
 });
+
+// ==================== ADMİN ŞİFRE & GİRİŞ TAKİP SİSTEMİ ====================
+
+let globalAuditList = [];
+
+window.openAdminLoginAuditModal = async function() {
+  const modal = document.getElementById('modalAdminLoginAudit');
+  if (!modal) return;
+  modal.style.display = 'flex';
+  const tbody = document.getElementById('auditTableBody');
+  tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 25px; color: #64748b;">Yükleniyor...</td></tr>';
+
+  try {
+    const res = await fetch('/api/admin/pharmacy-logins', {
+      headers: authHeaders()
+    });
+    if (!res.ok) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 25px; color: #ef4444;">Yetkisiz erişim veya sunucu hatası.</td></tr>';
+      return;
+    }
+    const data = await res.json();
+    globalAuditList = data.pharmacies || [];
+    renderAuditTable(globalAuditList);
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 25px; color: #ef4444;">Bağlantı hatası: ${err.message}</td></tr>`;
+  }
+};
+
+window.closeAdminLoginAuditModal = function() {
+  const modal = document.getElementById('modalAdminLoginAudit');
+  if (modal) modal.style.display = 'none';
+};
+
+function renderAuditTable(list) {
+  const tbody = document.getElementById('auditTableBody');
+  if (!tbody) return;
+
+  const total = list.length;
+  const loggedInCount = list.filter(p => p.hasLoggedIn).length;
+  const pendingCount = total - loggedInCount;
+
+  const totalBadge = document.getElementById('auditTotalCount');
+  if (totalBadge) totalBadge.innerText = `Toplam: ${total} Eczane`;
+  const loggedBadge = document.getElementById('auditLoggedInCount');
+  if (loggedBadge) loggedBadge.innerText = `Giriş Yapan: ${loggedInCount}`;
+  const pendingBadge = document.getElementById('auditPendingCount');
+  if (pendingBadge) pendingBadge.innerText = `Henüz Girmeyen: ${pendingCount}`;
+
+  if (list.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 25px; color: #64748b;">Kayıt bulunamadı.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = list.map((p, idx) => {
+    const isLogged = p.hasLoggedIn;
+    const statusBadge = isLogged 
+      ? `<span style="background: #dcfce7; color: #16a34a; padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 11px;">✅ Girdi (${p.loginCount} kez)</span>`
+      : `<span style="background: #f1f5f9; color: #64748b; padding: 3px 8px; border-radius: 4px; font-weight: 600; font-size: 11px;">⏳ Henüz Girmedi</span>`;
+
+    let lastLoginText = '-';
+    if (p.lastLoginAt) {
+      const d = new Date(p.lastLoginAt);
+      lastLoginText = d.toLocaleDateString('tr-TR') + ' ' + d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    return `
+      <tr style="border-bottom: 1px solid #f1f5f9; ${isLogged ? 'background: #f8fafc;' : ''}">
+        <td style="padding: 9px 8px; color: #94a3b8; font-size: 12px;">${idx + 1}</td>
+        <td style="padding: 9px 10px; font-weight: 700; color: #1e293b;">${p.pharmacyName}</td>
+        <td style="padding: 9px 10px; color: #64748b; font-size: 12px;">${p.email}</td>
+        <td style="padding: 9px 10px; text-align: center;">
+          <code style="background: #f1f5f9; color: #0284c7; padding: 3px 8px; border-radius: 4px; font-weight: 800; font-size: 14px; border: 1px solid #bae6fd;">${p.testPin}</code>
+        </td>
+        <td style="padding: 9px 10px; text-align: center;">${statusBadge}</td>
+        <td style="padding: 9px 10px; text-align: center; color: #475569; font-size: 12px;">${lastLoginText}</td>
+        <td style="padding: 9px 10px; text-align: center;">
+          <button onclick="copyPharmacyPassword('${escapeHtml(p.pharmacyName)}', '${p.testPin}')" class="btn btn-sm" style="background: #2563eb; color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 4px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+            📋 Kopyala
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+window.copyPharmacyPassword = function(pharmacyName, pin) {
+  const msg = `Merhaba ${pharmacyName},\nEczane Takas Test Portalı size özel şifreniz: ${pin}\n\nGiriş Adresi: https://eczane-takas-test.onrender.com\n(Listeden eczanenizi seçip bu şifre ile giriş yapabilirsiniz)`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg).then(() => {
+      alert(`✅ ${pharmacyName} için hazır WhatsApp bilgilendirme mesajı panoya kopyalandı!\nDoğrudan WhatsApp'a yapıştırıp gönderebilirsiniz.`);
+    }).catch(() => {
+      prompt('Mesajı kopyalayın:', msg);
+    });
+  } else {
+    prompt('Mesajı kopyalayın:', msg);
+  }
+};
+
+window.filterAuditTable = function() {
+  const q = (document.getElementById('auditSearchInput')?.value || '').toLowerCase().trim();
+  if (!q) {
+    renderAuditTable(globalAuditList);
+    return;
+  }
+  const filtered = globalAuditList.filter(p => 
+    p.pharmacyName.toLowerCase().includes(q) || 
+    p.email.toLowerCase().includes(q)
+  );
+  renderAuditTable(filtered);
+};

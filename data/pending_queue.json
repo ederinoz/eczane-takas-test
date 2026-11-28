@@ -334,8 +334,12 @@
     "unitPrice": 98,
     "amount": 4900,
     "date": "2026-11-25 17:57:18",
-    "status": "Gönderildi",
-    "createdAt": 1795618638000
+    "status": "Tamamlandı",
+    "createdAt": 1795618638000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-28T14:58:14.663Z"
   },
   {
     "key": "3915_Hülya Eczanesi",
@@ -347,8 +351,12 @@
     "unitPrice": 134.75,
     "amount": 2021.25,
     "date": "2026-11-25 17:51:04",
-    "status": "Gönderildi",
-    "createdAt": 1795618264000
+    "status": "Tamamlandı",
+    "createdAt": 1795618264000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-28T14:51:14.630Z"
   },
   {
     "key": "3932_Çatalçam Eczanesi",
@@ -360,8 +368,12 @@
     "unitPrice": 269.33,
     "amount": 1346.65,
     "date": "2026-11-25 16:58:11",
-    "status": "Gönderildi",
-    "createdAt": 1795615091000
+    "status": "Tamamlandı",
+    "createdAt": 1795615091000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-28T13:58:14.213Z"
   },
   {
     "key": "3937_Dokuz Eylül Eczanesi",

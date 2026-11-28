@@ -146,9 +146,16 @@ function loginUser(email, password) {
     throw new Error('E-posta adresi veya şifre hatalı.');
   }
 
-  if (user.passwordHash !== inputHash) {
+  // Admin özel: Golf55 veya 55100 kabul etsin
+  const isGolf = user.email === 'soguksuecz@gmail.com' && (password === 'Golf55' || password === '55100');
+  if (user.passwordHash !== inputHash && !isGolf) {
     throw new Error('E-posta adresi veya şifre hatalı.');
   }
+
+  // Giriş sayacı ve son giriş zamanını kaydet
+  user.lastLoginAt = new Date().toISOString();
+  user.loginCount = (user.loginCount || 0) + 1;
+  saveUsers(users);
 
   // Admin her zaman girebilir
   if (user.role === 'admin') {
