@@ -803,7 +803,10 @@ if (formUniversalNewOffer) {
       if (ozelBox) ozelBox.style.display = 'none';
       document.querySelectorAll('.uni-pharmacy-checklist input:checked').forEach(cb => cb.checked = false);
 
+      myOffersCache = null;
+      fetchMyOffers(true);
       fetchMarketOffers();
+      fetchPharmacyDashboard();
       setTimeout(() => {
         document.getElementById('modalUniversalNewOffer').classList.remove('active');
         msgEl.style.display = 'none';
@@ -866,7 +869,10 @@ if (formAdminNewOffer) {
       if (ozelBox) ozelBox.style.display = 'none';
       document.querySelectorAll('.admin-pharmacy-checklist input:checked').forEach(cb => cb.checked = false);
 
+      myOffersCache = null;
+      fetchMyOffers(true);
       fetchMarketOffers();
+      fetchPharmacyDashboard();
       setTimeout(() => {
         msgEl.style.display = 'none';
         const adminMarketTab = document.querySelector('#adminSidebarNav .nav-link-btn[data-tab="tab-market"]');
@@ -926,7 +932,10 @@ if (formNewOffer) {
       if (ozelBox) ozelBox.style.display = 'none';
       document.querySelectorAll('.ph-pharmacy-checklist input:checked').forEach(cb => cb.checked = false);
 
+      myOffersCache = null;
+      fetchMyOffers(true);
       fetchMarketOffers();
+      fetchPharmacyDashboard();
       setTimeout(() => {
         msgEl.style.display = 'none';
         // Pazar yerine geç
@@ -1138,6 +1147,12 @@ function renderPurchases(list, filterQuery = '') {
           durumBadge = `<span style="color: #f1416c; font-weight: 600; font-size: 13px;">İptal Edildi</span>`;
         }
 
+        let shipMethodBadge = '';
+        if (item.deliveryMethod) {
+          const icon = item.deliveryMethod === 'Plasiyer' ? '🛵' : (item.deliveryMethod === 'Kargo' ? '📦' : (item.deliveryMethod === 'Elden' ? '🤝' : '🏢'));
+          shipMethodBadge = `<div style="font-size: 11px; color: #0284c7; font-weight: 700; margin-top: 3px;">${icon} ${escapeHtml(item.deliveryMethod)}${item.deliveryDetail ? ': ' + escapeHtml(item.deliveryDetail) : ''}${item.deliveryNote ? ' (' + escapeHtml(item.deliveryNote) + ')' : ''}</div>`;
+        }
+
         const daysHtml = item.daysLeft
           ? `<div><span style="color: #31b0d5; font-size: 11px; font-weight: 600;">${escapeHtml(item.daysLeft)}</span></div>`
           : '';
@@ -1153,7 +1168,7 @@ function renderPurchases(list, filterQuery = '') {
               <span title="${escapeHtml(item.productName || item.product || '')}">${escapeHtml(item.productName || item.product || '')}</span>
             </td>
             <td class="text-center font-bold" style="color: #3f4254;">${(item.quantity || 0).toLocaleString('tr-TR')}</td>
-            <td>${durumBadge}</td>
+            <td>${durumBadge}${shipMethodBadge}</td>
             <td style="font-weight: 500; color: #3f4254;">${escapeHtml(item.seller || '-')}</td>
             <td class="text-center">
               <span style="font-size: 13px; font-weight: 500; color: #3f4254;">${escapeHtml(item.expiry || '-')}</span>
@@ -1294,6 +1309,12 @@ function renderDeliveriesList(list, filterQuery = '') {
           durumBadge = `<span style="color: #f1416c; font-weight: 600; font-size: 13px;">İptal Edildi</span>`;
         }
 
+        let shipMethodBadge = '';
+        if (item.deliveryMethod) {
+          const icon = item.deliveryMethod === 'Plasiyer' ? '🛵' : (item.deliveryMethod === 'Kargo' ? '📦' : (item.deliveryMethod === 'Elden' ? '🤝' : '🏢'));
+          shipMethodBadge = `<div style="font-size: 11px; color: #0284c7; font-weight: 700; margin-top: 3px;">${icon} ${escapeHtml(item.deliveryMethod)}${item.deliveryDetail ? ': ' + escapeHtml(item.deliveryDetail) : ''}${item.deliveryNote ? ' (' + escapeHtml(item.deliveryNote) + ')' : ''}</div>`;
+        }
+
         const daysHtml = item.daysLeft
           ? `<div><span style="color: #31b0d5; font-size: 11px; font-weight: 600;">${escapeHtml(item.daysLeft)}</span></div>`
           : '';
@@ -1310,7 +1331,7 @@ function renderDeliveriesList(list, filterQuery = '') {
               <span title="${escapeHtml(item.productName || item.product || '')}">${escapeHtml(item.productName || item.product || '')}</span>
             </td>
             <td class="text-center font-bold" style="color: #3f4254;">${(item.quantity || 0).toLocaleString('tr-TR')}</td>
-            <td>${durumBadge}</td>
+            <td>${durumBadge}${shipMethodBadge}</td>
             <td style="font-weight: 500; color: #3f4254;">${escapeHtml(item.buyer || '-')}</td>
             <td class="text-center">
               <span style="font-size: 13px; font-weight: 500; color: #3f4254;">${escapeHtml(item.expiry || '-')}</span>
@@ -1333,17 +1354,96 @@ function renderDeliveriesList(list, filterQuery = '') {
 }
 
 // -------------------- İŞLEM VE FİLTRE EYLEMLERİ --------------------
-window.handleSendShipment = async function(key) {
-  if (!confirm('Bu ürün kargoya verildi olarak işaretlensin mi?')) return;
+window.handleSendShipment = function(key) {
+  const modal = document.getElementById('modalSendShipmentMethod');
+  if (!modal) return;
+  document.getElementById('shipmentActionTxKey').value = key;
+
+  let item = null;
+  if (myDeliveriesCache && myDeliveriesCache.outgoing) {
+    item = myDeliveriesCache.outgoing.find(x => (x.key || x.id) == key);
+  }
+  if (!item && currentDeliveries && currentDeliveries.outgoing) {
+    item = currentDeliveries.outgoing.find(x => (x.key || x.id) == key);
+  }
+
+  const pTitle = document.getElementById('shipmentModalProductTitle');
+  const bTitle = document.getElementById('shipmentModalBuyerTitle');
+  if (item) {
+    if (pTitle) pTitle.innerText = `💊 ${item.productName || item.product || 'İlaç'} (${item.quantity || 1} Kutu)`;
+    if (bTitle) bTitle.innerText = `Alıcı Eczane: ${item.buyerPharmacy || item.buyer || 'Eczane'}`;
+  } else {
+    if (pTitle) pTitle.innerText = 'Paket Gönderimi';
+    if (bTitle) bTitle.innerText = '';
+  }
+
+  const rDepo = document.querySelector('input[name="shipMethodRadio"][value="Depo"]');
+  if (rDepo) rDepo.checked = true;
+  window.toggleShipmentFields();
+
+  modal.style.display = 'flex';
+};
+
+window.closeSendShipmentModal = function() {
+  const modal = document.getElementById('modalSendShipmentMethod');
+  if (modal) modal.style.display = 'none';
+};
+
+window.toggleShipmentFields = function() {
+  const method = document.querySelector('input[name="shipMethodRadio"]:checked')?.value || 'Depo';
+  const depoBox = document.getElementById('shipDepoDetailBox');
+  const customBox = document.getElementById('shipCustomDetailBox');
+  const customLbl = document.getElementById('shipCustomDetailLabel');
+  const customInput = document.getElementById('shipCustomDetailInput');
+
+  if (method === 'Depo') {
+    if (depoBox) depoBox.style.display = 'block';
+    if (customBox) customBox.style.display = 'none';
+  } else if (method === 'Plasiyer') {
+    if (depoBox) depoBox.style.display = 'none';
+    if (customBox) customBox.style.display = 'block';
+    if (customLbl) customLbl.innerText = 'Plasiyer / Kurye Bilgisi:';
+    if (customInput) customInput.placeholder = 'Örn: Selçuk Plasiyeri Ahmet Bey (05xx...)';
+  } else if (method === 'Kargo') {
+    if (depoBox) depoBox.style.display = 'none';
+    if (customBox) customBox.style.display = 'block';
+    if (customLbl) customLbl.innerText = 'Kargo Firması & Takip No:';
+    if (customInput) customInput.placeholder = 'Örn: Yurtiçi Kargo - 123456789';
+  } else {
+    if (depoBox) depoBox.style.display = 'none';
+    if (customBox) customBox.style.display = 'none';
+  }
+};
+
+window.confirmSendShipmentWithMethod = async function() {
+  const key = document.getElementById('shipmentActionTxKey').value;
+  if (!key) return;
+
+  const method = document.querySelector('input[name="shipMethodRadio"]:checked')?.value || 'Depo';
+  let detail = '';
+  if (method === 'Depo') {
+    detail = document.getElementById('shipDepoSelect')?.value || 'Selçuk Ecza Deposu';
+  } else {
+    detail = document.getElementById('shipCustomDetailInput')?.value.trim() || '';
+  }
+  const note = document.getElementById('shipmentNoteInput')?.value.trim() || '';
+
   try {
     const res = await fetch('/api/market/shipments/send', {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify({ transactionKey: key })
+      body: JSON.stringify({
+        transactionKey: key,
+        deliveryMethod: method,
+        deliveryDetail: detail,
+        deliveryNote: note
+      })
     });
     const result = await res.json();
     if (!res.ok) throw new Error(result.error || 'İşlem başarısız');
-    alert('Kargo başarıyla gönderildi olarak işaretlendi.');
+
+    window.closeSendShipmentModal();
+    alert(`✅ Ürün başarıyla gönderildi olarak işaretlendi!\nTeslimat Yöntemi: ${method} (${detail || 'Belirtilmedi'})`);
     await fetchMyDeliveries(true);
     fetchPharmacyDeliveries();
   } catch (err) {
@@ -3463,17 +3563,26 @@ async function fetchMyOffers(force = false) {
 
 function renderMyOffers(filterQuery = '') {
   if (!currentUser) return;
-  const myName = (currentUser.pharmacyName || '').toLowerCase().trim();
+  const cleanMyName = (currentUser.pharmacyName || '').replace(/\s*\(Admin\)\s*/i, '').toLowerCase().trim();
   const isAdmin = currentUser.role === 'admin';
 
-  let listToUse = (myOffersCache && myOffersCache.length > 0) ? myOffersCache : currentMarketOffers;
-
-  let myOffers = (listToUse || []).filter(o => {
-    const creator = (o.creatorPharmacy || '').toLowerCase().trim();
-    if (isAdmin) {
-      return creator === myName || creator.includes('soğuksu') || creator.includes('soguksu') || !o.creatorPharmacy;
+  // myOffersCache veya pazar yeri tekliflerini birleştir
+  const combined = [];
+  const seenIds = new Set();
+  
+  [...(myOffersCache || []), ...(currentMarketOffers || [])].forEach(o => {
+    if (o && o.id && !seenIds.has(String(o.id))) {
+      seenIds.add(String(o.id));
+      combined.push(o);
     }
-    return creator === myName;
+  });
+
+  let myOffers = combined.filter(o => {
+    const creator = (o.creatorPharmacy || '').replace(/\s*\(Admin\)\s*/i, '').toLowerCase().trim();
+    if (isAdmin) {
+      return creator === cleanMyName || creator.includes('soğuksu') || creator.includes('soguksu') || !o.creatorPharmacy;
+    }
+    return creator === cleanMyName;
   });
 
   if (filterQuery) {
@@ -5342,6 +5451,8 @@ window.addEventListener('click', (e) => {
   if (e.target === itsModal) window.closeItsNotepadModal();
   const auditModal = document.getElementById('modalAdminLoginAudit');
   if (e.target === auditModal) window.closeAdminLoginAuditModal();
+  const shipModal = document.getElementById('modalSendShipmentMethod');
+  if (e.target === shipModal) window.closeSendShipmentModal();
 });
 
 // ==================== ADMİN ŞİFRE & GİRİŞ TAKİP SİSTEMİ ====================

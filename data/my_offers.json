@@ -1,5 +1,23 @@
 [
   {
+    "id": "4013",
+    "product": "TEST ILAC 500 MG 20 TAB",
+    "kalan": 50,
+    "minAlim": 1,
+    "creatorPharmacy": "Turgut Eczanesi",
+    "expiry": "2027-06-30",
+    "depoPrice": 150,
+    "salePrice": 125.5,
+    "alimSarti": "",
+    "komisyonOrani": 0,
+    "hedef": 0,
+    "hedefEczaneler": [],
+    "note": "",
+    "discountRule": "",
+    "date": "2026-11-29",
+    "createdAt": 1795978904411
+  },
+  {
     "id": "3945",
     "product": "FITO 40 GR KREM",
     "creatorPharmacy": "Soğuksu Eczanesi",

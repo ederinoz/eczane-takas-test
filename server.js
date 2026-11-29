@@ -11,7 +11,8 @@ const {
   validateSession, 
   getUsers, 
   updateUserStatus, 
-  resetUserPassword 
+  resetUserPassword,
+  getLoginAuditLogs
 } = require('./authService');
 const {
   getActiveOffers,
@@ -109,12 +110,12 @@ const server = http.createServer(async (req, res) => {
 
   // Admin: Eczane Test Şifreleri ve Giriş Takip Listesi
   if (req.method === 'GET' && pathname === '/api/admin/pharmacy-logins') {
-    const authHeader = req.headers['authorization'];
-    const session = validateSession(authHeader);
+    const session = getSessionFromReq(req);
     if (!session || session.role !== 'admin') {
       return sendJson(403, { error: 'Yetkisiz erişim. Sadece yönetici görüntüleyebilir.' });
     }
     const users = getUsers();
+    const auditLogs = getLoginAuditLogs();
     const list = users.map(u => ({
       pharmacyName: u.pharmacyName,
       email: u.email,
@@ -123,7 +124,7 @@ const server = http.createServer(async (req, res) => {
       lastLoginAt: u.lastLoginAt,
       hasLoggedIn: (u.loginCount || 0) > 0
     })).sort((a, b) => (a.pharmacyName || '').localeCompare(b.pharmacyName || '', 'tr'));
-    return sendJson(200, { success: true, count: list.length, pharmacies: list });
+    return sendJson(200, { success: true, count: list.length, pharmacies: list, auditLogs: auditLogs.slice(0, 50) });
   }
 
   // Giriş Yap
@@ -464,15 +465,41 @@ const server = http.createServer(async (req, res) => {
 
   // 1.0b. Açtığım Teklifler (Açılan, Rezerv, Gönderilen tam detaylı liste)
   if (req.method === 'GET' && (pathname === '/api/pharmacy/my-offers' || pathname === '/api/market/my-offers')) {
+    const session = getSessionFromReq(req);
+    const myName = (session ? session.pharmacyName : '').toLowerCase().trim();
+    const allOffers = getActiveOffers();
+
+    let myOffers = [];
+    if (session && session.role === 'admin') {
+      myOffers = allOffers.filter(o => {
+        const cr = (o.creatorPharmacy || '').toLowerCase().trim();
+        return cr === myName || cr.includes('soğuksu') || cr.includes('soguksu') || !cr;
+      });
+    } else if (session && myName) {
+      myOffers = allOffers.filter(o => {
+        const cr = (o.creatorPharmacy || '').toLowerCase().trim();
+        return cr === myName;
+      });
+    } else {
+      myOffers = allOffers.filter(o => (o.creatorPharmacy || '').toLowerCase().includes('oğuksu'));
+    }
+
+    // Ek olarak my_offers.json dosyasından da bu eczaneye ait olanları harmanla (varsa)
     const myOffersFile = path.join(__dirname, 'data', 'my_offers.json');
     if (fs.existsSync(myOffersFile)) {
       try {
-        const offers = JSON.parse(fs.readFileSync(myOffersFile, 'utf-8'));
-        return sendJson(200, { success: true, count: offers.length, offers });
+        const legacy = JSON.parse(fs.readFileSync(myOffersFile, 'utf-8'));
+        legacy.forEach(lo => {
+          const lCr = (lo.creatorPharmacy || '').toLowerCase().trim();
+          const matches = session && session.role === 'admin' ? (lCr.includes('soğuksu') || lCr.includes('soguksu') || !lCr) : (lCr === myName);
+          if (matches && !myOffers.some(mo => String(mo.id) === String(lo.id))) {
+            myOffers.push(lo);
+          }
+        });
       } catch (e) {}
     }
-    const offers = getActiveOffers().filter(o => (o.creatorPharmacy || '').toLowerCase().includes('oğuksu') || (o.creatorPharmacy || '').toLowerCase().includes('soguksu'));
-    return sendJson(200, { success: true, count: offers.length, offers });
+
+    return sendJson(200, { success: true, count: myOffers.length, offers: myOffers });
   }
 
   // 1.1. Eczane Listesi (Hedef Eczane Seçimi İçin)
@@ -766,13 +793,16 @@ const server = http.createServer(async (req, res) => {
     if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
 
     try {
-      const { transactionKey, itsBarcodes, itsBarcodesText } = await parseJsonBody(req);
+      const { transactionKey, itsBarcodes, itsBarcodesText, deliveryMethod, deliveryDetail, deliveryNote } = await parseJsonBody(req);
       const result = sendShipment({
         transactionKey,
         requestingPharmacy: session.pharmacyName,
         isAdmin: session.role === 'admin',
         itsBarcodes,
-        itsBarcodesText
+        itsBarcodesText,
+        deliveryMethod,
+        deliveryDetail,
+        deliveryNote
       });
       return sendJson(200, result);
     } catch (err) {

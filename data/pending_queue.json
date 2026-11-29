@@ -22,8 +22,12 @@
     "unitPrice": 120.06,
     "amount": 1200.6,
     "date": "2026-11-26 20:16:59",
-    "status": "Gönderildi",
-    "createdAt": 1795713419000
+    "status": "Tamamlandı",
+    "createdAt": 1795713419000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T17:17:16.146Z"
   },
   {
     "key": "3928_Terme Eczanesi",
@@ -35,8 +39,12 @@
     "unitPrice": 135.26,
     "amount": 2705.2,
     "date": "2026-11-26 20:10:28",
-    "status": "Gönderildi",
-    "createdAt": 1795713028000
+    "status": "Tamamlandı",
+    "createdAt": 1795713028000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T17:11:16.110Z"
   },
   {
     "key": "3941_Sevgi Eczanesi",
@@ -48,8 +56,12 @@
     "unitPrice": 154.4,
     "amount": 2316,
     "date": "2026-11-26 20:10:15",
-    "status": "Gönderildi",
-    "createdAt": 1795713015000
+    "status": "Tamamlandı",
+    "createdAt": 1795713015000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T17:10:16.110Z"
   },
   {
     "key": "3941_Sahil Eczanesi",
@@ -61,8 +73,12 @@
     "unitPrice": 154.4,
     "amount": 3860,
     "date": "2026-11-26 20:10:02",
-    "status": "Gönderildi",
-    "createdAt": 1795713002000
+    "status": "Tamamlandı",
+    "createdAt": 1795713002000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T17:10:16.111Z"
   },
   {
     "key": "3941_Terme Eczanesi",
@@ -74,8 +90,12 @@
     "unitPrice": 154.4,
     "amount": 1544,
     "date": "2026-11-26 20:09:56",
-    "status": "Gönderildi",
-    "createdAt": 1795712996000
+    "status": "Tamamlandı",
+    "createdAt": 1795712996000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T17:10:16.111Z"
   },
   {
     "key": "3941_Erturan Eczanesi",
@@ -87,8 +107,12 @@
     "unitPrice": 154.4,
     "amount": 2316,
     "date": "2026-11-26 20:09:51",
-    "status": "Gönderildi",
-    "createdAt": 1795712991000
+    "status": "Tamamlandı",
+    "createdAt": 1795712991000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T17:10:16.111Z"
   },
   {
     "key": "3941_Duruşehir Eczanesi",
@@ -100,8 +124,12 @@
     "unitPrice": 154.4,
     "amount": 3088,
     "date": "2026-11-26 20:09:45",
-    "status": "Gönderildi",
-    "createdAt": 1795712985000
+    "status": "Tamamlandı",
+    "createdAt": 1795712985000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T17:10:16.111Z"
   },
   {
     "key": "3934_Duruşehir Eczanesi",
@@ -113,8 +141,12 @@
     "unitPrice": 149.31,
     "amount": 1493.1,
     "date": "2026-11-26 17:13:42",
-    "status": "Gönderildi",
-    "createdAt": 1795702422000
+    "status": "Tamamlandı",
+    "createdAt": 1795702422000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T14:14:15.168Z"
   },
   {
     "key": "3934_Araştırma Eczanesi",
@@ -126,8 +158,12 @@
     "unitPrice": 149.31,
     "amount": 2986.2,
     "date": "2026-11-26 17:13:37",
-    "status": "Gönderildi",
-    "createdAt": 1795702417000
+    "status": "Tamamlandı",
+    "createdAt": 1795702417000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T14:14:15.169Z"
   },
   {
     "key": "3936_Araştırma Eczanesi",
@@ -139,8 +175,12 @@
     "unitPrice": 150.89,
     "amount": 1508.9,
     "date": "2026-11-26 17:13:31",
-    "status": "Gönderildi",
-    "createdAt": 1795702411000
+    "status": "Tamamlandı",
+    "createdAt": 1795702411000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T14:14:15.169Z"
   },
   {
     "key": "3934_Terme Eczanesi",
@@ -152,8 +192,12 @@
     "unitPrice": 149.31,
     "amount": 1493.1,
     "date": "2026-11-26 17:13:21",
-    "status": "Gönderildi",
-    "createdAt": 1795702401000
+    "status": "Tamamlandı",
+    "createdAt": 1795702401000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T14:14:15.169Z"
   },
   {
     "key": "3937_Erturan Eczanesi",
@@ -191,8 +235,12 @@
     "unitPrice": 162.29,
     "amount": 2434.35,
     "date": "2026-11-26 13:01:41",
-    "status": "Gönderildi",
-    "createdAt": 1795687301000
+    "status": "Tamamlandı",
+    "createdAt": 1795687301000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T10:02:13.792Z"
   },
   {
     "key": "3939_Çatalçam Eczanesi",
@@ -204,8 +252,12 @@
     "unitPrice": 494.29,
     "amount": 988.58,
     "date": "2026-11-26 11:36:16",
-    "status": "Gönderildi",
-    "createdAt": 1795682176000
+    "status": "Tamamlandı",
+    "createdAt": 1795682176000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T08:37:13.290Z"
   },
   {
     "key": "3940_Annelerparkı eczanesi",
@@ -217,8 +269,12 @@
     "unitPrice": 162.29,
     "amount": 3245.8,
     "date": "2026-11-26 11:02:08",
-    "status": "Gönderildi",
-    "createdAt": 1795680128000
+    "status": "Tamamlandı",
+    "createdAt": 1795680128000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T08:02:13.081Z"
   },
   {
     "key": "3939_Annelerparkı eczanesi",
@@ -230,8 +286,12 @@
     "unitPrice": 494.29,
     "amount": 7414.35,
     "date": "2026-11-26 10:58:22",
-    "status": "Gönderildi",
-    "createdAt": 1795679902000
+    "status": "Tamamlandı",
+    "createdAt": 1795679902000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T07:59:13.065Z"
   },
   {
     "key": "3939_Kavak Eczanesi",
@@ -243,8 +303,12 @@
     "unitPrice": 494.29,
     "amount": 1482.87,
     "date": "2026-11-26 10:58:16",
-    "status": "Gönderildi",
-    "createdAt": 1795679896000
+    "status": "Tamamlandı",
+    "createdAt": 1795679896000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T07:59:13.066Z"
   },
   {
     "key": "3919_Terme Gümüş Eczanesi",
@@ -256,8 +320,12 @@
     "unitPrice": 126.02,
     "amount": 1260.2,
     "date": "2026-11-26 10:45:36",
-    "status": "Gönderildi",
-    "createdAt": 1795679136000
+    "status": "Tamamlandı",
+    "createdAt": 1795679136000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T07:46:12.991Z"
   },
   {
     "key": "3923_Çatalçam Eczanesi",
@@ -269,8 +337,12 @@
     "unitPrice": 59.24,
     "amount": 1184.8,
     "date": "2026-11-26 10:45:09",
-    "status": "Gönderildi",
-    "createdAt": 1795679109000
+    "status": "Tamamlandı",
+    "createdAt": 1795679109000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T07:45:12.983Z"
   },
   {
     "key": "3923_Sevgi Eczanesi",
@@ -282,8 +354,12 @@
     "unitPrice": 59.24,
     "amount": 1481,
     "date": "2026-11-26 10:45:06",
-    "status": "Gönderildi",
-    "createdAt": 1795679106000
+    "status": "Tamamlandı",
+    "createdAt": 1795679106000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T07:45:12.984Z"
   },
   {
     "key": "3933_Hasköy Malkoç Eczanesi",
@@ -295,8 +371,12 @@
     "unitPrice": 459.53,
     "amount": 3676.24,
     "date": "2026-11-26 10:45:03",
-    "status": "Gönderildi",
-    "createdAt": 1795679103000
+    "status": "Tamamlandı",
+    "createdAt": 1795679103000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T07:45:12.984Z"
   },
   {
     "key": "3925_Hülya Eczanesi",
@@ -308,8 +388,12 @@
     "unitPrice": 239.59,
     "amount": 4791.8,
     "date": "2026-11-26 10:31:59",
-    "status": "Gönderildi",
-    "createdAt": 1795678319000
+    "status": "Tamamlandı",
+    "createdAt": 1795678319000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T07:32:12.900Z"
   },
   {
     "key": "3925_Sevgi Eczanesi",
@@ -321,8 +405,12 @@
     "unitPrice": 239.59,
     "amount": 3593.85,
     "date": "2026-11-26 10:31:57",
-    "status": "Gönderildi",
-    "createdAt": 1795678317000
+    "status": "Tamamlandı",
+    "createdAt": 1795678317000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-29T07:32:12.907Z"
   },
   {
     "key": "3917_Duruşehir Eczanesi",

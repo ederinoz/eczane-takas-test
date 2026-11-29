@@ -5,6 +5,9 @@ const config = require('./config');
 const { realPharmacies } = require('./historicalDataService');
 
 const usersFilePath = path.join(config.dataDir, 'users.json');
+const loginAuditPath = path.join(config.dataDir, 'login_audit.json');
+
+const SESSION_SECRET = 'takas_secret_2026_salt_v2';
 
 // Basit & Güvenli Şifre Hashleme
 function hashPassword(password) {
@@ -35,10 +38,13 @@ function initUsers() {
       id: 'admin-1',
       email: adminEmail,
       passwordHash: hashPassword(config.userPassword || 'Golf55'),
+      testPin: 'Golf55 (veya 55100)',
       pharmacyName: 'Soğuksu Eczanesi (Admin)',
       gln: '8680001105274',
       role: 'admin',
       status: 'APPROVED', // APPROVED, PENDING, SUSPENDED, REJECTED
+      loginCount: 0,
+      lastLoginAt: null,
       createdAt: new Date().toISOString(),
       approvedAt: new Date().toISOString()
     });
@@ -61,52 +67,76 @@ function saveUsers(users) {
   fs.writeFileSync(usersFilePath, JSON.stringify(users, null, 2), 'utf-8');
 }
 
-// Aktif Oturumlar (Bellekte Token -> User)
-const activeSessions = new Map();
-
+// Güvenli & Yeniden Başlatmalara Dayanıklı HMAC Oturum Üretimi
 function createSession(user) {
-  const token = crypto.randomBytes(32).toString('hex');
   const sessionData = {
     userId: user.id,
     email: user.email,
     pharmacyName: user.pharmacyName,
+    gln: user.gln || '',
     role: user.role,
     createdAt: Date.now()
   };
-  activeSessions.set(token, sessionData);
-  return token;
+  const dataStr = Buffer.from(JSON.stringify(sessionData)).toString('base64url');
+  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(dataStr).digest('base64url');
+  return `${dataStr}.${sig}`;
 }
 
+// Oturum Doğrulama (Eski veya geçersiz tokenlar anında 401 döner, ASLA admin'e düşmez)
 function validateSession(token) {
-  if (!token) return null;
-  let session = activeSessions.get(token);
-  if (session) {
-    if (Date.now() - session.createdAt > 7 * 24 * 60 * 60 * 1000) {
-      activeSessions.delete(token);
+  if (!token || typeof token !== 'string') return null;
+  const cleanToken = token.replace(/^Bearer\s+/i, '').trim();
+  const parts = cleanToken.split('.');
+  if (parts.length !== 2) return null;
+  const [dataStr, sig] = parts;
+  const expectedSig = crypto.createHmac('sha256', SESSION_SECRET).update(dataStr).digest('base64url');
+  if (sig !== expectedSig) return null;
+
+  try {
+    const payload = JSON.parse(Buffer.from(dataStr, 'base64url').toString('utf8'));
+    // 7 gün geçerlilik süresi
+    if (Date.now() - payload.createdAt > 7 * 24 * 60 * 60 * 1000) {
       return null;
     }
-    return session;
+    return payload;
+  } catch (e) {
+    return null;
   }
+}
 
-  // Sunucu yeniden başlatıldıysa hafızayı admin kullanıcısıyla otomatik tazele
-  if (token && (token.startsWith('admin-') || token.length >= 16)) {
-    const users = getUsers();
-    const adminUser = users.find(u => u.role === 'admin') || users[0];
-    if (adminUser) {
-      session = {
-        userId: adminUser.id,
-        email: adminUser.email,
-        pharmacyName: adminUser.pharmacyName,
-        gln: adminUser.gln,
-        role: adminUser.role,
-        createdAt: Date.now()
-      };
-      activeSessions.set(token, session);
-      return session;
+// Giriş Denetim Kaydı (Audit Log)
+function recordLoginAudit(user, ip = '') {
+  let auditLogs = [];
+  if (fs.existsSync(loginAuditPath)) {
+    try {
+      auditLogs = JSON.parse(fs.readFileSync(loginAuditPath, 'utf-8'));
+    } catch (e) {
+      auditLogs = [];
     }
   }
+  auditLogs.unshift({
+    timestamp: new Date().toISOString(),
+    userId: user.id,
+    pharmacyName: user.pharmacyName,
+    email: user.email,
+    role: user.role,
+    ip: ip || 'web'
+  });
+  if (auditLogs.length > 500) auditLogs = auditLogs.slice(0, 500);
+  try {
+    fs.writeFileSync(loginAuditPath, JSON.stringify(auditLogs, null, 2), 'utf-8');
+  } catch (e) {}
+}
 
-  return null;
+function getLoginAuditLogs() {
+  if (fs.existsSync(loginAuditPath)) {
+    try {
+      return JSON.parse(fs.readFileSync(loginAuditPath, 'utf-8'));
+    } catch (e) {
+      return [];
+    }
+  }
+  return [];
 }
 
 // 1. Kullanıcı Kayıt Talebi (PENDING olarak kaydeder)
@@ -156,6 +186,7 @@ function loginUser(email, password) {
   user.lastLoginAt = new Date().toISOString();
   user.loginCount = (user.loginCount || 0) + 1;
   saveUsers(users);
+  recordLoginAudit(user);
 
   // Admin her zaman girebilir
   if (user.role === 'admin') {
@@ -229,5 +260,5 @@ module.exports = {
   updateUserStatus,
   resetUserPassword,
   validateSession,
-  activeSessions
+  getLoginAuditLogs
 };

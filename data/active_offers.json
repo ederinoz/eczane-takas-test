@@ -171,7 +171,9 @@
     "salePrice": 154.4,
     "discountRule": "(100+60)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "gond": 0,
+    "tam": 85
   },
   {
     "id": "3940",
@@ -183,7 +185,9 @@
     "salePrice": 162.29,
     "discountRule": "(100+45)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "gond": 0,
+    "tam": 35
   },
   {
     "id": "3939",
@@ -195,7 +199,9 @@
     "salePrice": 494.29,
     "discountRule": "(50+20)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "gond": 0,
+    "tam": 20
   },
   {
     "id": "3938",
@@ -231,7 +237,9 @@
     "salePrice": 150.89,
     "discountRule": "(100+60)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "gond": 0,
+    "tam": 10
   },
   {
     "id": "3935",
@@ -255,7 +263,9 @@
     "salePrice": 149.31,
     "discountRule": "(100+60)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "gond": 0,
+    "tam": 40
   },
   {
     "id": "3933",
@@ -267,7 +277,9 @@
     "salePrice": 459.53,
     "discountRule": "(50+8)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "gond": 0,
+    "tam": 8
   },
   {
     "id": "3932",
@@ -319,7 +331,9 @@
     "salePrice": 135.26,
     "discountRule": "(50+10)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "gond": 0,
+    "tam": 20
   },
   {
     "id": "3927",
@@ -343,7 +357,9 @@
     "salePrice": 239.59,
     "discountRule": "(55+25)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "gond": 0,
+    "tam": 35
   },
   {
     "id": "3924",
@@ -367,7 +383,9 @@
     "salePrice": 59.24,
     "discountRule": "(100+50)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "gond": 0,
+    "tam": 45
   },
   {
     "id": "3922",
@@ -403,7 +421,9 @@
     "salePrice": 126.02,
     "discountRule": "(41+9)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-24"
+    "date": "2026-11-24",
+    "gond": 0,
+    "tam": 10
   },
   {
     "id": "3918",
@@ -665,7 +685,9 @@
     "salePrice": 120.06,
     "discountRule": "(50+20)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-20"
+    "date": "2026-11-20",
+    "gond": 0,
+    "tam": 10
   },
   {
     "id": "3892",

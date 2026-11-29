@@ -222,6 +222,16 @@ function createOffer({ pharmacyName, product, quantity, minAlim, expiry, depoPri
   offers.unshift(newOffer);
   fs.writeFileSync(activeOffersPath, JSON.stringify(offers, null, 2), 'utf-8');
 
+  // my_offers.json varsa oraya da ekle
+  const myOffersPath = path.join(config.dataDir, 'my_offers.json');
+  if (fs.existsSync(myOffersPath)) {
+    try {
+      const myOffers = JSON.parse(fs.readFileSync(myOffersPath, 'utf-8'));
+      myOffers.unshift(newOffer);
+      fs.writeFileSync(myOffersPath, JSON.stringify(myOffers, null, 2), 'utf-8');
+    } catch (e) {}
+  }
+
   return newOffer;
 }
 
@@ -320,7 +330,7 @@ function normName(name) {
  * Gönderim İşlemi: Kargo Gönder (Satıcı Tarafı)
  * Rezerve durumundan -> Gönderildi durumuna geçer
  */
-function sendShipment({ transactionKey, requestingPharmacy, isAdmin, itsBarcodes, itsBarcodesText }) {
+function sendShipment({ transactionKey, requestingPharmacy, isAdmin, itsBarcodes, itsBarcodesText, deliveryMethod, deliveryDetail, deliveryNote }) {
   let pendingQueue = [];
   if (fs.existsSync(pendingQueuePath)) {
     try {
@@ -345,6 +355,10 @@ function sendShipment({ transactionKey, requestingPharmacy, isAdmin, itsBarcodes
   tx.status = 'Gönderildi';
   tx.shippedAt = new Date().toISOString();
   tx.autoApproveAt = Date.now() + (3 * 24 * 60 * 60 * 1000);
+
+  if (deliveryMethod) tx.deliveryMethod = deliveryMethod;
+  if (deliveryDetail) tx.deliveryDetail = deliveryDetail;
+  if (deliveryNote) tx.deliveryNote = deliveryNote;
 
   if (itsBarcodes !== undefined) {
     tx.itsBarcodes = Array.isArray(itsBarcodes) ? itsBarcodes : [];
