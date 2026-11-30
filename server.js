@@ -1204,7 +1204,27 @@ const server = http.createServer(async (req, res) => {
 
   // 4. API: Siteden Verileri Çek ve Yenile (Admin Only)
   if (req.method === 'POST' && pathname === '/api/refresh') {
-    return sendJson(200, { success: true, message: 'Test sunucusu izole modda çalışmaktadır (canlı site bağlantısı kapalıdır).' });
+    const isRender = Boolean(process.env.RENDER);
+    const scraperPath = path.join(__dirname, 'scraper.js');
+
+    if (isRender || !fs.existsSync(scraperPath)) {
+      return sendJson(200, {
+        success: true,
+        message: 'Bulut test sunucusu izole demo modda çalışmaktadır (canlı site bağlantısı kapalıdır).'
+      });
+    }
+
+    try {
+      console.log('Lokal ortamdan canlı site (eczanetakas.com) veri yenilemesi başlatılıyor...');
+      delete require.cache[require.resolve('./scraper')];
+      delete require.cache[require.resolve('./calculator')];
+      const { runScraper } = require('./scraper');
+      const result = await runScraper();
+      return sendJson(200, result);
+    } catch (error) {
+      console.error('Lokal canlı yenileme hatası:', error);
+      return sendJson(500, { success: false, error: error.message });
+    }
   }
 
   // 5. API: Yönetici Excel Raporu İndir
