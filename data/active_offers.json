@@ -1,5 +1,35 @@
 [
   {
+    "id": "4013",
+    "product": "AUGMENTIN BID 1000 MG 14 TB (TEST)",
+    "kalan": 0,
+    "targetQuantity": 100,
+    "acilan": 100,
+    "rez": 100,
+    "gond": 0,
+    "tam": 0,
+    "durum": "AKTİF",
+    "minAlim": 1,
+    "creatorPharmacy": "Çamlık Eczanesi",
+    "expiry": "2027-12-31",
+    "depoPrice": 120,
+    "salePrice": 100,
+    "alimSarti": "",
+    "komisyonOrani": 0,
+    "baremler": [],
+    "hedef": 0,
+    "hedefEczaneler": [],
+    "note": "100 kutu hedefli test teklifi",
+    "discountRule": "(10+2 Barem)",
+    "date": "2026-11-30",
+    "createdAt": 1796042604771,
+    "isProportionallyScaled": true,
+    "scaledAt": "2026-11-30T12:43:24.795Z",
+    "baremDiffSettled": true,
+    "baremDiffAmount": 9,
+    "baremDiffAt": "2026-11-30T12:43:24.805Z"
+  },
+  {
     "id": "4012",
     "product": "DOLOREX 50 MG 20 DRJ",
     "acilan": 30,
@@ -54,9 +84,201 @@
     "note": "Katılımı olmayan yönlendirilebilir teklif örneği"
   },
   {
-    "id": "3950",
+    "id": "3965",
+    "product": "PROTONEX 40 MG ...",
+    "kalan": 150,
+    "creatorPharmacy": "Malkoçoğlu Eczanesi",
+    "expiry": "2027-11-25",
+    "depoPrice": 139.68,
+    "salePrice": 90.7,
+    "discountRule": "(100+54)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-30"
+  },
+  {
+    "id": "3964",
+    "product": "GYREX 25 MG 30 ...",
+    "kalan": 10,
+    "creatorPharmacy": "Çatalçam Eczanesi",
+    "expiry": "2029-01-31",
+    "depoPrice": 147.32,
+    "salePrice": 122.77,
+    "discountRule": "(50+10)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-28"
+  },
+  {
+    "id": "3963",
+    "product": "DROPOLEV 150 ML...",
+    "kalan": 0,
+    "creatorPharmacy": "Çatalçam Eczanesi",
+    "expiry": "2029-03-31",
+    "depoPrice": 80.91,
+    "salePrice": 60.68,
+    "discountRule": "(30+10)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-28"
+  },
+  {
+    "id": "3962",
     "product": "GRIPIN 100 LU (...",
     "kalan": 1,
+    "creatorPharmacy": "Hasköy Malkoç Eczanesi",
+    "expiry": "2028-11-16",
+    "depoPrice": 137.94,
+    "salePrice": 137.94,
+    "discountRule": "(1+0)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-28"
+  },
+  {
+    "id": "3961",
+    "product": "ALVASTIN 10 MG ...",
+    "kalan": 20,
+    "creatorPharmacy": "Akalın Eczanesi",
+    "expiry": "2028-11-03",
+    "depoPrice": 261.99,
+    "salePrice": 174.66,
+    "discountRule": "(24+12)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-28"
+  },
+  {
+    "id": "3960",
+    "product": "RAZINA 500 MG 6...",
+    "kalan": 1,
+    "creatorPharmacy": "Hasköy Malkoç Eczanesi",
+    "expiry": "2029-11-15",
+    "depoPrice": 328.32,
+    "salePrice": 328.32,
+    "discountRule": "(1+0)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-27"
+  },
+  {
+    "id": "3959",
+    "product": "GRIPIN 100 LU (...",
+    "kalan": 0,
+    "creatorPharmacy": "Duygu Eczanesi",
+    "expiry": "2027-11-27",
+    "depoPrice": 17492,
+    "salePrice": 17492,
+    "discountRule": "(1+0)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-27"
+  },
+  {
+    "id": "3958",
+    "product": "COLEDAN D3 20.0...",
+    "kalan": 0,
+    "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
+    "expiry": "2028-11-01",
+    "depoPrice": 131.17,
+    "salePrice": 81.98,
+    "discountRule": "(250+150)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-27",
+    "gond": 0,
+    "tam": 30
+  },
+  {
+    "id": "3957",
+    "product": "COLEDAN D3 20.0...",
+    "kalan": 0,
+    "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
+    "expiry": "2028-11-01",
+    "depoPrice": 131.17,
+    "salePrice": 81.98,
+    "discountRule": "(250+150)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-27"
+  },
+  {
+    "id": "3956",
+    "product": "COLEDAN D3 20.0...",
+    "kalan": 49,
+    "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
+    "expiry": "2028-11-01",
+    "depoPrice": 131.17,
+    "salePrice": 81.98,
+    "discountRule": "(250+150)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-27"
+  },
+  {
+    "id": "3955",
+    "product": "COLEDAN D3 20.0...",
+    "kalan": 0,
+    "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
+    "expiry": "2028-11-01",
+    "depoPrice": 131.17,
+    "salePrice": 81.98,
+    "discountRule": "(250+150)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-27",
+    "gond": 0,
+    "tam": 50
+  },
+  {
+    "id": "3954",
+    "product": "COLEDAN D3 20.0...",
+    "kalan": 0,
+    "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
+    "expiry": "2028-11-01",
+    "depoPrice": 131.17,
+    "salePrice": 81.98,
+    "discountRule": "(250+150)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-27",
+    "gond": 0,
+    "tam": 50
+  },
+  {
+    "id": "3953",
+    "product": "COLEDAN D3 20.0...",
+    "kalan": 0,
+    "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
+    "expiry": "2028-11-01",
+    "depoPrice": 131.17,
+    "salePrice": 81.98,
+    "discountRule": "(250+150)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-27",
+    "gond": 0,
+    "tam": 75
+  },
+  {
+    "id": "3952",
+    "product": "COLEDAN D3 20.0...",
+    "kalan": 0,
+    "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
+    "expiry": "2028-11-01",
+    "depoPrice": 131.17,
+    "salePrice": 81.98,
+    "discountRule": "(250+150)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-27",
+    "gond": 0,
+    "tam": 50
+  },
+  {
+    "id": "3951",
+    "product": "COLEDAN D3 20.0...",
+    "kalan": 0,
+    "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
+    "expiry": "2028-11-01",
+    "depoPrice": 131.17,
+    "salePrice": 81.98,
+    "discountRule": "(250+150)",
+    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
+    "date": "2026-11-27",
+    "gond": 0,
+    "tam": 75
+  },
+  {
+    "id": "3950",
+    "product": "GRIPIN 100 LU (...",
+    "kalan": 0,
     "creatorPharmacy": "Kavak Eczanesi",
     "expiry": "2027-12-31",
     "depoPrice": 73,
@@ -68,7 +290,7 @@
   {
     "id": "3949",
     "product": "OCERAL 20 ML SP...",
-    "kalan": 23,
+    "kalan": 0,
     "creatorPharmacy": "Terme Gümüş Eczanesi",
     "expiry": "2027-12-31",
     "depoPrice": 158.48,
@@ -104,19 +326,21 @@
   {
     "id": "3946",
     "product": "VILDABET MET 50...",
-    "kalan": 10,
+    "kalan": 0,
     "creatorPharmacy": "Akalın Eczanesi",
     "expiry": "2029-11-02",
     "depoPrice": 327.08,
     "salePrice": 218.05,
     "discountRule": "(60+30)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-26"
+    "date": "2026-11-26",
+    "gond": 0,
+    "tam": 5
   },
   {
     "id": "3945",
     "product": "FITO 40 GR KREM",
-    "kalan": 40,
+    "kalan": 0,
     "creatorPharmacy": "Soğuksu Eczanesi",
     "expiry": "2029-11-08",
     "depoPrice": 154.37,
@@ -140,7 +364,7 @@
   {
     "id": "3943",
     "product": "HAMETAN 30 GR P...",
-    "kalan": 150,
+    "kalan": 60,
     "creatorPharmacy": "Soğuksu Eczanesi",
     "expiry": "2029-11-09",
     "depoPrice": 118.99,
@@ -173,7 +397,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-25",
     "gond": 0,
-    "tam": 85
+    "tam": 170
   },
   {
     "id": "3940",
@@ -187,7 +411,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-25",
     "gond": 0,
-    "tam": 35
+    "tam": 70
   },
   {
     "id": "3939",
@@ -201,7 +425,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-25",
     "gond": 0,
-    "tam": 20
+    "tam": 40
   },
   {
     "id": "3938",
@@ -225,7 +449,9 @@
     "salePrice": 106.45,
     "discountRule": "(100+50)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "gond": 0,
+    "tam": 300
   },
   {
     "id": "3936",
@@ -239,7 +465,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-25",
     "gond": 0,
-    "tam": 10
+    "tam": 20
   },
   {
     "id": "3935",
@@ -265,7 +491,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-25",
     "gond": 0,
-    "tam": 40
+    "tam": 80
   },
   {
     "id": "3933",
@@ -279,7 +505,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-25",
     "gond": 0,
-    "tam": 8
+    "tam": 16
   },
   {
     "id": "3932",
@@ -293,7 +519,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-25",
     "gond": 0,
-    "tam": 5
+    "tam": 10
   },
   {
     "id": "3930",
@@ -319,7 +545,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-25",
     "gond": 0,
-    "tam": 25
+    "tam": 50
   },
   {
     "id": "3928",
@@ -333,7 +559,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-25",
     "gond": 0,
-    "tam": 20
+    "tam": 40
   },
   {
     "id": "3927",
@@ -359,7 +585,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-25",
     "gond": 0,
-    "tam": 35
+    "tam": 70
   },
   {
     "id": "3924",
@@ -385,7 +611,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-25",
     "gond": 0,
-    "tam": 45
+    "tam": 90
   },
   {
     "id": "3922",
@@ -423,7 +649,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-24",
     "gond": 0,
-    "tam": 10
+    "tam": 20
   },
   {
     "id": "3918",
@@ -449,7 +675,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-24",
     "gond": 0,
-    "tam": 50
+    "tam": 100
   },
   {
     "id": "3916",
@@ -475,7 +701,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-23",
     "gond": 0,
-    "tam": 15
+    "tam": 30
   },
   {
     "id": "3914",
@@ -528,7 +754,7 @@
   {
     "id": "3910",
     "product": "DUPHASTON 10 MG...",
-    "kalan": 5,
+    "kalan": 0,
     "creatorPharmacy": "Soğuksu Eczanesi",
     "expiry": "2029-11-16",
     "depoPrice": 368.98,
@@ -585,7 +811,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-23",
     "gond": 0,
-    "tam": 70
+    "tam": 40
   },
   {
     "id": "3904",
@@ -623,7 +849,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-23",
     "gond": 0,
-    "tam": 70
+    "tam": 140
   },
   {
     "id": "3897",
@@ -649,7 +875,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-23",
     "gond": 0,
-    "tam": 15
+    "tam": 30
   },
   {
     "id": "3895",
@@ -687,7 +913,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-20",
     "gond": 0,
-    "tam": 10
+    "tam": 20
   },
   {
     "id": "3892",
@@ -713,7 +939,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-20",
     "gond": 0,
-    "tam": 30
+    "tam": 60
   },
   {
     "id": "3889",
@@ -751,7 +977,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-20",
     "gond": 0,
-    "tam": 20
+    "tam": 40
   },
   {
     "id": "3886",
@@ -813,7 +1039,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-19",
     "gond": 0,
-    "tam": 10
+    "tam": 20
   },
   {
     "id": "3879",
@@ -839,7 +1065,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-19",
     "gond": 0,
-    "tam": 55
+    "tam": 110
   },
   {
     "id": "3877",
@@ -853,7 +1079,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-19",
     "gond": 0,
-    "tam": 80
+    "tam": 160
   },
   {
     "id": "3875",
@@ -879,7 +1105,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-19",
     "gond": 0,
-    "tam": 150
+    "tam": 300
   },
   {
     "id": "3873",
@@ -893,7 +1119,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-19",
     "gond": 0,
-    "tam": 35
+    "tam": 70
   },
   {
     "id": "3872",
@@ -905,9 +1131,7 @@
     "salePrice": 74.16,
     "discountRule": "(60+8)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-19",
-    "gond": 0,
-    "tam": 25
+    "date": "2026-11-19"
   },
   {
     "id": "3871",
@@ -921,7 +1145,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-19",
     "gond": 0,
-    "tam": 25
+    "tam": 50
   },
   {
     "id": "3870",
@@ -971,7 +1195,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-17",
     "gond": 0,
-    "tam": 220
+    "tam": 440
   },
   {
     "id": "3866",
@@ -1067,9 +1291,7 @@
     "salePrice": 216.12,
     "discountRule": "(300+50)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-17",
-    "gond": 0,
-    "tam": 65
+    "date": "2026-11-17"
   },
   {
     "id": "3858",
@@ -1105,9 +1327,7 @@
     "salePrice": 75.59,
     "discountRule": "(280+120)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-17",
-    "gond": 0,
-    "tam": 50
+    "date": "2026-11-17"
   },
   {
     "id": "3853",
@@ -1145,7 +1365,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-16",
     "gond": 0,
-    "tam": 10
+    "tam": 20
   },
   {
     "id": "3850",
@@ -1169,9 +1389,7 @@
     "salePrice": 113.08,
     "discountRule": "(140+60)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-16",
-    "gond": 0,
-    "tam": 40
+    "date": "2026-11-16"
   },
   {
     "id": "3848",
@@ -1303,9 +1521,7 @@
     "salePrice": 95.94,
     "discountRule": "(10+1)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-16",
-    "gond": 0,
-    "tam": 2
+    "date": "2026-11-16"
   },
   {
     "id": "3835",
@@ -1334,7 +1550,7 @@
   {
     "id": "3832",
     "product": "CIPRO 500 MG 14...",
-    "kalan": 50,
+    "kalan": 0,
     "creatorPharmacy": "Çatalçam Eczanesi",
     "expiry": "2031-03-31",
     "depoPrice": 161.7,
@@ -1497,9 +1713,7 @@
     "salePrice": 85.16,
     "discountRule": "(250+100)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-13",
-    "gond": 0,
-    "tam": 50
+    "date": "2026-11-13"
   },
   {
     "id": "3817",
@@ -1537,7 +1751,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-13",
     "gond": 0,
-    "tam": 60
+    "tam": 120
   },
   {
     "id": "3814",
@@ -2775,7 +2989,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-11-04",
     "gond": 0,
-    "tam": 11
+    "tam": 22
   },
   {
     "id": "3685",
@@ -2943,9 +3157,7 @@
     "salePrice": 141,
     "discountRule": "(20+20)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-11-03",
-    "gond": 0,
-    "tam": 22
+    "date": "2026-11-03"
   },
   {
     "id": "3665",
@@ -3835,7 +4047,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-10-20",
     "gond": 0,
-    "tam": 7
+    "tam": 14
   },
   {
     "id": "3564",
@@ -3861,7 +4073,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-10-20",
     "gond": 0,
-    "tam": 14
+    "tam": 28
   },
   {
     "id": "3562",
@@ -3887,7 +4099,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-10-20",
     "gond": 0,
-    "tam": 21
+    "tam": 42
   },
   {
     "id": "3560",
@@ -4235,9 +4447,7 @@
     "salePrice": 137.8,
     "discountRule": "(1+0)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-10-15",
-    "gond": 0,
-    "tam": 1
+    "date": "2026-10-15"
   },
   {
     "id": "3519",
@@ -7035,7 +7245,7 @@
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-09-16",
     "gond": 0,
-    "tam": 10
+    "tam": 20
   },
   {
     "id": "3236",
@@ -7154,186 +7364,6 @@
     "depoPrice": 118.65,
     "salePrice": 92.28,
     "discountRule": "(140+40)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3222",
-    "product": "BUTAMCOD FORT �...",
-    "kalan": 0,
-    "creatorPharmacy": "Akalın Eczanesi",
-    "expiry": "2028-09-01",
-    "depoPrice": 115.16,
-    "salePrice": 57.58,
-    "discountRule": "(100+100)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3220",
-    "product": "AERIUS 5 MG 20 ...",
-    "kalan": 0,
-    "creatorPharmacy": "Sevgi Eczanesi",
-    "expiry": "2028-06-30",
-    "depoPrice": 100.45,
-    "salePrice": 71.75,
-    "discountRule": "(50+20)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3219",
-    "product": "DOLOREX 50 MG 2...",
-    "kalan": 0,
-    "creatorPharmacy": "Kavak Eczanesi",
-    "expiry": "2029-03-31",
-    "depoPrice": 108.35,
-    "salePrice": 86.68,
-    "discountRule": "(400+100)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3218",
-    "product": "DUPHALAC 670 MG...",
-    "kalan": 0,
-    "creatorPharmacy": "Malkoçoğlu Eczanesi",
-    "expiry": "2029-09-06",
-    "depoPrice": 204.44,
-    "salePrice": 204.44,
-    "discountRule": "(1+0)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3217",
-    "product": "AUGMENTIN-BID 4...",
-    "kalan": 0,
-    "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
-    "expiry": "2028-09-01",
-    "depoPrice": 139.51,
-    "salePrice": 93.01,
-    "discountRule": "(100+50)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3215",
-    "product": "AUGMENTIN-BID 4...",
-    "kalan": 45,
-    "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
-    "expiry": "2028-09-01",
-    "depoPrice": 139.51,
-    "salePrice": 93.01,
-    "discountRule": "(100+50)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3214",
-    "product": "AUGMENTIN-BID 4...",
-    "kalan": 0,
-    "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
-    "expiry": "2028-09-01",
-    "depoPrice": 139.51,
-    "salePrice": 93.01,
-    "discountRule": "(100+50)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3213",
-    "product": "EXTRAIR 12 MCG-...",
-    "kalan": 0,
-    "creatorPharmacy": "Erturan Eczanesi",
-    "expiry": "2026-12-31",
-    "depoPrice": 359,
-    "salePrice": 359,
-    "discountRule": "(1+0)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3212",
-    "product": "EXTRAIR 12 MCG-...",
-    "kalan": 0,
-    "creatorPharmacy": "Erturan Eczanesi",
-    "expiry": "2026-12-31",
-    "depoPrice": 359,
-    "salePrice": 359,
-    "discountRule": "(1+0)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3211",
-    "product": "DANIPTA 10 MG 2...",
-    "kalan": 20,
-    "creatorPharmacy": "Sevgi Eczanesi",
-    "expiry": "2027-12-31",
-    "depoPrice": 378.69,
-    "salePrice": 252.46,
-    "discountRule": "(50+25)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3210",
-    "product": "DESMONT 5/10 MG...",
-    "kalan": 0,
-    "creatorPharmacy": "Terme Eczanesi",
-    "expiry": "2028-09-30",
-    "depoPrice": 167.29,
-    "salePrice": 139.41,
-    "discountRule": "(150+30)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3208",
-    "product": "DOLOREX 50 MG 2...",
-    "kalan": 0,
-    "creatorPharmacy": "Terme Gümüş Eczanesi",
-    "expiry": "2026-10-31",
-    "depoPrice": 108.35,
-    "salePrice": 108.35,
-    "discountRule": "(1+0)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3207",
-    "product": "BRUFEN 600 MG 2...",
-    "kalan": 0,
-    "creatorPharmacy": "Terme Gümüş Eczanesi",
-    "expiry": "2029-07-31",
-    "depoPrice": 118.65,
-    "salePrice": 92.28,
-    "discountRule": "(140+40)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3205",
-    "product": "VENTOLIN 2.5 MG...",
-    "kalan": 15,
-    "creatorPharmacy": "Cankor Eczanesi",
-    "expiry": "2028-09-01",
-    "depoPrice": 161.7,
-    "salePrice": 80.85,
-    "discountRule": "(250+250)",
-    "note": "Düzenle\r\n\r\n\r\n\r\nSil",
-    "date": "2026-09-15"
-  },
-  {
-    "id": "3204",
-    "product": "DOLOREX 50 MG 2...",
-    "kalan": 0,
-    "creatorPharmacy": "Terme Gümüş Eczanesi",
-    "expiry": "2028-09-30",
-    "depoPrice": 108.35,
-    "salePrice": 86.68,
-    "discountRule": "(400+100)",
     "note": "Düzenle\r\n\r\n\r\n\r\nSil",
     "date": "2026-09-15"
   }

@@ -6,8 +6,33 @@ const { realPharmacies } = require('./historicalDataService');
 
 const usersFilePath = path.join(config.dataDir, 'users.json');
 const loginAuditPath = path.join(config.dataDir, 'login_audit.json');
+const externalCredsPath = path.join(config.dataDir, 'external_credentials.json');
 
 const SESSION_SECRET = 'takas_secret_2026_salt_v2';
+const VAULT_KEY = crypto.createHash('sha256').update('takas_vault_aes256_key_2026').digest(); // 32 bytes for AES-256
+
+// AES-256-CBC Şifreleme (Banka Seviyesi Kimlik Kasası)
+function encryptVault(plainText) {
+  if (!plainText) return { encrypted: '', iv: '' };
+  const iv = crypto.randomBytes(16);
+  const cipher = crypto.createCipheriv('aes-256-cbc', VAULT_KEY, iv);
+  let encrypted = cipher.update(plainText, 'utf8', 'hex');
+  encrypted += cipher.final('hex');
+  return { encrypted, iv: iv.toString('hex') };
+}
+
+function decryptVault(encryptedHex, ivHex) {
+  if (!encryptedHex || !ivHex) return '';
+  try {
+    const iv = Buffer.from(ivHex, 'hex');
+    const decipher = crypto.createDecipheriv('aes-256-cbc', VAULT_KEY, iv);
+    let decrypted = decipher.update(encryptedHex, 'hex', 'utf8');
+    decrypted += decipher.final('utf8');
+    return decrypted;
+  } catch (e) {
+    return '';
+  }
+}
 
 // Basit & Güvenli Şifre Hashleme
 function hashPassword(password) {
@@ -251,6 +276,90 @@ function resetUserPassword(userId, newPassword) {
   return { success: true };
 }
 
+// ==========================================
+// 5. GÜVENLİ KİMLİK KASASI (eczanetakas.com)
+// ==========================================
+function loadExternalCredsMap() {
+  if (!fs.existsSync(externalCredsPath)) return {};
+  try {
+    return JSON.parse(fs.readFileSync(externalCredsPath, 'utf-8'));
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveExternalCredsMap(map) {
+  fs.writeFileSync(externalCredsPath, JSON.stringify(map, null, 2), 'utf-8');
+}
+
+function saveExternalCredentials({ userId, pharmacyName, externalEmail, externalPassword }) {
+  if (!userId || !externalEmail || !externalPassword) {
+    throw new Error('E-posta ve şifre zorunludur');
+  }
+  const map = loadExternalCredsMap();
+  const { encrypted, iv } = encryptVault(externalPassword);
+
+  map[userId] = {
+    userId,
+    pharmacyName: pharmacyName || '',
+    externalEmail: externalEmail.trim(),
+    encryptedPassword: encrypted,
+    iv: iv,
+    status: 'CONFIGURED', // CONFIGURED, VERIFIED, FAILED
+    lastTestedAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+
+  saveExternalCredsMap(map);
+  return { success: true, message: 'Ana site (eczanetakas.com) giriş bilgileri banka seviyesinde şifrelenerek güvenle kaydedildi.' };
+}
+
+function getExternalCredentials(userId) {
+  const map = loadExternalCredsMap();
+  const item = map[userId];
+  if (!item) return null;
+  const password = decryptVault(item.encryptedPassword, item.iv);
+  return {
+    userId: item.userId,
+    pharmacyName: item.pharmacyName,
+    externalEmail: item.externalEmail,
+    password: password,
+    status: item.status,
+    lastTestedAt: item.lastTestedAt
+  };
+}
+
+function getExternalCredentialsPublic(userId) {
+  const map = loadExternalCredsMap();
+  const item = map[userId];
+  if (!item) {
+    return { hasCredentials: false, externalEmail: '', status: 'NOT_CONFIGURED', lastTestedAt: null };
+  }
+  return {
+    hasCredentials: Boolean(item.encryptedPassword),
+    externalEmail: item.externalEmail || '',
+    status: item.status || 'CONFIGURED',
+    lastTestedAt: item.lastTestedAt || null
+  };
+}
+
+function getAllExternalCredentialsSummary() {
+  const map = loadExternalCredsMap();
+  const users = getUsers();
+  return users.map(u => {
+    const cred = map[u.id];
+    return {
+      userId: u.id,
+      pharmacyName: u.pharmacyName,
+      email: u.email,
+      hasCredentials: Boolean(cred && cred.encryptedPassword),
+      externalEmail: cred ? cred.externalEmail : '',
+      status: cred ? cred.status : 'NOT_CONFIGURED',
+      lastTestedAt: cred ? cred.lastTestedAt : null
+    };
+  });
+}
+
 initUsers();
 
 module.exports = {
@@ -260,5 +369,9 @@ module.exports = {
   updateUserStatus,
   resetUserPassword,
   validateSession,
-  getLoginAuditLogs
+  getLoginAuditLogs,
+  saveExternalCredentials,
+  getExternalCredentials,
+  getExternalCredentialsPublic,
+  getAllExternalCredentialsSummary
 };

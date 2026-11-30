@@ -3098,11 +3098,15 @@ window.navigateToTab = function(key) {
     }
 
     // Profil grubu altındaysa açık tut
-    if (key === 'profile' || key === 'depo-credentials' || key === 'depo-baglantilari' || key === 'password' || key === 'sifre-degistir') {
+    if (key === 'profile' || key === 'depo-credentials' || key === 'depo-baglantilari' || key === 'password' || key === 'sifre-degistir' || key === 'external-credentials') {
       const profDrop = document.getElementById('adminProfileDropdown');
       if (profDrop) profDrop.classList.add('open');
       const profBtn = document.getElementById('btnAdminProfileToggle');
       if (profBtn) profBtn.classList.add('active');
+    }
+    if (key === 'external-credentials') {
+      loadExternalCredentials();
+      loadAdminExternalSummary();
     }
 
     const analyticsKeys = ['products', 'savings', 'scorecard', 'trust', 'leverage', 'grup-finansmani', 'ai', 'procurement', 'turnover', 'analytics'];
@@ -3169,6 +3173,7 @@ window.navigateToTab = function(key) {
       'profile': 'ph-tab-profile',
       'depo-credentials': 'ph-tab-depo-credentials',
       'depo-baglantilari': 'ph-tab-depo-credentials',
+      'external-credentials': 'ph-tab-external-credentials',
       'password': 'ph-tab-password',
       'sifre-degistir': 'ph-tab-password'
     };
@@ -3180,7 +3185,7 @@ window.navigateToTab = function(key) {
                     document.querySelector(`.ph-sub-link[data-phtab="${targetId}"]`);
     if (navBtn) navBtn.classList.add('active');
 
-    if (key === 'profile' || key === 'depo-credentials' || key === 'depo-baglantilari' || key === 'password' || key === 'sifre-degistir') {
+    if (key === 'profile' || key === 'depo-credentials' || key === 'depo-baglantilari' || key === 'password' || key === 'sifre-degistir' || key === 'external-credentials') {
       const profDrop = document.getElementById('phProfileDropdown');
       if (profDrop) profDrop.classList.add('open');
       const profBtn = document.getElementById('btnPhProfileToggle');
@@ -3198,6 +3203,7 @@ window.navigateToTab = function(key) {
     if (key === 'karne' || key === 'analytics') fetchPharmacyDashboard();
     if (key === 'profile') populateProfileTab();
     if (key === 'depo-credentials' || key === 'depo-baglantilari') fetchUserDepoCredentials('ph');
+    if (key === 'external-credentials') loadExternalCredentials();
   }
 
   closeMobileSidebar();
@@ -3638,13 +3644,20 @@ function renderMyOffers(filterQuery = '') {
       const baremRuleStr = o.discountRule ? `<div style="font-size: 11px; color: #7e8299; margin-top: 2px;">${escapeHtml(o.discountRule)}</div>` : '';
 
       const ozelBadge = (o.hedef === 1) ? '<div style="font-size: 11px; color: #e11d48; margin-top: 2px;">🎯 Özel Teklif</div>' : '';
+      const scaleBadge = o.isProportionallyScaled ? '<span class="badge" style="background: #e0f2fe; color: #0284c7; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 4px;">⚡ Orantılandı</span>' : '';
+      const diffBadge = o.baremDiffSettled ? '<span class="badge" style="background: #ede9fe; color: #7c3aed; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 4px;">⚖️ Fark Yansıtıldı</span>' : '';
 
       let islemColHtml = '';
       if (isOpenSection) {
+        const canScale = rezVal > 0 && kalanVal > 0;
+        const canSettleDiff = (rezVal > 0 || gondVal > 0) && !o.baremDiffSettled;
+
         islemColHtml = `
-          <div style="display: inline-flex; gap: 6px; align-items: center; justify-content: center;">
-            <button type="button" onclick="handleTerminateOffer('${o.id}')" class="btn btn-sm" style="background: #fff5f8; color: #f1416c; border: 1px solid #fecdd3; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 6px; cursor: pointer;" title="Teklifi Sonlandır">Sonlandır</button>
-            <button type="button" onclick="handleRedirectClick('${o.id}', ${hasParticipants})" class="btn btn-sm" style="background: #f1faff; color: #009ef7; border: 1px solid #b5e4fc; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 6px; ${hasParticipants ? 'cursor: not-allowed; opacity: 0.6;' : 'cursor: pointer;'}" title="${hasParticipants ? 'Bu teklife katılım yapıldığı için yönlendirilemez' : 'Teklifi başka eczaneye yönlendir'}">Yönlendir</button>
+          <div style="display: inline-flex; gap: 4px; align-items: center; justify-content: center; flex-wrap: wrap;">
+            ${canScale ? `<button type="button" onclick="openScaleProportionallyModal('${o.id}', '${escapeHtml(o.product)}', ${rezVal}, ${kalanVal}, ${o.targetQuantity || acilanVal || (rezVal + kalanVal)})" class="btn btn-sm" style="background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; font-weight: 700; font-size: 11px; padding: 4px 6px; border-radius: 5px; cursor: pointer;" title="Talepleri hedeflenen kutu adedine orantısal olarak tamamla">⚡ Orantıla</button>` : ''}
+            ${canSettleDiff ? `<button type="button" onclick="openSettleBaremDiffModal('${o.id}', '${escapeHtml(o.product)}', ${rezVal + gondVal})" class="btn btn-sm" style="background: #ede9fe; color: #7c3aed; border: 1px solid #ddd6fe; font-weight: 700; font-size: 11px; padding: 4px 6px; border-radius: 5px; cursor: pointer;" title="Kota dolmadıysa kutu başı MF barem farkını alıcılara resmi olarak yansıt">⚖️ Barem Farkı</button>` : ''}
+            <button type="button" onclick="handleTerminateOffer('${o.id}')" class="btn btn-sm" style="background: #fff5f8; color: #f1416c; border: 1px solid #fecdd3; font-weight: 600; font-size: 11px; padding: 4px 6px; border-radius: 5px; cursor: pointer;" title="Teklifi Sonlandır">Sonlandır</button>
+            <button type="button" onclick="handleRedirectClick('${o.id}', ${hasParticipants})" class="btn btn-sm" style="background: #f1faff; color: #009ef7; border: 1px solid #b5e4fc; font-weight: 600; font-size: 11px; padding: 4px 6px; border-radius: 5px; ${hasParticipants ? 'cursor: not-allowed; opacity: 0.6;' : 'cursor: pointer;'}" title="${hasParticipants ? 'Bu teklife katılım yapıldığı için yönlendirilemez' : 'Teklifi başka eczaneye yönlendir'}">Yönlendir</button>
           </div>
         `;
       } else {
@@ -3657,7 +3670,11 @@ function renderMyOffers(filterQuery = '') {
             <strong style="color: #64748b; font-size: 13px;">#${escapeHtml(o.id)}</strong>
           </td>
           <td style="padding: 12px 10px; vertical-align: middle;">
-            <div style="font-weight: 600; color: #181c32; font-size: 13px;">${escapeHtml(o.product)}</div>
+            <div style="font-weight: 600; color: #181c32; font-size: 13px;">
+              ${escapeHtml(o.product)}
+              ${scaleBadge}
+              ${diffBadge}
+            </div>
             ${ozelBadge}
           </td>
           <td style="text-align: center; padding: 12px 8px; vertical-align: middle;">
@@ -5564,3 +5581,275 @@ window.filterAuditTable = function() {
   );
   renderAuditTable(filtered);
 };
+
+// ==========================================
+// 1. ORANTISAL TAMAMLAMA İŞLEMLERİ
+// ==========================================
+window.openScaleProportionallyModal = function(offerId, product, currentRez, kalan, targetQty) {
+  document.getElementById('scaleOfferId').value = offerId;
+  document.getElementById('scaleProductTitle').innerText = product;
+  document.getElementById('scaleCurrentQty').innerText = `${currentRez} Kutu`;
+  document.getElementById('scaleTargetQty').innerText = `${targetQty} Kutu`;
+  document.getElementById('scaleTargetInput').value = targetQty;
+  document.getElementById('scaleErrorMsg').style.display = 'none';
+  document.getElementById('modalScaleProportionally').style.display = 'flex';
+};
+
+window.closeScaleProportionallyModal = function() {
+  document.getElementById('modalScaleProportionally').style.display = 'none';
+};
+
+window.confirmScaleProportionally = async function() {
+  const offerId = document.getElementById('scaleOfferId').value;
+  const targetQuantity = parseInt(document.getElementById('scaleTargetInput').value, 10);
+  const errEl = document.getElementById('scaleErrorMsg');
+
+  if (!targetQuantity || targetQuantity <= 0) {
+    errEl.innerText = 'Geçerli bir hedef kutu adedi giriniz.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/market/offers/scale-proportionally', {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ offerId, targetQuantity })
+    });
+    const result = await res.json();
+    if (!res.ok) throw new Error(result.error || 'Orantısal tamamlama başarısız oldu');
+
+    alert(`✅ ${result.message}\nKatılımcıların kutuları orantısal olarak güncellendi ve canlı bakiyelere yansıtıldı.`);
+    closeScaleProportionallyModal();
+    if (typeof fetchMyOffers === 'function') fetchMyOffers(true);
+    if (typeof fetchLiveTrueData === 'function') fetchLiveTrueData();
+  } catch (err) {
+    errEl.innerText = err.message;
+    errEl.style.display = 'block';
+  }
+};
+
+// ==========================================
+// 2. BAREM FARK FİŞİ İŞLEMLERİ
+// ==========================================
+window.openSettleBaremDiffModal = function(offerId, product, totalShipped) {
+  document.getElementById('settleDiffOfferId').value = offerId;
+  document.getElementById('settleDiffProductTitle').innerText = `${product} (Toplam Dağıtılan: ${totalShipped} Kutu)`;
+  document.getElementById('settleDiffUnitInput').value = '9.00';
+  document.getElementById('settleDiffErrorMsg').style.display = 'none';
+  document.getElementById('modalSettleBaremDiff').style.display = 'flex';
+};
+
+window.closeSettleBaremDiffModal = function() {
+  document.getElementById('modalSettleBaremDiff').style.display = 'none';
+};
+
+window.confirmSettleBaremDiff = async function() {
+  const offerId = document.getElementById('settleDiffOfferId').value;
+  const unitDifference = parseFloat(document.getElementById('settleDiffUnitInput').value);
+  const actualBarem = document.getElementById('settleDiffActualBarem').value.trim();
+  const errEl = document.getElementById('settleDiffErrorMsg');
+
+  if (!unitDifference || unitDifference <= 0) {
+    errEl.innerText = 'Lütfen kutu başı geçerli bir maliyet fark tutarı giriniz (örn: 9.00).';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/market/offers/settle-barem-diff', {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ offerId, unitDifference, actualBarem })
+    });
+    const result = await res.json();
+    if (!res.ok) throw new Error(result.error || 'Barem fark fişi oluşturulamadı');
+
+    alert(`✅ ${result.message}\nOluşan fark fişleri resmi cari kayıtlara ve ana site senkronizasyon kuyruğuna eklendi.`);
+    closeSettleBaremDiffModal();
+    if (typeof fetchMyOffers === 'function') fetchMyOffers(true);
+    if (typeof fetchLiveTrueData === 'function') fetchLiveTrueData();
+  } catch (err) {
+    errEl.innerText = err.message;
+    errEl.style.display = 'block';
+  }
+};
+
+// ==========================================
+// 3. ANA SİTE SENKRONİZASYON (AUDIT LOG)
+// ==========================================
+window.openSyncAuditModal = async function() {
+  document.getElementById('modalSyncAudit').style.display = 'flex';
+  const tbody = document.getElementById('tbodySyncAuditList');
+  tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4" style="color: #94a3b8;">Kayıtlar getiriliyor...</td></tr>';
+
+  try {
+    const res = await fetch('/api/market/sync-audit', { headers: authHeaders() });
+    const logs = await res.json();
+    if (!logs || logs.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4" style="color: #94a3b8;">Henüz ana site işlem kaydı bulunmamaktadır.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = logs.map(l => {
+      let badgeBg = '#dcfce7';
+      let badgeColor = '#16a34a';
+      if (l.status === 'FAILED') { badgeBg = '#fee2e2'; badgeColor = '#ef4444'; }
+      if (l.status === 'PENDING') { badgeBg = '#fef3c7'; badgeColor = '#d97706'; }
+
+      let actName = l.action;
+      if (l.action === 'OFFER_CREATE') actName = '➕ Teklif Açılışı';
+      if (l.action === 'OFFER_JOIN') actName = '🛒 Teklif Katılımı';
+      if (l.action === 'PROPORTIONAL_SCALE') actName = '⚡ Orantısal Tamamlama';
+      if (l.action === 'BAREM_DIFF_SETTLEMENT') actName = '⚖️ Barem Fark Fişi';
+
+      const d = new Date(l.timestamp);
+      const timeStr = d.toLocaleDateString('tr-TR') + ' ' + d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+
+      return `
+        <tr style="border-bottom: 1px solid #f1f5f9;">
+          <td style="padding: 10px; color: #64748b; font-size: 11px;">${timeStr}</td>
+          <td style="padding: 10px; font-weight: 700; color: #1e293b;">${actName}</td>
+          <td style="padding: 10px; color: #334155; font-weight: 600;">${escapeHtml(l.pharmacyName)}</td>
+          <td style="padding: 10px; color: #475569;">${escapeHtml(l.details)}</td>
+          <td style="padding: 10px;"><code>${escapeHtml(l.refCode || '-')}</code></td>
+          <td style="padding: 10px;">
+            <span style="background: ${badgeBg}; color: ${badgeColor}; font-weight: 700; padding: 2px 8px; border-radius: 4px; font-size: 11px;">${l.status}</span>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4" style="color: #ef4444;">Hata: ${err.message}</td></tr>`;
+  }
+};
+
+window.closeSyncAuditModal = function() {
+  document.getElementById('modalSyncAudit').style.display = 'none';
+};
+
+// ==========================================
+// 4. KİMLİK KASASI (eczanetakas.com) YÖNETİMİ
+// ==========================================
+window.loadExternalCredentials = async function() {
+  try {
+    const res = await fetch('/api/user/external-credentials', { headers: authHeaders() });
+    if (!res.ok) return;
+    const cred = await res.json();
+    const emailInput = document.getElementById('inputExternalEmail');
+    const badge = document.getElementById('phExternalBadge');
+
+    if (cred.hasCredentials) {
+      if (emailInput) emailInput.value = cred.externalEmail || '';
+      if (badge) {
+        badge.innerText = '● Kasa Aktif (AES-256)';
+        badge.style.background = '#e8fff3';
+        badge.style.color = '#50cd89';
+      }
+    }
+  } catch (e) {}
+};
+
+window.handleSaveExternalCredentials = async function(e, mode = 'ph') {
+  e.preventDefault();
+  const isAdm = mode === 'admin';
+  const emailInput = isAdm ? document.getElementById('adminInputExternalEmail') : document.getElementById('inputExternalEmail');
+  const passInput = isAdm ? document.getElementById('adminInputExternalPassword') : document.getElementById('inputExternalPassword');
+  const msgEl = isAdm ? document.getElementById('adminExternalCredsStatusMsg') : document.getElementById('externalCredsStatusMsg');
+
+  const externalEmail = emailInput.value.trim();
+  const externalPassword = passInput.value;
+
+  try {
+    const res = await fetch('/api/user/external-credentials', {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ externalEmail, externalPassword })
+    });
+    const result = await res.json();
+    if (!res.ok) throw new Error(result.error || 'Kaydedilemedi');
+
+    msgEl.style.background = '#dcfce7';
+    msgEl.style.color = '#15803d';
+    msgEl.innerText = `✅ ${result.message}`;
+    msgEl.style.display = 'block';
+
+    const badge = document.getElementById(isAdm ? 'adminExternalBadge' : 'phExternalBadge');
+    if (badge) {
+      badge.innerText = '● Kasa Aktif (AES-256)';
+      badge.style.background = '#e8fff3';
+      badge.style.color = '#50cd89';
+    }
+  } catch (err) {
+    msgEl.style.background = '#fee2e2';
+    msgEl.style.color = '#b91c1c';
+    msgEl.innerText = `Hata: ${err.message}`;
+    msgEl.style.display = 'block';
+  }
+};
+
+window.testExternalCredentials = async function(mode = 'ph') {
+  const isAdm = mode === 'admin';
+  const msgEl = document.getElementById(isAdm ? 'adminExternalCredsStatusMsg' : 'externalCredsStatusMsg');
+  msgEl.style.background = '#e0f2fe';
+  msgEl.style.color = '#0369a1';
+  msgEl.innerText = '🔄 eczanetakas.com sunucuları ile bağlantı testi yapılıyor...';
+  msgEl.style.display = 'block';
+
+  try {
+    const res = await fetch('/api/user/test-external-credentials', {
+      method: 'POST',
+      headers: authHeaders()
+    });
+    const result = await res.json();
+    if (!res.ok) throw new Error(result.error || 'Bağlantı testi başarısız');
+
+    msgEl.style.background = '#dcfce7';
+    msgEl.style.color = '#15803d';
+    msgEl.innerText = `✅ ${result.message}`;
+  } catch (err) {
+    msgEl.style.background = '#fee2e2';
+    msgEl.style.color = '#b91c1c';
+    msgEl.innerText = `Hata: ${err.message}`;
+  }
+};
+
+window.loadAdminExternalSummary = async function() {
+  const tbody = document.getElementById('tbodyAdminExternalSummary');
+  if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="4" class="text-center py-4" style="color: #94a3b8;">Yükleniyor...</td></tr>';
+
+  try {
+    const res = await fetch('/api/admin/external-credentials-summary', { headers: authHeaders() });
+    const list = await res.json();
+    if (!list || list.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" class="text-center py-4" style="color: #94a3b8;">Kayıt bulunamadı.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = list.map(item => {
+      const isConfigured = item.hasCredentials;
+      const statusBadge = isConfigured
+        ? '<span style="background: #e8fff3; color: #50cd89; font-weight: 700; padding: 2px 8px; border-radius: 4px; font-size: 11px;">● Bağlantı Aktif</span>'
+        : '<span style="background: #f1f5f9; color: #94a3b8; font-weight: 600; padding: 2px 8px; border-radius: 4px; font-size: 11px;">○ Bekliyor</span>';
+
+      return `
+        <tr style="border-bottom: 1px solid #f1f5f9;">
+          <td style="padding: 8px 10px; font-weight: 700; color: #1e293b;">${escapeHtml(item.pharmacyName)}</td>
+          <td style="padding: 8px 10px; color: #64748b;">${escapeHtml(item.externalEmail || item.email)}</td>
+          <td style="padding: 8px 10px;">${statusBadge}</td>
+          <td style="padding: 8px 10px; color: #94a3b8; font-size: 11px;">${item.lastTestedAt ? new Date(item.lastTestedAt).toLocaleDateString('tr-TR') : '-'}</td>
+        </tr>
+      `;
+    }).join('');
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4" style="color: #ef4444;">Yüklenemedi: ${err.message}</td></tr>`;
+  }
+};
+
+// Sayfa yüklendiğinde veya profil açıldığında kasayı yükle
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    if (typeof loadExternalCredentials === 'function') loadExternalCredentials();
+  }, 1000);
+});

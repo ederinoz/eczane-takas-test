@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const config = require('./config');
+const { recordSyncAudit } = require('./syncService');
 
 const activeOffersPath = path.join(config.dataDir, 'active_offers.json');
 const pendingQueuePath = path.join(config.dataDir, 'pending_queue.json');
@@ -172,7 +173,7 @@ function getActiveOffers(user = null) {
 /**
  * Yeni Teklif Oluştur (Eczanenin Pazar Yerine Teklif Açması)
  */
-function createOffer({ pharmacyName, product, quantity, minAlim, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, hedef, hedefEczaneler, note }) {
+function createOffer({ pharmacyName, product, quantity, minAlim, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, hedef, hedefEczaneler, note, targetQuantity, baremler }) {
   if (!pharmacyName || !product || !quantity || !salePrice) {
     throw new Error('Eczane adı, ürün, adet ve satış fiyatı zorunludur');
   }
@@ -199,11 +200,18 @@ function createOffer({ pharmacyName, product, quantity, minAlim, expiry, depoPri
 
   const isOzel = parseInt(hedef, 10) === 1;
   const eczanelerList = Array.isArray(hedefEczaneler) ? hedefEczaneler : [];
+  const parsedTargetQty = parseInt(targetQuantity, 10) || parseInt(quantity, 10);
 
   const newOffer = {
     id: newId,
     product: String(product).toUpperCase().trim(),
     kalan: parseInt(quantity, 10),
+    targetQuantity: parsedTargetQty,
+    acilan: parseInt(quantity, 10),
+    rez: 0,
+    gond: 0,
+    tam: 0,
+    durum: 'AKTİF',
     minAlim: parseInt(minAlim, 10) || 1,
     creatorPharmacy: pharmacyName.trim(),
     expiry: expiry || '2027-12-31',
@@ -211,6 +219,7 @@ function createOffer({ pharmacyName, product, quantity, minAlim, expiry, depoPri
     salePrice: parseFloat(salePrice),
     alimSarti: alimSarti || '',
     komisyonOrani: parseFloat(komisyonOrani) || 0,
+    baremler: Array.isArray(baremler) ? baremler : [],
     hedef: isOzel ? 1 : 0,
     hedefEczaneler: isOzel ? eczanelerList : [],
     note: (note || '').trim(),
@@ -221,6 +230,14 @@ function createOffer({ pharmacyName, product, quantity, minAlim, expiry, depoPri
 
   offers.unshift(newOffer);
   fs.writeFileSync(activeOffersPath, JSON.stringify(offers, null, 2), 'utf-8');
+
+  recordSyncAudit({
+    action: 'OFFER_CREATE',
+    offerId: newId,
+    pharmacyName: pharmacyName.trim(),
+    details: `${newOffer.product} için ${newOffer.kalan} kutuluk takas teklifi oluşturuldu (Hedef: ${parsedTargetQty} kutu).`,
+    status: 'SUCCESS'
+  });
 
   // my_offers.json varsa oraya da ekle
   const myOffersPath = path.join(config.dataDir, 'my_offers.json');
@@ -1001,6 +1018,223 @@ function terminateOffer({ offerId, requestingPharmacy, isAdmin }) {
   };
 }
 
+/**
+ * Orantısal Tamamlama (Proportional Scaling)
+ * 100 kutu hedeflendi, 80 kutu talep geldiyse alanların taleplerini hedefe göre orantısal yükseltir.
+ */
+function scaleOfferProportionally({ offerId, targetQuantity, requestingPharmacy, isAdmin }) {
+  const offers = getActiveOffers();
+  const offerIndex = offers.findIndex(o => String(o.id) === String(offerId));
+  if (offerIndex === -1) throw new Error('Teklif bulunamadı.');
+
+  const offer = offers[offerIndex];
+  const isOwner = normName(offer.creatorPharmacy) === normName(requestingPharmacy);
+  if (!isOwner && !isAdmin) {
+    throw new Error('Yalnızca teklif sahibi bu teklifi orantısal tamamlayabilir.');
+  }
+
+  let pendingQueue = [];
+  if (fs.existsSync(pendingQueuePath)) {
+    try {
+      pendingQueue = JSON.parse(fs.readFileSync(pendingQueuePath, 'utf-8'));
+    } catch (e) {
+      pendingQueue = [];
+    }
+  }
+
+  const activeTxs = pendingQueue.filter(t => 
+    String(t.teklifId) === String(offerId) && 
+    t.status !== 'İptal Edildi' && 
+    t.durum !== 'İptal Edildi'
+  );
+
+  const totalReserved = activeTxs.reduce((sum, t) => sum + (parseInt(t.quantity, 10) || 0), 0);
+  if (totalReserved <= 0) {
+    throw new Error('Henüz bu teklife katılan eczane bulunmuyor. Orantısal tamamlama yapılamaz.');
+  }
+
+  const target = parseInt(targetQuantity, 10) || parseInt(offer.targetQuantity, 10) || (totalReserved + (parseInt(offer.kalan, 10) || 0));
+  if (totalReserved >= target) {
+    throw new Error(`Teklif zaten hedeflenen ${target} kutu seviyesine ulaşmış.`);
+  }
+
+  const scalingRatio = target / totalReserved;
+  let allocatedSum = 0;
+  const scaledBreakdown = [];
+
+  activeTxs.forEach((tx, idx) => {
+    let newQty;
+    if (idx === activeTxs.length - 1) {
+      // Son eczanede küsurat farkını tam eşitle
+      newQty = target - allocatedSum;
+    } else {
+      newQty = Math.round(tx.quantity * scalingRatio);
+      allocatedSum += newQty;
+    }
+    const diffQty = newQty - tx.quantity;
+    const oldQty = tx.quantity;
+    const oldAmount = tx.amount;
+    const newAmount = Math.round(newQty * tx.salePrice * 100) / 100;
+    const diffAmount = newAmount - oldAmount;
+
+    tx.quantity = newQty;
+    tx.amount = newAmount;
+    tx.isProportionallyScaled = true;
+    tx.proportionalNote = `Orantısal tamamlama: ${oldQty} kutudan ${newQty} kutuya yükseltildi.`;
+
+    // Canlı bakiye farkını yansıt
+    updateLiveBalancesForTransaction(tx.buyer, offer.creatorPharmacy, diffAmount, tx);
+
+    scaledBreakdown.push({
+      pharmacy: tx.buyer,
+      oldQuantity: oldQty,
+      newQuantity: newQty,
+      diffQuantity: diffQty,
+      newAmount: newAmount
+    });
+  });
+
+  offer.kalan = 0;
+  offer.rez = target;
+  offer.isProportionallyScaled = true;
+  offer.scaledAt = new Date().toISOString();
+  offers[offerIndex] = offer;
+
+  fs.writeFileSync(activeOffersPath, JSON.stringify(offers, null, 2), 'utf-8');
+  fs.writeFileSync(pendingQueuePath, JSON.stringify(pendingQueue, null, 2), 'utf-8');
+
+  recordSyncAudit({
+    action: 'PROPORTIONAL_SCALE',
+    offerId: offer.id,
+    pharmacyName: offer.creatorPharmacy,
+    details: `${offer.product} için ${totalReserved} kutuluk talep orantısal olarak ${target} kutuya tamamlandı. Katılımcılara paylaştırıldı.`,
+    status: 'SUCCESS'
+  });
+
+  return {
+    success: true,
+    message: `${offer.product} teklifi ${totalReserved} kutudan hedeflenen ${target} kutuya orantısal olarak başarıyla yükseltildi.`,
+    target,
+    totalReserved,
+    scaledBreakdown
+  };
+}
+
+/**
+ * Barem Fark Fişi Oluştur (MF Difference Settlement)
+ * Hedeflenen barem (ör. 1000 kutu 10+2) dolmayıp alt baremde (ör. 300 kutu 10+1) kaldıysa aradaki birim maliyet farkını yansıtır.
+ */
+function settleOfferBaremDifference({ offerId, unitDifference, actualBarem, requestingPharmacy, isAdmin }) {
+  const offers = getActiveOffers();
+  const offerIndex = offers.findIndex(o => String(o.id) === String(offerId));
+  if (offerIndex === -1) throw new Error('Teklif bulunamadı.');
+
+  const offer = offers[offerIndex];
+  const isOwner = normName(offer.creatorPharmacy) === normName(requestingPharmacy);
+  if (!isOwner && !isAdmin) {
+    throw new Error('Yalnızca teklif sahibi bu teklif için barem farkı fişi oluşturabilir.');
+  }
+
+  const unitDiff = parseFloat(unitDifference);
+  if (!unitDiff || unitDiff <= 0) {
+    throw new Error('Geçerli bir kutu başı barem fark tutarı belirtilmelidir (örn: 9.00 TL).');
+  }
+
+  let pendingQueue = [];
+  if (fs.existsSync(pendingQueuePath)) {
+    try {
+      pendingQueue = JSON.parse(fs.readFileSync(pendingQueuePath, 'utf-8'));
+    } catch (e) {
+      pendingQueue = [];
+    }
+  }
+
+  // Bu teklife ait iptal edilmemiş katılımlar
+  const activeTxs = pendingQueue.filter(t => 
+    String(t.teklifId) === String(offerId) && 
+    t.status !== 'İptal Edildi' && 
+    t.durum !== 'İptal Edildi'
+  );
+
+  if (activeTxs.length === 0) {
+    throw new Error('Bu teklif için henüz sevk edilen veya rezerve edilen katılım bulunmamaktadır.');
+  }
+
+  // Eczane bazında toplam adetleri topla
+  const buyerTotals = {};
+  activeTxs.forEach(t => {
+    const b = t.buyer;
+    buyerTotals[b] = (buyerTotals[b] || 0) + (parseInt(t.quantity, 10) || 0);
+  });
+
+  const adjustments = [];
+  const nowStr = new Date().toISOString().split('T')[0];
+
+  for (const [buyerPharmacy, totalQty] of Object.entries(buyerTotals)) {
+    const diffTotalAmount = Math.round(totalQty * unitDiff * 100) / 100;
+    const diffKey = `diff_${offer.id}_${buyerPharmacy.replace(/[^a-zA-Z0-9]/g, '')}_${Date.now()}`;
+
+    const diffTx = {
+      id: String(Date.now()).slice(-6) + Math.floor(Math.random() * 10),
+      key: diffKey,
+      teklifId: `diff_${offer.id}`,
+      refOfferId: String(offer.id),
+      buyer: buyerPharmacy.trim(),
+      seller: offer.creatorPharmacy.trim(),
+      productName: `${offer.product} - MF Barem Düzeltme Farkı (Ref Teklif: #${offer.id})`,
+      quantity: totalQty,
+      unitPrice: unitDiff,
+      salePrice: unitDiff,
+      depoPrice: unitDiff,
+      amount: diffTotalAmount,
+      durum: 'Tamamlandı',
+      status: 'Tamamlandı',
+      isBaremAdjustment: true,
+      actualBarem: actualBarem || '10+1 Barem Düzeltmesi',
+      deliveryMethod: 'Cari Mahsuplaşma',
+      deliveryNote: `Hedeflenen barem dolmadığı için kutu başı ${unitDiff.toFixed(2)} TL barem farkı resmi olarak yansıtıldı.`,
+      date: nowStr,
+      createdAt: Date.now()
+    };
+
+    pendingQueue.unshift(diffTx);
+    // Canlı bakiye farkını yansıt (Alıcı borçlanır, Teklif sahibi alacaklanır)
+    updateLiveBalancesForTransaction(buyerPharmacy, offer.creatorPharmacy, diffTotalAmount, diffTx);
+
+    adjustments.push({
+      buyer: buyerPharmacy,
+      totalQuantity: totalQty,
+      unitDifference: unitDiff,
+      diffAmount: diffTotalAmount,
+      productName: diffTx.productName
+    });
+
+    recordSyncAudit({
+      action: 'BAREM_DIFF_SETTLEMENT',
+      offerId: offer.id,
+      pharmacyName: offer.creatorPharmacy,
+      targetPharmacy: buyerPharmacy,
+      details: `${buyerPharmacy} için ${totalQty} kutu x ${unitDiff.toFixed(2)} TL = ${diffTotalAmount.toFixed(2)} TL MF Barem Farkı ana siteye ve cariye yansıtıldı.`,
+      status: 'SUCCESS',
+      refCode: `DIFF-${offer.id}-${diffTx.id}`
+    });
+  }
+
+  offer.baremDiffSettled = true;
+  offer.baremDiffAmount = unitDiff;
+  offer.baremDiffAt = new Date().toISOString();
+  offers[offerIndex] = offer;
+
+  fs.writeFileSync(activeOffersPath, JSON.stringify(offers, null, 2), 'utf-8');
+  fs.writeFileSync(pendingQueuePath, JSON.stringify(pendingQueue, null, 2), 'utf-8');
+
+  return {
+    success: true,
+    message: `${offer.product} için toplam ${adjustments.length} eczaneye kutu başı ${unitDiff.toFixed(2)} TL barem fark fişi başarıyla işlendi ve ana site senkronizasyonuna eklendi.`,
+    adjustments
+  };
+}
+
 module.exports = {
   getActiveOffers,
   createOffer,
@@ -1014,5 +1248,7 @@ module.exports = {
   cancelShipment,
   redirectOffer,
   terminateOffer,
-  saveShipmentItsBarcodes
+  saveShipmentItsBarcodes,
+  scaleOfferProportionally,
+  settleOfferBaremDifference
 };

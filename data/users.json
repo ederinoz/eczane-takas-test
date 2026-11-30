@@ -8,8 +8,8 @@
     "gln": "8680001105274",
     "role": "admin",
     "status": "APPROVED",
-    "loginCount": 0,
-    "lastLoginAt": null,
+    "loginCount": 3,
+    "lastLoginAt": "2026-11-30T08:12:41.938Z",
     "createdAt": "2026-11-28T16:41:39.982Z",
     "approvedAt": "2026-11-28T16:41:39.983Z"
   },

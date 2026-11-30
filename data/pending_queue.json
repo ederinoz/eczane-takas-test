@@ -1,5 +1,95 @@
 [
   {
+    "id": "6048035",
+    "key": "diff_4013_AkasyaEczanesi_1796042604803",
+    "teklifId": "diff_4013",
+    "refOfferId": "4013",
+    "buyer": "Akasya Eczanesi",
+    "seller": "Çamlık Eczanesi",
+    "productName": "AUGMENTIN BID 1000 MG 14 TB (TEST) - MF Barem Düzeltme Farkı (Ref Teklif: #4013)",
+    "quantity": 25,
+    "unitPrice": 9,
+    "salePrice": 9,
+    "depoPrice": 9,
+    "amount": 225,
+    "durum": "Tamamlandı",
+    "status": "Tamamlandı",
+    "isBaremAdjustment": true,
+    "actualBarem": "10+1 Barem Düzeltmesi",
+    "deliveryMethod": "Cari Mahsuplaşma",
+    "deliveryNote": "Hedeflenen barem dolmadığı için kutu başı 9.00 TL barem farkı resmi olarak yansıtıldı.",
+    "date": "2026-11-30",
+    "createdAt": 1796042604803
+  },
+  {
+    "id": "6048009",
+    "key": "diff_4013_LaleEczanesi_1796042604800",
+    "teklifId": "diff_4013",
+    "refOfferId": "4013",
+    "buyer": "Lale Eczanesi",
+    "seller": "Çamlık Eczanesi",
+    "productName": "AUGMENTIN BID 1000 MG 14 TB (TEST) - MF Barem Düzeltme Farkı (Ref Teklif: #4013)",
+    "quantity": 75,
+    "unitPrice": 9,
+    "salePrice": 9,
+    "depoPrice": 9,
+    "amount": 675,
+    "durum": "Tamamlandı",
+    "status": "Tamamlandı",
+    "isBaremAdjustment": true,
+    "actualBarem": "10+1 Barem Düzeltmesi",
+    "deliveryMethod": "Cari Mahsuplaşma",
+    "deliveryNote": "Hedeflenen barem dolmadığı için kutu başı 9.00 TL barem farkı resmi olarak yansıtıldı.",
+    "date": "2026-11-30",
+    "createdAt": 1796042604800
+  },
+  {
+    "id": "604789",
+    "key": "4013_Lale Eczanesi_1796042604789",
+    "teklifId": "4013",
+    "buyer": "Lale Eczanesi",
+    "seller": "Çamlık Eczanesi",
+    "productName": "AUGMENTIN BID 1000 MG 14 TB (TEST)",
+    "quantity": 75,
+    "durum": "Rezerve",
+    "status": "Rezerve",
+    "unitPrice": 100,
+    "salePrice": 100,
+    "depoPrice": 120,
+    "barem": "(10+2 Barem)",
+    "discountRule": "(10+2 Barem)",
+    "expiry": "2027-12-31",
+    "daysLeft": "396 Gün",
+    "amount": 7500,
+    "date": "2026-11-30",
+    "createdAt": 1796042604789,
+    "isProportionallyScaled": true,
+    "proportionalNote": "Orantısal tamamlama: 60 kutudan 75 kutuya yükseltildi."
+  },
+  {
+    "id": "604782",
+    "key": "4013_Akasya Eczanesi_1796042604782",
+    "teklifId": "4013",
+    "buyer": "Akasya Eczanesi",
+    "seller": "Çamlık Eczanesi",
+    "productName": "AUGMENTIN BID 1000 MG 14 TB (TEST)",
+    "quantity": 25,
+    "durum": "Rezerve",
+    "status": "Rezerve",
+    "unitPrice": 100,
+    "salePrice": 100,
+    "depoPrice": 120,
+    "barem": "(10+2 Barem)",
+    "discountRule": "(10+2 Barem)",
+    "expiry": "2027-12-31",
+    "daysLeft": "396 Gün",
+    "amount": 2500,
+    "date": "2026-11-30",
+    "createdAt": 1796042604782,
+    "isProportionallyScaled": true,
+    "proportionalNote": "Orantısal tamamlama: 20 kutudan 25 kutuya yükseltildi."
+  },
+  {
     "key": "3937_Dereköy Muşta",
     "teklifId": "3937",
     "buyer": "Dereköy Muşta",
@@ -9,8 +99,12 @@
     "unitPrice": 106.45,
     "amount": 4258,
     "date": "2026-11-27 09:43:15",
-    "status": "Rezerve",
-    "createdAt": 1795761795000
+    "status": "Tamamlandı",
+    "createdAt": 1795761795000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-30T08:14:22.442Z"
   },
   {
     "key": "3893_Hülya Eczanesi",
@@ -27,7 +121,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T17:17:16.146Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3928_Terme Eczanesi",
@@ -44,7 +138,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T17:11:16.110Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3941_Sevgi Eczanesi",
@@ -61,7 +155,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T17:10:16.110Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3941_Sahil Eczanesi",
@@ -78,7 +172,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T17:10:16.111Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3941_Terme Eczanesi",
@@ -95,7 +189,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T17:10:16.111Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3941_Erturan Eczanesi",
@@ -112,7 +206,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T17:10:16.111Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3941_Duruşehir Eczanesi",
@@ -129,7 +223,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T17:10:16.111Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3934_Duruşehir Eczanesi",
@@ -146,7 +240,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T14:14:15.168Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3934_Araştırma Eczanesi",
@@ -163,7 +257,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T14:14:15.169Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3936_Araştırma Eczanesi",
@@ -180,7 +274,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T14:14:15.169Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3934_Terme Eczanesi",
@@ -197,7 +291,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T14:14:15.169Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3937_Erturan Eczanesi",
@@ -209,8 +303,12 @@
     "unitPrice": 106.45,
     "amount": 6387,
     "date": "2026-11-26 16:59:36",
-    "status": "Rezerve",
-    "createdAt": 1795701576000
+    "status": "Tamamlandı",
+    "createdAt": 1795701576000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3937_Akalın Eczanesi",
@@ -222,8 +320,12 @@
     "unitPrice": 106.45,
     "amount": 3193.5,
     "date": "2026-11-26 13:03:05",
-    "status": "Rezerve",
-    "createdAt": 1795687385000
+    "status": "Tamamlandı",
+    "createdAt": 1795687385000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3940_Çatalçam Eczanesi",
@@ -240,7 +342,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T10:02:13.792Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3939_Çatalçam Eczanesi",
@@ -257,7 +359,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T08:37:13.290Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3940_Annelerparkı eczanesi",
@@ -274,7 +376,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T08:02:13.081Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3939_Annelerparkı eczanesi",
@@ -291,7 +393,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T07:59:13.065Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3939_Kavak Eczanesi",
@@ -308,7 +410,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T07:59:13.066Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3919_Terme Gümüş Eczanesi",
@@ -325,7 +427,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T07:46:12.991Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3923_Çatalçam Eczanesi",
@@ -342,7 +444,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T07:45:12.983Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3923_Sevgi Eczanesi",
@@ -359,7 +461,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T07:45:12.984Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3933_Hasköy Malkoç Eczanesi",
@@ -376,7 +478,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T07:45:12.984Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3925_Hülya Eczanesi",
@@ -393,7 +495,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T07:32:12.900Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3925_Sevgi Eczanesi",
@@ -410,7 +512,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-29T07:32:12.907Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3917_Duruşehir Eczanesi",
@@ -427,7 +529,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T14:58:14.663Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3915_Hülya Eczanesi",
@@ -444,7 +546,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T14:51:14.630Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3932_Çatalçam Eczanesi",
@@ -461,7 +563,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T13:58:14.213Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3937_Dokuz Eylül Eczanesi",
@@ -473,8 +575,12 @@
     "unitPrice": 106.45,
     "amount": 2129,
     "date": "2026-11-25 15:29:57",
-    "status": "Rezerve",
-    "createdAt": 1795609797000
+    "status": "Tamamlandı",
+    "createdAt": 1795609797000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3931_Duruşehir Eczanesi",
@@ -517,7 +623,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.434Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3929_Akalın Eczanesi",
@@ -534,7 +640,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3931_Akalın Eczanesi",
@@ -616,7 +722,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3561_Sahil Eczanesi",
@@ -633,7 +739,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3563_Sahil Eczanesi",
@@ -650,7 +756,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3561_Güney Eczanesi",
@@ -667,7 +773,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.443Z"
   },
   {
     "key": "3561_Çatalçam Eczanesi",
@@ -684,7 +790,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3563_Çatalçam Eczanesi",
@@ -701,7 +807,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3565_Çatalçam Eczanesi",
@@ -718,7 +824,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3882_Hülya Eczanesi",
@@ -735,7 +841,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3896_Terme Eczanesi",
@@ -752,7 +858,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3898_Terme Eczanesi",
@@ -769,7 +875,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3898_Kavak Eczanesi",
@@ -786,7 +892,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3898_Simge Eczanesi",
@@ -803,7 +909,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3898_Sevgi Eczanesi",
@@ -820,7 +926,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3898_Hülya Eczanesi",
@@ -837,24 +943,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
-  },
-  {
-    "key": "3905_Akalın Eczanesi",
-    "teklifId": "3905",
-    "buyer": "Akalın Eczanesi",
-    "seller": "Benek Eczanesi",
-    "productName": "BETASERC 24 MG 60 T...",
-    "quantity": 70,
-    "unitPrice": 134.75,
-    "amount": 9432.5,
-    "date": "2026-11-23 16:21:16",
-    "status": "Tamamlandı",
-    "createdAt": 1795440076000,
-    "durum": "Tamamlandı",
-    "autoApproved": true,
-    "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3905_Sevgi Eczanesi",
@@ -866,8 +955,12 @@
     "unitPrice": 134.75,
     "amount": 2695,
     "date": "2026-11-23 16:09:11",
-    "status": "Rezerve",
-    "createdAt": 1795439351000
+    "status": "Tamamlandı",
+    "createdAt": 1795439351000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3887_Çatalçam Eczanesi",
@@ -884,7 +977,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3891_Çatalçam Eczanesi",
@@ -901,7 +994,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3891_Kavak Eczanesi",
@@ -918,7 +1011,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3891_Hülya Eczanesi",
@@ -935,7 +1028,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3903_Kavak Eczanesi",
@@ -978,7 +1071,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3686_Hasköy Malkoç Eczanesi",
@@ -995,24 +1088,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
-  },
-  {
-    "key": "3899_Terme Gümüş Eczanesi",
-    "teklifId": "3899",
-    "buyer": "Terme Gümüş Eczanesi",
-    "seller": "Çatalçam Eczanesi",
-    "productName": "BETASERC 24 MG 60 T...",
-    "quantity": 10,
-    "unitPrice": 0,
-    "amount": 0,
-    "date": "2026-11-23 14:05:48",
-    "status": "Tamamlandı",
-    "createdAt": 1795431948000,
-    "durum": "Tamamlandı",
-    "autoApproved": true,
-    "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3899_Dokuz Eylül Eczanesi",
@@ -1029,7 +1105,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3901_Erturan Eczanesi",
@@ -1059,7 +1135,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3899_Hülya Eczanesi",
@@ -1076,7 +1152,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3901_Dereköy Muşta",
@@ -1106,7 +1182,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3901_Yeni Yaşam Eczanesi",
@@ -1149,7 +1225,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3873_Çatalçam Eczanesi",
@@ -1166,7 +1242,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3873_Hülya Eczanesi",
@@ -1183,7 +1259,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3873_Kavak Eczanesi",
@@ -1200,7 +1276,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3874_Terme Gümüş Eczanesi",
@@ -1217,7 +1293,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3874_Çatalçam Eczanesi",
@@ -1234,7 +1310,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3874_Hülya Eczanesi",
@@ -1251,7 +1327,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3874_Duruşehir Eczanesi",
@@ -1268,7 +1344,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3682_Çatalçam Eczanesi",
@@ -1285,7 +1361,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3683_Çatalçam Eczanesi",
@@ -1302,7 +1378,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3890_Güney Eczanesi",
@@ -1358,7 +1434,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3237_Araştırma Eczanesi",
@@ -1375,7 +1451,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3815_Ağabali Eczanesi",
@@ -1392,7 +1468,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3878_Güney Eczanesi",
@@ -1409,7 +1485,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3871_Çatalçam Eczanesi",
@@ -1426,7 +1502,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3878_Hülya Eczanesi",
@@ -1443,7 +1519,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3877_Çatalçam Eczanesi",
@@ -1460,7 +1536,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3877_Ağabali Eczanesi",
@@ -1477,7 +1553,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3877_Kavak Eczanesi",
@@ -1494,7 +1570,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3877_Akalın Eczanesi",
@@ -1511,7 +1587,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3871_Hülya Eczanesi",
@@ -1528,7 +1604,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3867_Çatalçam Eczanesi",
@@ -1545,7 +1621,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3867_Benek Eczanesi",
@@ -1562,7 +1638,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3867_Erturan Eczanesi",
@@ -1579,7 +1655,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3867_Güney Eczanesi",
@@ -1596,7 +1672,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3867_Vural Eczanesi/Tekkeköy",
@@ -1613,7 +1689,7 @@
     "durum": "Tamamlandı",
     "autoApproved": true,
     "approvalType": "Sistem Tarafından Onaylandı",
-    "approvedAt": "2026-11-28T11:21:14.436Z"
+    "approvedAt": "2026-11-30T08:14:22.444Z"
   },
   {
     "key": "3876_Terme Eczanesi",
@@ -1936,21 +2012,8 @@
     "unitPrice": 81.98,
     "amount": 81.98,
     "date": "2026-11-27 17:46:27",
-    "status": "Rezerve",
-    "createdAt": 1795790787000
-  },
-  {
-    "key": "3946_Cankor Eczanesi",
-    "teklifId": "3946",
-    "buyer": "Cankor Eczanesi",
-    "seller": "Akalın Eczanesi",
-    "productName": "VILDABET MET 50/100...",
-    "quantity": 5,
-    "unitPrice": 218.05,
-    "amount": 1090.25,
-    "date": "2026-11-27 15:14:01",
     "status": "Gönderildi",
-    "createdAt": 1795781641000
+    "createdAt": 1795790787000
   },
   {
     "key": "3949_Akalın Eczanesi",
@@ -1975,8 +2038,12 @@
     "unitPrice": 81.98,
     "amount": 6148.5,
     "date": "2026-11-27 12:33:19",
-    "status": "Rezerve",
-    "createdAt": 1795771999000
+    "status": "Tamamlandı",
+    "createdAt": 1795771999000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-30T09:33:23.061Z"
   },
   {
     "key": "3950_Akalın Eczanesi",
@@ -2001,8 +2068,12 @@
     "unitPrice": 81.98,
     "amount": 6148.5,
     "date": "2026-11-27 12:20:49",
-    "status": "Rezerve",
-    "createdAt": 1795771249000
+    "status": "Tamamlandı",
+    "createdAt": 1795771249000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-30T09:21:22.951Z"
   },
   {
     "key": "3955_Hülya Eczanesi",
@@ -2014,8 +2085,12 @@
     "unitPrice": 81.98,
     "amount": 4099,
     "date": "2026-11-27 12:16:03",
-    "status": "Rezerve",
-    "createdAt": 1795770963000
+    "status": "Tamamlandı",
+    "createdAt": 1795770963000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-30T09:16:22.905Z"
   },
   {
     "key": "3954_Terme Gümüş Eczanesi",
@@ -2027,8 +2102,12 @@
     "unitPrice": 81.98,
     "amount": 4099,
     "date": "2026-11-27 12:13:24",
-    "status": "Rezerve",
-    "createdAt": 1795770804000
+    "status": "Tamamlandı",
+    "createdAt": 1795770804000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-30T09:14:22.901Z"
   },
   {
     "key": "3952_Malkoçoğlu Eczanesi",
@@ -2040,8 +2119,12 @@
     "unitPrice": 81.98,
     "amount": 4099,
     "date": "2026-11-27 12:13:19",
-    "status": "Rezerve",
-    "createdAt": 1795770799000
+    "status": "Tamamlandı",
+    "createdAt": 1795770799000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-30T09:13:22.887Z"
   },
   {
     "key": "3958_Ağabali Eczanesi",
@@ -2053,8 +2136,12 @@
     "unitPrice": 81.98,
     "amount": 2459.4,
     "date": "2026-11-27 12:12:44",
-    "status": "Rezerve",
-    "createdAt": 1795770764000
+    "status": "Tamamlandı",
+    "createdAt": 1795770764000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-30T09:13:22.888Z"
   },
   {
     "key": "3946_Hülya Eczanesi",
@@ -2066,8 +2153,12 @@
     "unitPrice": 218.05,
     "amount": 1090.25,
     "date": "2026-11-27 11:57:58",
-    "status": "Gönderildi",
-    "createdAt": 1795769878000
+    "status": "Tamamlandı",
+    "createdAt": 1795769878000,
+    "durum": "Tamamlandı",
+    "autoApproved": true,
+    "approvalType": "Sistem Tarafından Onaylandı",
+    "approvedAt": "2026-11-30T08:58:22.781Z"
   },
   {
     "key": "3949_Sevgi Eczanesi",
@@ -2096,6 +2187,150 @@
     "createdAt": 1795768559000
   },
   {
+    "key": "3965_Terme Gümüş Eczanesi",
+    "teklifId": "3965",
+    "buyer": "Terme Gümüş Eczanesi",
+    "seller": "Malkoçoğlu Eczanesi",
+    "productName": "PROTONEX 40 MG 28 T...",
+    "quantity": 15,
+    "unitPrice": 90.7,
+    "amount": 1360.5,
+    "date": "2026-11-30 11:07:21",
+    "status": "Rezerve",
+    "createdAt": 1796026041000
+  },
+  {
+    "key": "3215_Akalın Eczanesi",
+    "teklifId": "3215",
+    "buyer": "Akalın Eczanesi",
+    "seller": "Vural Eczanesi/Tekkeköy",
+    "productName": "AUGMENTIN-BID 400 M...",
+    "quantity": 10,
+    "unitPrice": 0,
+    "amount": 0,
+    "date": "2026-11-30 10:37:37",
+    "status": "Gönderildi",
+    "createdAt": 1796024257000
+  },
+  {
+    "key": "3964_Malkoçoğlu Eczanesi",
+    "teklifId": "3964",
+    "buyer": "Malkoçoğlu Eczanesi",
+    "seller": "Çatalçam Eczanesi",
+    "productName": "GYREX 25 MG 30 FTB.",
+    "quantity": 10,
+    "unitPrice": 122.77,
+    "amount": 1227.7,
+    "date": "2026-11-30 10:25:25",
+    "status": "Rezerve",
+    "createdAt": 1796023525000
+  },
+  {
+    "key": "3960_Malkoçoğlu Eczanesi",
+    "teklifId": "3960",
+    "buyer": "Malkoçoğlu Eczanesi",
+    "seller": "Hasköy Malkoç Eczanesi",
+    "productName": "RAZINA 500 MG 60 TB",
+    "quantity": 1,
+    "unitPrice": 328.32,
+    "amount": 328.32,
+    "date": "2026-11-30 10:24:58",
+    "status": "Rezerve",
+    "createdAt": 1796023498000
+  },
+  {
+    "key": "3962_Malkoçoğlu Eczanesi",
+    "teklifId": "3962",
+    "buyer": "Malkoçoğlu Eczanesi",
+    "seller": "Hasköy Malkoç Eczanesi",
+    "productName": "GRIPIN 100 LU (NECI...",
+    "quantity": 1,
+    "unitPrice": 137.94,
+    "amount": 137.94,
+    "date": "2026-11-30 10:24:51",
+    "status": "Rezerve",
+    "createdAt": 1796023491000
+  },
+  {
+    "key": "3963_Dokuz Eylül Eczanesi",
+    "teklifId": "3963",
+    "buyer": "Dokuz Eylül Eczanesi",
+    "seller": "Çatalçam Eczanesi",
+    "productName": "DROPOLEV 150 ML SUR...",
+    "quantity": 10,
+    "unitPrice": 60.68,
+    "amount": 606.8,
+    "date": "2026-11-30 09:39:51",
+    "status": "Rezerve",
+    "createdAt": 1796020791000
+  },
+  {
+    "key": "3832_Akalın Eczanesi",
+    "teklifId": "3832",
+    "buyer": "Akalın Eczanesi",
+    "seller": "Çatalçam Eczanesi",
+    "productName": "CIPRO 500 MG 14 TB",
+    "quantity": 20,
+    "unitPrice": 86.24,
+    "amount": 1724.8,
+    "date": "2026-11-29 16:30:15",
+    "status": "Rezerve",
+    "createdAt": 1795959015000
+  },
+  {
+    "key": "3964_Akalın Eczanesi",
+    "teklifId": "3964",
+    "buyer": "Akalın Eczanesi",
+    "seller": "Çatalçam Eczanesi",
+    "productName": "GYREX 25 MG 30 FTB.",
+    "quantity": 10,
+    "unitPrice": 122.77,
+    "amount": 1227.7,
+    "date": "2026-11-29 16:29:36",
+    "status": "Rezerve",
+    "createdAt": 1795958976000
+  },
+  {
+    "key": "3961_Sevgi Eczanesi",
+    "teklifId": "3961",
+    "buyer": "Sevgi Eczanesi",
+    "seller": "Akalın Eczanesi",
+    "productName": "ALVASTIN 10 MG 90 T...",
+    "quantity": 5,
+    "unitPrice": 174.66,
+    "amount": 873.3,
+    "date": "2026-11-29 16:07:52",
+    "status": "Gönderildi",
+    "createdAt": 1795957672000
+  },
+  {
+    "key": "2995_Akalın Eczanesi",
+    "teklifId": "2995",
+    "buyer": "Akalın Eczanesi",
+    "seller": "Çatalçam Eczanesi",
+    "productName": "Betablok SDK 100 mg...",
+    "quantity": 10,
+    "unitPrice": 0,
+    "amount": 0,
+    "date": "2026-11-28 21:34:39",
+    "status": "Rezerve",
+    "createdAt": 1795890879000
+  },
+  {
+    "key": "ship_3910_Güney Eczanesi",
+    "teklifId": "3910",
+    "buyer": "Güney Eczanesi",
+    "seller": "Soğuksu Eczanesi",
+    "productName": "DUPHASTON 10 MG 20 ...",
+    "quantity": 15,
+    "unitPrice": 335.44,
+    "amount": 5031.6,
+    "date": "2026-11-28",
+    "status": "Gönderildi",
+    "durum": "Gönderildi",
+    "createdAt": 1796026418251
+  },
+  {
     "key": "ship_3943_Çatalçam Eczanesi",
     "teklifId": "3943",
     "buyer": "Çatalçam Eczanesi",
@@ -2107,7 +2342,7 @@
     "date": "2026-11-27",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3943_Malkoçoğlu Eczanesi",
@@ -2121,7 +2356,7 @@
     "date": "2026-11-27",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Malkoçoğlu Eczanesi",
@@ -2135,7 +2370,7 @@
     "date": "2026-11-27",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Annelerparkı eczanesi",
@@ -2149,7 +2384,7 @@
     "date": "2026-11-27",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3943_Annelerparkı eczanesi",
@@ -2163,7 +2398,7 @@
     "date": "2026-11-27",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Ağabali Eczanesi",
@@ -2177,7 +2412,7 @@
     "date": "2026-11-27",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Hülya Eczanesi",
@@ -2191,7 +2426,7 @@
     "date": "2026-11-27",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Cankor Eczanesi",
@@ -2205,7 +2440,7 @@
     "date": "2026-11-27",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Dereköy Muşta",
@@ -2219,7 +2454,7 @@
     "date": "2026-11-27",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3943_Dereköy Muşta",
@@ -2233,7 +2468,7 @@
     "date": "2026-11-27",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Vural Eczanesi/Tekkeköy",
@@ -2247,7 +2482,7 @@
     "date": "2026-11-27",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Güney Eczanesi",
@@ -2261,7 +2496,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3943_Akalın Eczanesi",
@@ -2275,7 +2510,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3944_Akalın Eczanesi",
@@ -2289,7 +2524,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3944_Erturan Eczanesi",
@@ -2303,7 +2538,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3943_Erturan Eczanesi",
@@ -2317,7 +2552,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Erturan Eczanesi",
@@ -2331,7 +2566,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3943_Kavak Eczanesi",
@@ -2345,7 +2580,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3944_Kavak Eczanesi",
@@ -2359,7 +2594,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Kavak Eczanesi",
@@ -2373,7 +2608,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3943_Sevgi Eczanesi",
@@ -2387,7 +2622,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3944_Sevgi Eczanesi",
@@ -2401,7 +2636,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Araştırma Eczanesi",
@@ -2415,7 +2650,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3944_Dokuz Eylül Eczanesi",
@@ -2429,7 +2664,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Dokuz Eylül Eczanesi",
@@ -2443,7 +2678,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Yeni Yaşam Eczanesi",
@@ -2457,7 +2692,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3943_Yeni Yaşam Eczanesi",
@@ -2471,7 +2706,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3944_Yeni Yaşam Eczanesi",
@@ -2485,7 +2720,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Hasköy Malkoç Eczanesi",
@@ -2499,7 +2734,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3943_Sahil Eczanesi",
@@ -2513,7 +2748,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3944_Sahil Eczanesi",
@@ -2527,7 +2762,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3943_Terme Gümüş Eczanesi",
@@ -2541,7 +2776,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3945_Sahil Eczanesi",
@@ -2555,7 +2790,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3944_Terme Gümüş Eczanesi",
@@ -2569,7 +2804,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3944_Hülya Eczanesi",
@@ -2583,7 +2818,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3943_Hülya Eczanesi",
@@ -2597,7 +2832,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3943_Hasköy Malkoç Eczanesi",
@@ -2611,7 +2846,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3944_Hasköy Malkoç Eczanesi",
@@ -2625,7 +2860,7 @@
     "date": "2026-11-26",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3924_Sevgi Eczanesi",
@@ -2637,9 +2872,9 @@
     "unitPrice": 174.6,
     "amount": 873,
     "date": "2026-11-25",
-    "status": "Rezerve",
-    "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "status": "Gönderildi",
+    "durum": "Gönderildi",
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3910_Terme Gümüş Eczanesi",
@@ -2651,23 +2886,9 @@
     "unitPrice": 335.44,
     "amount": 3354.4,
     "date": "2026-11-23",
-    "status": "Rezerve",
-    "durum": "Rezerve",
-    "createdAt": 1795863278377
-  },
-  {
-    "key": "ship_3910_Güney Eczanesi",
-    "teklifId": "3910",
-    "buyer": "Güney Eczanesi",
-    "seller": "Soğuksu Eczanesi",
-    "productName": "DUPHASTON 10 MG 20 ...",
-    "quantity": 10,
-    "unitPrice": 335.44,
-    "amount": 3354.4,
-    "date": "2026-11-23",
-    "status": "Rezerve",
-    "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "status": "Gönderildi",
+    "durum": "Gönderildi",
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3910_Malkoçoğlu Eczanesi",
@@ -2681,7 +2902,7 @@
     "date": "2026-11-23",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3910_Çatalçam Eczanesi",
@@ -2693,9 +2914,9 @@
     "unitPrice": 335.44,
     "amount": 3354.4,
     "date": "2026-11-23",
-    "status": "Rezerve",
-    "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "status": "Gönderildi",
+    "durum": "Gönderildi",
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3910_Hasköy Malkoç Eczanesi",
@@ -2709,7 +2930,7 @@
     "date": "2026-11-23",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3910_Akalın Eczanesi",
@@ -2721,9 +2942,9 @@
     "unitPrice": 335.44,
     "amount": 10063.2,
     "date": "2026-11-23",
-    "status": "Rezerve",
-    "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "status": "Gönderildi",
+    "durum": "Gönderildi",
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3909_Dokuz Eylül Eczanesi",
@@ -2735,9 +2956,9 @@
     "unitPrice": 174.6,
     "amount": 1746,
     "date": "2026-11-23",
-    "status": "Rezerve",
-    "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "status": "Gönderildi",
+    "durum": "Gönderildi",
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3909_Akalın Eczanesi",
@@ -2749,9 +2970,9 @@
     "unitPrice": 174.6,
     "amount": 6111,
     "date": "2026-11-23",
-    "status": "Rezerve",
-    "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "status": "Gönderildi",
+    "durum": "Gönderildi",
+    "createdAt": 1796026418251
   },
   {
     "key": "ship_3900_Sevgi Eczanesi",
@@ -2763,23 +2984,9 @@
     "unitPrice": 174.6,
     "amount": 1746,
     "date": "2026-11-23",
-    "status": "Rezerve",
-    "durum": "Rezerve",
-    "createdAt": 1795863278377
-  },
-  {
-    "key": "ship_3900_Çatalçam Eczanesi",
-    "teklifId": "3900",
-    "buyer": "Çatalçam Eczanesi",
-    "seller": "Soğuksu Eczanesi",
-    "productName": "BETASERC 24 MG 100 ...",
-    "quantity": 10,
-    "unitPrice": 174.6,
-    "amount": 1746,
-    "date": "2026-11-23",
-    "status": "Rezerve",
-    "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "status": "Gönderildi",
+    "durum": "Gönderildi",
+    "createdAt": 1796026418251
   },
   {
     "key": "pur_alim_1_Soğuksu Eczanesi",
@@ -2791,9 +2998,9 @@
     "unitPrice": 81.98,
     "amount": 1639.6,
     "date": "2026-11-27",
-    "status": "Rezerve",
-    "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "status": "Gönderildi",
+    "durum": "Gönderildi",
+    "createdAt": 1796026418252
   },
   {
     "key": "pur_alim_10_Soğuksu Eczanesi",
@@ -2807,6 +3014,6 @@
     "date": "2026-11-23",
     "status": "Rezerve",
     "durum": "Rezerve",
-    "createdAt": 1795863278377
+    "createdAt": 1796026418252
   }
 ]

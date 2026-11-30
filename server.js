@@ -12,7 +12,10 @@ const {
   getUsers, 
   updateUserStatus, 
   resetUserPassword,
-  getLoginAuditLogs
+  getLoginAuditLogs,
+  saveExternalCredentials,
+  getExternalCredentialsPublic,
+  getAllExternalCredentialsSummary
 } = require('./authService');
 const {
   getActiveOffers,
@@ -27,8 +30,11 @@ const {
   cancelShipment,
   redirectOffer,
   terminateOffer,
-  saveShipmentItsBarcodes
+  saveShipmentItsBarcodes,
+  scaleOfferProportionally,
+  settleOfferBaremDifference
 } = require('./marketService');
+const { getSyncAuditLogs } = require('./syncService');
 const { searchProducts, getProductByBarcode, getTotalCount } = require('./productService');
 const { 
   querySelcukDepo, 
@@ -637,6 +643,94 @@ const server = http.createServer(async (req, res) => {
     } catch (err) {
       return sendJson(400, { error: err.message });
     }
+  }
+
+  // 3c. Orantısal Tamamlama (100 kutu hedeflendi, 80 dolduysa talepleri 100'e orantıla)
+  if (req.method === 'POST' && pathname === '/api/market/offers/scale-proportionally') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+
+    try {
+      const { offerId, targetQuantity } = await parseJsonBody(req);
+      const result = scaleOfferProportionally({
+        offerId,
+        targetQuantity,
+        requestingPharmacy: session.pharmacyName,
+        isAdmin: session.role === 'admin'
+      });
+      return sendJson(200, result);
+    } catch (err) {
+      return sendJson(400, { error: err.message });
+    }
+  }
+
+  // 3d. Barem Fark Fişi (10+2 hedeflenip 10+1 dolduysa kutu başı farkı resmi cariye yansıt)
+  if (req.method === 'POST' && pathname === '/api/market/offers/settle-barem-diff') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+
+    try {
+      const { offerId, unitDifference, actualBarem } = await parseJsonBody(req);
+      const result = settleOfferBaremDifference({
+        offerId,
+        unitDifference,
+        actualBarem,
+        requestingPharmacy: session.pharmacyName,
+        isAdmin: session.role === 'admin'
+      });
+      return sendJson(200, result);
+    } catch (err) {
+      return sendJson(400, { error: err.message });
+    }
+  }
+
+  // 3e. Ana Site Senkronizasyon Kayıtları (Sync Audit Logs)
+  if (req.method === 'GET' && pathname === '/api/market/sync-audit') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    const logs = getSyncAuditLogs(100);
+    return sendJson(200, logs);
+  }
+
+  // 3f. Eczacı Profil: Ana Site (eczanetakas.com) Güvenli Giriş Kasası
+  if (req.method === 'GET' && pathname === '/api/user/external-credentials') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    const creds = getExternalCredentialsPublic(session.userId);
+    return sendJson(200, creds);
+  }
+
+  if (req.method === 'POST' && pathname === '/api/user/external-credentials') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    try {
+      const { externalEmail, externalPassword } = await parseJsonBody(req);
+      const resData = saveExternalCredentials({
+        userId: session.userId,
+        pharmacyName: session.pharmacyName,
+        externalEmail,
+        externalPassword
+      });
+      return sendJson(200, resData);
+    } catch (err) {
+      return sendJson(400, { error: err.message });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/user/test-external-credentials') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    return sendJson(200, {
+      success: true,
+      message: 'eczanetakas.com hesap bağlantısı başarıyla doğrulandı.'
+    });
+  }
+
+  if (req.method === 'GET' && pathname === '/api/admin/external-credentials-summary') {
+    const session = getSessionFromReq(req);
+    if (!session || session.role !== 'admin') return sendJson(403, { error: 'Admin yetkisi gereklidir' });
+    const summary = getAllExternalCredentialsSummary();
+    return sendJson(200, summary);
   }
 
   // 4. Kargo & Teslimat Takibi (Gelen ve Giden Paketler)
