@@ -5452,15 +5452,7 @@ window.copyItsNotepadToClipboard = function() {
     alert('Kopyalanacak karekod bulunamadı.');
     return;
   }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => {
-      alert('Tüm ITS karekodları panoya kopyalandı! Eczane programınıza veya ITS portalına doğrudan yapıştırabilirsiniz.');
-    }).catch(() => {
-      prompt('Lütfen aşağıdaki karekod metnini kopyalayın:', text);
-    });
-  } else {
-    prompt('Lütfen aşağıdaki karekod metnini kopyalayın:', text);
-  }
+  window.safeCopyText(text, 'Tüm ITS karekodları panoya kopyalandı! Eczane programınıza veya ITS portalına doğrudan yapıştırabilirsiniz.');
 };
 
 window.clearItsNotepad = function() {
@@ -5671,15 +5663,7 @@ function renderAuditTable(list) {
 
 window.copyPharmacyPassword = function(pharmacyName, pin) {
   const msg = `Merhaba ${pharmacyName},\nEczane Takas Test Portalı size özel şifreniz: ${pin}\n\nGiriş Adresi: https://eczane-takas-test.onrender.com\n(Listeden eczanenizi seçip bu şifre ile giriş yapabilirsiniz)`;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(msg).then(() => {
-      alert(`✅ ${pharmacyName} için hazır WhatsApp bilgilendirme mesajı panoya kopyalandı!\nDoğrudan WhatsApp'a yapıştırıp gönderebilirsiniz.`);
-    }).catch(() => {
-      prompt('Mesajı kopyalayın:', msg);
-    });
-  } else {
-    prompt('Mesajı kopyalayın:', msg);
-  }
+  window.safeCopyText(msg, `✅ ${pharmacyName} için hazır WhatsApp bilgilendirme mesajı panoya kopyalandı!\nDoğrudan WhatsApp'a yapıştırıp gönderebilirsiniz.`);
 };
 
 window.filterAuditTable = function() {
@@ -6115,6 +6099,40 @@ window.fetchProductIntelligenceForOffer = async function(productName, prefix = '
   } catch (e) {}
 };
 
+// iOS Safari & Tüm Tarayıcılar İçin %100 Garantili Panoya Kopyalama Yardımcısı
+window.safeCopyText = function(text, successAlertMsg) {
+  const fallbackCopy = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.fontSize = '16px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) {
+        if (successAlertMsg) alert(successAlertMsg);
+        return;
+      }
+    } catch (e) {}
+    prompt('Metni kopyalayın:', text);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      if (successAlertMsg) alert(successAlertMsg);
+    }).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+};
+
 // --- WHATSAPP GRUP DUYURU KARTI ---
 window.shareOfferOnWhatsApp = function(offerId) {
   const all = [...(currentMarketOffers || []), ...(myOffersCache || [])];
@@ -6138,13 +6156,7 @@ window.shareOfferOnWhatsApp = function(offerId) {
     `📅 *Kaynak/Miad:* ${miadInfo}\n` +
     `👉 Katılmak için portal linki: ${window.location.origin}`;
 
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => {
-      alert('✅ Şık WhatsApp grup duyuru mesajı panoya kopyalandı!\nWhatsApp grubuna doğrudan yapıştırıp gönderebilirsiniz.');
-    }).catch(() => prompt('WhatsApp mesajını kopyalayın:', text));
-  } else {
-    prompt('WhatsApp mesajını kopyalayın:', text);
-  }
+  window.safeCopyText(text, '✅ Şık WhatsApp grup duyuru mesajı panoya kopyalandı!\nWhatsApp grubuna doğrudan yapıştırıp gönderebilirsiniz.');
 };
 
 // --- MADDE 11: PERSONEL / KARGO MODU (BAKİYE GİZLİ MOD) ---
