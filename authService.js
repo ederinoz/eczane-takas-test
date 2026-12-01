@@ -123,6 +123,14 @@ function validateSession(token) {
     if (Date.now() - payload.createdAt > 7 * 24 * 60 * 60 * 1000) {
       return null;
     }
+    // Askıya alınan veya silinen hesapların oturumu anında düşer
+    if (payload.role !== 'admin') {
+      const users = getUsers();
+      const liveUser = users.find(u => u.id === payload.userId);
+      if (!liveUser || liveUser.status !== 'APPROVED') {
+        return null;
+      }
+    }
     return payload;
   } catch (e) {
     return null;
@@ -252,26 +260,19 @@ function updateUserStatus(userId, newStatus) {
   }
 
   saveUsers(users);
-
-  // Eğer erişimi kesildiyse aktif oturumunu sonlandır
-  if (newStatus === 'SUSPENDED' || newStatus === 'REJECTED') {
-    for (const [token, session] of activeSessions.entries()) {
-      if (session.userId === userId) {
-        activeSessions.delete(token);
-      }
-    }
-  }
-
   return { success: true, user };
 }
 
-// 4. Admin: Şifre Sıfırla
+// 4. Şifre Sıfırla / Değiştir (Kullanıcı veya Admin)
 function resetUserPassword(userId, newPassword) {
   const users = getUsers();
   const user = users.find(u => u.id === userId);
   if (!user) throw new Error('Kullanıcı bulunamadı');
 
   user.passwordHash = hashPassword(newPassword);
+  if (user.role !== 'admin') {
+    user.testPin = newPassword;
+  }
   saveUsers(users);
   return { success: true };
 }

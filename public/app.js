@@ -54,8 +54,10 @@ function showAuthOverlay() {
   document.getElementById('adminView').style.display = 'none';
   document.getElementById('pharmacyPortalView').style.display = 'none';
   document.getElementById('userProfilePill').style.display = 'none';
-  const headerBtn = document.getElementById('btnHeaderNewOffer');
-  if (headerBtn) headerBtn.style.display = 'none';
+  const staffBtn = document.getElementById('btnStaffModeToggle');
+  if (staffBtn) staffBtn.style.display = 'none';
+  const bellBtn = document.getElementById('btnWatchlistBell');
+  if (bellBtn) bellBtn.style.display = 'none';
   loadPharmacyOptionsForRegister();
   loadTestUsersQuickSelect();
 }
@@ -67,8 +69,8 @@ function setupAuthenticatedView(user) {
   const userProfilePill = document.getElementById('userProfilePill');
   if (userProfilePill) userProfilePill.style.display = 'flex';
 
-  const headerBtn = document.getElementById('btnHeaderNewOffer');
-  if (headerBtn) headerBtn.style.display = 'inline-flex';
+  const staffBtn = document.getElementById('btnStaffModeToggle');
+  if (staffBtn) staffBtn.style.display = 'inline-flex';
 
   const userRoleBadge = document.getElementById('userRoleBadge');
   if (userRoleBadge) {
@@ -710,154 +712,9 @@ window.closeNoteModal = function() {
   if (modal) modal.classList.remove('active');
 };
 
-// ==================== TEKLİFE KATIL (ALIM YAP) MODAL ====================
-window.openJoinOfferModal = function(offerId) {
-  const offer = currentMarketOffers.find(o => String(o.id) === String(offerId));
-  if (!offer) return;
-  selectedOfferForJoin = offer;
+// ==================== YENİ TEKLİF FORMU (ECZANE & ADMİN SOL MENÜ) ====================
 
-  document.getElementById('joinOfferId').value = offer.id;
-  document.getElementById('joinProdTitle').innerText = offer.product;
-  document.getElementById('joinSellerName').innerText = offer.creatorPharmacy;
-  document.getElementById('joinStockCount').innerText = offer.kalan;
-  document.getElementById('joinUnitPrice').innerText = formatCurrency(offer.salePrice);
-  
-  const qtyInput = document.getElementById('joinQtyInput');
-  qtyInput.value = 1;
-  qtyInput.max = offer.kalan;
-  document.getElementById('joinTotalAmountCalc').innerText = formatCurrency(offer.salePrice);
-  document.getElementById('joinErrorMsg').style.display = 'none';
-
-  document.getElementById('joinOfferModal').classList.add('active');
-};
-
-document.getElementById('joinQtyInput').addEventListener('input', (e) => {
-  if (!selectedOfferForJoin) return;
-  const qty = parseInt(e.target.value, 10) || 0;
-  const total = qty * selectedOfferForJoin.salePrice;
-  document.getElementById('joinTotalAmountCalc').innerText = formatCurrency(total);
-});
-
-document.getElementById('joinModalClose').addEventListener('click', () => {
-  document.getElementById('joinOfferModal').classList.remove('active');
-});
-
-document.getElementById('formJoinOffer').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const offerId = document.getElementById('joinOfferId').value;
-  const quantity = parseInt(document.getElementById('joinQtyInput').value, 10);
-  const errEl = document.getElementById('joinErrorMsg');
-
-  try {
-    const res = await fetch('/api/market/offers/join', {
-      method: 'POST',
-      headers: authHeaders(),
-      body: JSON.stringify({ offerId, quantity })
-    });
-    const result = await res.json();
-    if (!res.ok) throw new Error(result.error || 'İşlem başarısız');
-
-    alert(`🎉 Harika! ${result.message}\nTeslimat kargonuz satıcı eczaneye bildirildi.`);
-    document.getElementById('joinOfferModal').classList.remove('active');
-    
-    // Verileri güncelle
-    fetchPharmacyDashboard();
-  } catch (err) {
-    errEl.innerText = err.message;
-    errEl.style.display = 'block';
-  }
-});
-
-// ==================== YENİ TEKLİF FORMU (ECZANE & ADMİN & MODAL) ====================
-
-// 1. Universal Modal Açıcı
-window.openUniversalNewOfferModal = function() {
-  const form = document.getElementById('formUniversalNewOffer');
-  if (form) form.reset();
-  const msgEl = document.getElementById('uniNewOfferMsg');
-  if (msgEl) msgEl.style.display = 'none';
-  document.getElementById('modalUniversalNewOffer').classList.add('active');
-};
-
-const btnHeaderNewOffer = document.getElementById('btnHeaderNewOffer');
-if (btnHeaderNewOffer) {
-  btnHeaderNewOffer.addEventListener('click', openUniversalNewOfferModal);
-}
-
-const uniCloseBtn = document.getElementById('modalUniversalNewOfferClose');
-if (uniCloseBtn) {
-  uniCloseBtn.addEventListener('click', () => {
-    document.getElementById('modalUniversalNewOffer').classList.remove('active');
-  });
-}
-
-// 2. Universal Form Submit
-const formUniversalNewOffer = document.getElementById('formUniversalNewOffer');
-if (formUniversalNewOffer) {
-  formUniversalNewOffer.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const product = document.getElementById('uniOfferProduct').value.trim();
-    const quantity = parseInt(document.getElementById('uniOfferQuantity').value, 10);
-    const minAlim = parseInt(document.getElementById('uniOfferMinAlim')?.value, 10) || 1;
-    const expiry = document.getElementById('uniOfferExpiry').value;
-    const depoPrice = parseFloat(document.getElementById('uniOfferDepoPrice').value);
-    const salePrice = parseFloat(document.getElementById('uniOfferSalePrice').value);
-    const uniAna = parseInt(document.getElementById('uniOfferAlimSartiAna')?.value, 10) || 1;
-    const uniMf = parseInt(document.getElementById('uniOfferAlimSartiMf')?.value, 10) || 0;
-    const alimSarti = uniMf > 0 ? `${uniAna}+${uniMf}` : (uniAna > 1 ? `${uniAna}+0` : '');
-    const komisyonOrani = parseFloat(document.getElementById('uniOfferKomisyonOrani')?.value) || 0;
-    const hedef = parseInt(document.getElementById('uniOfferHedef')?.value, 10) || 0;
-    const hedefEczaneler = Array.from(document.querySelectorAll('.uni-pharmacy-checklist input:checked')).map(i => i.value);
-    const note = (document.getElementById('uniOfferNote')?.value || '').trim();
-    const discountRule = alimSarti ? `(${alimSarti})${komisyonOrani > 0 ? ' - %' + komisyonOrani + ' İsk.' : ''}` : (komisyonOrani > 0 ? `%${komisyonOrani} İskonto` : '');
-    const msgEl = document.getElementById('uniNewOfferMsg');
-
-    try {
-      const res = await fetch('/api/market/offers/create', {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify({ product, quantity, minAlim, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, hedef, hedefEczaneler, note })
-      });
-      const result = await res.json();
-      if (!res.ok) throw new Error(result.error || 'Teklif açılamadı');
-
-      msgEl.style.background = '#d1fae5';
-      msgEl.style.color = '#065f46';
-      msgEl.innerText = '✅ Teklifiniz başarıyla gruba açıldı ve Pazar Yeri listesine eklendi!';
-      msgEl.style.display = 'block';
-
-      formUniversalNewOffer.reset();
-      const uniCalcBox = document.getElementById('uniOfferCalcBox');
-      if (uniCalcBox) uniCalcBox.style.display = 'none';
-      const uniBadge = document.getElementById('uniOfferProductBadge');
-      if (uniBadge) uniBadge.style.display = 'none';
-      const ozelBox = document.getElementById('uniOfferOzelEczanelerBox');
-      if (ozelBox) ozelBox.style.display = 'none';
-      document.querySelectorAll('.uni-pharmacy-checklist input:checked').forEach(cb => cb.checked = false);
-
-      myOffersCache = null;
-      fetchMyOffers(true);
-      fetchMarketOffers();
-      fetchPharmacyDashboard();
-      setTimeout(() => {
-        document.getElementById('modalUniversalNewOffer').classList.remove('active');
-        msgEl.style.display = 'none';
-        const adminMarketTab = document.querySelector('#adminSidebarNav .nav-link-btn[data-tab="tab-market"]');
-        if (adminMarketTab && currentUser && currentUser.role === 'admin') adminMarketTab.click();
-        const phMarketTab = document.querySelector('.ph-nav-link[data-phtab="ph-tab-market"]');
-        if (phMarketTab && currentUser && currentUser.role !== 'admin') phMarketTab.click();
-      }, 1200);
-
-    } catch (err) {
-      msgEl.style.background = '#fee2e2';
-      msgEl.style.color = '#991b1b';
-      msgEl.innerText = 'Hata: ' + err.message;
-      msgEl.style.display = 'block';
-    }
-  });
-}
-
-// 3. Admin Sekmesindeki Form Submit
+// 1. Admin Sekmesindeki Form Submit
 const formAdminNewOffer = document.getElementById('formAdminNewOffer');
 if (formAdminNewOffer) {
   formAdminNewOffer.addEventListener('submit', async (e) => {
@@ -2041,9 +1898,9 @@ function renderAnalytics(data) {
         <td><strong>#${idx + 1}</strong></td>
         <td>${phNameHtml}</td>
         <td class="text-right text-muted">${formatCurrency(p.boughtAmount)}</td>
-        <td class="text-right">${p.boughtQuantity.toLocaleString('tr-TR')}</td>
+        <td class="text-right">${(p.boughtQuantity || 0).toLocaleString('tr-TR')}</td>
         <td class="text-right text-muted">${formatCurrency(p.soldAmount)}</td>
-        <td class="text-right">${p.soldQuantity.toLocaleString('tr-TR')}</td>
+        <td class="text-right">${(p.soldQuantity || 0).toLocaleString('tr-TR')}</td>
         <td class="text-right font-bold text-primary">${formatCurrency(p.totalTurnover)}</td>
         <td class="text-center">${p.transactionCount}</td>
       </tr>
@@ -2961,7 +2818,6 @@ async function loadPharmaciesForOffers() {
     // Checklist alanlarına eczaneleri doldur
     renderPharmacyChecklist('.admin-pharmacy-checklist', 'admin-ph-cb');
     renderPharmacyChecklist('.ph-pharmacy-checklist', 'ph-ph-cb');
-    renderPharmacyChecklist('.uni-pharmacy-checklist', 'uni-ph-cb');
   } catch (err) {
     console.error('Eczane listesi yüklenemedi:', err);
   }
@@ -3011,14 +2867,12 @@ function setupHedefToggle(selectId, boxId, selectAllBtnClass, clearAllBtnClass, 
 // Hedef Seçicileri Bağla
 setupHedefToggle('adminOfferHedef', 'adminOfferOzelEczanelerBox', '.btn-check-all-admin', '.btn-clear-all-admin', '.admin-pharmacy-checklist');
 setupHedefToggle('offerHedef', 'offerOzelEczanelerBox', '.btn-check-all-ph', '.btn-clear-all-ph', '.ph-pharmacy-checklist');
-setupHedefToggle('uniOfferHedef', 'uniOfferOzelEczanelerBox', '.btn-check-all-uni', '.btn-clear-all-uni', '.uni-pharmacy-checklist');
 
 // Eczane Listesini Çek
 loadPharmaciesForOffers();
 
 // Dinamik Fiyat Hesaplayıcılarını Başlat
 const calcOffer = setupDynamicPricingCalculator('offerDepoPrice', 'offerAlimSartiAna', 'offerAlimSartiMf', 'offerKomisyonOrani', 'offerSalePrice', 'offerCalcBox', 'offerCalcDetails');
-const calcUniOffer = setupDynamicPricingCalculator('uniOfferDepoPrice', 'uniOfferAlimSartiAna', 'uniOfferAlimSartiMf', 'uniOfferKomisyonOrani', 'uniOfferSalePrice', 'uniOfferCalcBox', 'uniOfferCalcDetails');
 const calcAdminOffer = setupDynamicPricingCalculator('adminOfferDepoPrice', 'adminOfferAlimSartiAna', 'adminOfferAlimSartiMf', 'adminOfferKomisyonOrani', 'adminOfferSalePrice', 'adminOfferCalcBox', 'adminOfferCalcDetails');
 
 // İlaç Arama Autocomplete'lerini Başlat (Canlı Depo ve Kampanya Sorgusuyla Birlikte)
@@ -3026,10 +2880,6 @@ setupProductAutocomplete('offerProduct', 'offerProductDropdown', 'offerProductBa
   if (calcOffer) calcOffer(); 
   queryLiveDepoForOffer(item, 'ph');
   if (typeof fetchProductIntelligenceForOffer === 'function') fetchProductIntelligenceForOffer(item.name, 'ph');
-});
-setupProductAutocomplete('uniOfferProduct', 'uniOfferProductDropdown', 'uniOfferProductBadge', 'uniOfferDepoPrice', (item) => { 
-  if (calcUniOffer) calcUniOffer(); 
-  queryLiveDepoForOffer(item, 'uni');
 });
 setupProductAutocomplete('adminOfferProduct', 'adminOfferProductDropdown', 'adminOfferProductBadge', 'adminOfferDepoPrice', (item) => { 
   if (calcAdminOffer) calcAdminOffer(); 
@@ -3210,6 +3060,45 @@ window.navigateToTab = function(key) {
     if (key === 'admin-logs' || key === 'log-kayitlari') fetchAdminLogs(1);
     if (key === 'my-balance' || key === 'bakiyem') fetchMyBalance();
   } else {
+    const sharedBiMap = {
+      'products': 'tab-products',
+      'savings': 'tab-savings',
+      'ai': 'tab-ai',
+      'leverage': 'tab-leverage',
+      'grup-finansmani': 'tab-leverage'
+    };
+    const adminViewEl = document.getElementById('adminView');
+    const phViewEl = document.getElementById('pharmacyPortalView');
+    const periodBarEl = document.getElementById('periodFilterBar');
+
+    if (sharedBiMap[key]) {
+      const targetId = sharedBiMap[key];
+      if (adminViewEl) adminViewEl.style.display = 'block';
+      if (phViewEl) phViewEl.style.display = 'none';
+      if (periodBarEl) periodBarEl.style.display = 'flex';
+
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) targetEl.classList.add('active');
+
+      const navBtn = document.querySelector(`.ph-sub-link[data-phtab="${targetId}"]`) ||
+                      document.querySelector(`.ph-nav-link[data-phtab="${targetId}"]`);
+      if (navBtn) navBtn.classList.add('active');
+
+      const anDrop = document.getElementById('phAnalyticsDropdown');
+      if (anDrop) anDrop.classList.add('open');
+      const anBtn = document.getElementById('btnPhAnalyticsToggle');
+      if (anBtn) anBtn.classList.add('active');
+
+      if (currentAnalyticsData) renderAnalytics(currentAnalyticsData);
+      fetchAnalytics(currentPeriod);
+      closeMobileSidebar();
+      return;
+    }
+
+    if (adminViewEl) adminViewEl.style.display = 'none';
+    if (phViewEl) phViewEl.style.display = 'block';
+    if (periodBarEl) periodBarEl.style.display = 'none';
+
     const phMap = {
       'dashboard': 'ph-tab-dashboard',
       'market': 'ph-tab-market',
@@ -3224,8 +3113,6 @@ window.navigateToTab = function(key) {
       'bakiyem': 'ph-tab-my-balance',
       'karne': 'ph-tab-karne',
       'analytics': 'ph-tab-karne',
-      'leverage': 'tab-leverage',
-      'grup-finansmani': 'tab-leverage',
       'group-balances': 'ph-tab-group-balances',
       'balances': 'ph-tab-group-balances',
       'profile': 'ph-tab-profile',

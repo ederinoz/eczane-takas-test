@@ -491,18 +491,18 @@ const server = http.createServer(async (req, res) => {
   // 1.0b. Açtığım Teklifler (Açılan, Rezerv, Gönderilen tam detaylı liste)
   if (req.method === 'GET' && (pathname === '/api/pharmacy/my-offers' || pathname === '/api/market/my-offers')) {
     const session = getSessionFromReq(req);
-    const myName = (session ? session.pharmacyName : '').toLowerCase().trim();
+    const myName = (session ? session.pharmacyName : '').replace(/\s*\(Admin\)\s*/i, '').toLowerCase().trim();
     const allOffers = getActiveOffers();
 
     let myOffers = [];
     if (session && session.role === 'admin') {
       myOffers = allOffers.filter(o => {
-        const cr = (o.creatorPharmacy || '').toLowerCase().trim();
+        const cr = (o.creatorPharmacy || '').replace(/\s*\(Admin\)\s*/i, '').toLowerCase().trim();
         return cr === myName || cr.includes('soğuksu') || cr.includes('soguksu') || !cr;
       });
     } else if (session && myName) {
       myOffers = allOffers.filter(o => {
-        const cr = (o.creatorPharmacy || '').toLowerCase().trim();
+        const cr = (o.creatorPharmacy || '').replace(/\s*\(Admin\)\s*/i, '').toLowerCase().trim();
         return cr === myName;
       });
     } else {
@@ -515,7 +515,7 @@ const server = http.createServer(async (req, res) => {
       try {
         const legacy = JSON.parse(fs.readFileSync(myOffersFile, 'utf-8'));
         legacy.forEach(lo => {
-          const lCr = (lo.creatorPharmacy || '').toLowerCase().trim();
+          const lCr = (lo.creatorPharmacy || '').replace(/\s*\(Admin\)\s*/i, '').toLowerCase().trim();
           const matches = session && session.role === 'admin' ? (lCr.includes('soğuksu') || lCr.includes('soguksu') || !lCr) : (lCr === myName);
           if (matches && !myOffers.some(mo => String(mo.id) === String(lo.id))) {
             myOffers.push(lo);
@@ -547,16 +547,17 @@ const server = http.createServer(async (req, res) => {
     return sendJson(200, { products: [], count: 0 });
   }
 
-  // 1.3. Miad Destekleri (Yaklaşan Miadlı Teklifler)
+  // 1.3. Miad Destekleri (Yaklaşan Miadlı Teklifler - Depodan Yeni Sevk olanlar hariç)
   if (req.method === 'GET' && pathname === '/api/market/miad-support') {
     const session = getSessionFromReq(req);
     const offers = getActiveOffers(session);
     const now = new Date();
     const miadOffers = offers.filter(o => {
-      if (!o.expiry) return false;
+      if (!o.expiry || o.expiry === 'DEPODAN_YENI' || o.sourceType === 'depo') return false;
       const exp = new Date(o.expiry);
+      if (isNaN(exp.getTime())) return false;
       const diffDays = (exp - now) / (1000 * 60 * 60 * 24);
-      return diffDays <= 240 || (o.discountRule && o.discountRule.includes('+'));
+      return diffDays > 0 && diffDays <= 240;
     });
     return sendJson(200, { offers: miadOffers, count: miadOffers.length });
   }
@@ -566,8 +567,8 @@ const server = http.createServer(async (req, res) => {
     const session = getSessionFromReq(req);
     const transactions = ensureHistoricalData();
     const phName = (session && session.role !== 'admin' && session.pharmacyName) 
-      ? session.pharmacyName.toLowerCase() 
-      : (parsedUrl.searchParams.get('pharmacy') || '').toLowerCase();
+      ? session.pharmacyName.replace(/\s*\(Admin\)\s*/i, '').trim().toLowerCase() 
+      : (parsedUrl.searchParams.get('pharmacy') || '').replace(/\s*\(Admin\)\s*/i, '').trim().toLowerCase();
     
     let filtered = transactions;
     if (phName) {
@@ -1144,19 +1145,19 @@ const server = http.createServer(async (req, res) => {
     const session = getSessionFromReq(req);
     if (!session) return sendJson(401, { error: 'Lütfen giriş yapınız' });
 
-    const pName = session.pharmacyName;
+    const pName = (session.pharmacyName || '').replace(/\s*\(Admin\)\s*/i, '').trim();
     const liveData = getLatestData();
     const transactions = ensureHistoricalData();
     const pharmacies = liveData.pharmacies && liveData.pharmacies.length > 0 ? liveData.pharmacies : realPharmacies;
     const analytics = generateComprehensiveAnalytics(pharmacies, transactions, realProductCatalog, 30);
 
     // SADECE GİRİŞ YAPAN ECZANENİN VERİSİNİ BUL
-    const myLiveBalance = (liveData.pharmacies || []).find(p => p.name.toLowerCase() === pName.toLowerCase()) || {
+    const myLiveBalance = (liveData.pharmacies || []).find(p => (p.name || '').toLowerCase() === pName.toLowerCase()) || {
       name: pName, officialBalance: 0, pendingReceivable: 0, pendingPayable: 0, liveBalance: 0,
       receivableDetails: [], payableDetails: []
     };
 
-    const myStats = (analytics.pharmaciesByTurnover || []).find(p => p.name.toLowerCase() === pName.toLowerCase()) || {
+    const myStats = (analytics.pharmaciesByTurnover || []).find(p => (p.name || '').toLowerCase() === pName.toLowerCase()) || {
       totalTurnover: 0, boughtAmount: 0, soldAmount: 0, totalSavings: 0, savingsPercentage: 0, trustScore: 85, trustLabel: 'Standart'
     };
 
@@ -1179,26 +1180,53 @@ const server = http.createServer(async (req, res) => {
 
   // ==================== GENEL VERİ & BİLGİ ROUTE'LARI ====================
 
-  // 1. API: Canlı Bakiyeleri Getir (Admin için tam, eczane için yönlendirmeli)
-  if (req.method === 'GET' && pathname === '/api/data') {
+  // 1. API: Canlı Bakiyeleri Getir (/api/data ve /api/balances - Madde 9 Ticari Sır Korumalı)
+  if (req.method === 'GET' && (pathname === '/api/data' || pathname === '/api/balances')) {
+    const session = getSessionFromReq(req);
     const data = getLatestData();
+    if (!session || session.role !== 'admin') {
+      const myClean = (session?.pharmacyName || '').replace(/\s*\(Admin\)\s*/i, '').trim().toLowerCase();
+      const sanitizedPharmacies = (data.pharmacies || []).map(p => {
+        const isMe = (p.name || p.pharmacyName || '').toLowerCase().trim() === myClean;
+        return {
+          ...p,
+          receivableDetails: isMe ? (p.receivableDetails || []) : [],
+          payableDetails: isMe ? (p.payableDetails || []) : []
+        };
+      });
+      return sendJson(200, { ...data, pharmacies: sanitizedPharmacies, pendingDebts: [] });
+    }
     return sendJson(200, data);
   }
 
-  // 2. API: Çok Boyutlu İş Zekası (BI) Analitik Verileri
+  // 2. API: Çok Boyutlu İş Zekası (BI) Analitik Verileri (Madde 9 Ticari Sır Korumalı)
   if (req.method === 'GET' && pathname === '/api/analytics') {
+    const session = getSessionFromReq(req);
     const period = parseInt(parsedUrl.searchParams.get('period') || '30', 10);
     const transactions = ensureHistoricalData();
     const liveData = getLatestData();
     const pharmacies = liveData.pharmacies && liveData.pharmacies.length > 0 ? liveData.pharmacies : realPharmacies;
     
     const analytics = generateComprehensiveAnalytics(pharmacies, transactions, realProductCatalog, period);
+    if (!session || session.role !== 'admin') {
+      const myClean = (session?.pharmacyName || '').replace(/\s*\(Admin\)\s*/i, '').trim().toLowerCase();
+      analytics.pharmaciesByTurnover = (analytics.pharmaciesByTurnover || []).map(p => {
+        const isMe = (p.name || '').toLowerCase().trim() === myClean;
+        return isMe ? p : { ...p, topProductsBought: {} };
+      });
+    }
     return sendJson(200, analytics);
   }
 
-  // 3. API: Eczane Özel Karnesi
+  // 3. API: Eczane Özel Karnesi (Sadece Admin veya Eczanenin Kendisi)
   if (req.method === 'GET' && pathname.startsWith('/api/scorecard/')) {
-    const pharmacyName = decodeURIComponent(pathname.replace('/api/scorecard/', ''));
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    const pharmacyName = decodeURIComponent(pathname.replace('/api/scorecard/', '')).replace(/\s*\(Admin\)\s*/i, '').trim();
+    const myClean = (session.pharmacyName || '').replace(/\s*\(Admin\)\s*/i, '').trim().toLowerCase();
+    if (session.role !== 'admin' && pharmacyName.toLowerCase() !== myClean) {
+      return sendJson(403, { error: 'Yalnızca kendi eczane karnenizi görüntüleyebilirsiniz.' });
+    }
     const transactions = ensureHistoricalData();
     const liveData = getLatestData();
     const pharmacies = liveData.pharmacies && liveData.pharmacies.length > 0 ? liveData.pharmacies : realPharmacies;
@@ -1236,18 +1264,25 @@ const server = http.createServer(async (req, res) => {
     };
     if (fs.existsSync(settingsPath)) {
       try {
-        settings = JSON.parse(fs.readFileSync(settingsPath, 'utf-8'));
+        settings = { ...settings, ...JSON.parse(fs.readFileSync(settingsPath, 'utf-8')) };
       } catch (e) {}
     }
     return sendJson(200, settings);
   }
 
-  // Genel Ayarlar POST
+  // Genel Ayarlar POST (Admin Only + Mevcut Bayrakları Koru)
   if (req.method === 'POST' && pathname === '/api/admin/settings') {
+    const session = getSessionFromReq(req);
+    if (!session || session.role !== 'admin') return sendJson(403, { error: 'Admin yetkisi gereklidir' });
     try {
       const body = await parseJsonBody(req);
       const settingsPath = path.join(__dirname, 'data', 'system_settings.json');
+      let existing = {};
+      if (fs.existsSync(settingsPath)) {
+        try { existing = JSON.parse(fs.readFileSync(settingsPath, 'utf-8')); } catch (e) {}
+      }
       const updated = {
+        ...existing,
         miad: Number(body.miad) || 60,
         azamialim: Number(body.azamialim) || 75000,
         alimengelle: Boolean(body.alimengelle),
@@ -1309,8 +1344,10 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  // Admin Log Kayıtları GET (Arama, Filtre, Sayfalama)
+  // Admin Log Kayıtları GET (Sadece Admin + Arama, Filtre, Sayfalama)
   if (req.method === 'GET' && pathname === '/api/admin/logs') {
+    const session = getSessionFromReq(req);
+    if (!session || session.role !== 'admin') return sendJson(403, { error: 'Yetkisiz erişim (Sadece Admin)' });
     const q = (parsedUrl.searchParams.get('q') || '').toLowerCase().trim();
     const actionFilter = (parsedUrl.searchParams.get('action') || '').toLowerCase().trim();
     const page = Math.max(1, parseInt(parsedUrl.searchParams.get('page') || '1'));
@@ -1376,14 +1413,17 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  // Şifre Değiştir POST
+  // Şifre Değiştir POST (Gerçek kalıcı kayıt)
   if (req.method === 'POST' && pathname === '/api/auth/change-password') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { success: false, error: 'Oturum açmanız gerekmektedir.' });
     try {
       const body = await parseJsonBody(req);
-      if (!body.newPassword || body.newPassword.length < 4) {
+      if (!body.newPassword || String(body.newPassword).trim().length < 4) {
         return sendJson(400, { success: false, error: 'Yeni şifre en az 4 karakter olmalıdır.' });
       }
-      return sendJson(200, { success: true, message: 'Şifreniz başarıyla güncellendi.' });
+      resetUserPassword(session.userId || session.id, String(body.newPassword).trim());
+      return sendJson(200, { success: true, message: 'Şifreniz başarıyla güncellendi ve kaydedildi.' });
     } catch (e) {
       return sendJson(500, { success: false, error: e.message });
     }
