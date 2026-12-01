@@ -2641,8 +2641,135 @@ function setupProductAutocomplete(inputId, dropdownId, badgeId, depoPriceId, onS
   });
 }
 
+// Teklif Oluştur Formu Sıfırlama Sayaçları (Arka planda kalan eski sorguların tekrar açılmasını önler)
+window._offerFormResetSeq = { admin: 0, ph: 0 };
+
+// Teklif Oluştur Ekranını Baştan Sona Tertemiz Sıfırlama (Sekme Değişimi / Çıkış / Yeniden Giriş)
+window.resetNewOfferForm = function(prefix = 'ph', shouldFocus = false) {
+  if (!window._offerFormResetSeq) window._offerFormResetSeq = { admin: 0, ph: 0 };
+  window._offerFormResetSeq[prefix] = (window._offerFormResetSeq[prefix] || 0) + 1;
+
+  const isAdminPrefix = prefix === 'admin';
+  const form = document.getElementById(isAdminPrefix ? 'formAdminNewOffer' : 'formNewOffer');
+  if (form) form.reset();
+
+  const input = document.getElementById(isAdminPrefix ? 'adminOfferProduct' : 'offerProduct');
+  const badge = document.getElementById(isAdminPrefix ? 'adminOfferProductBadge' : 'offerProductBadge');
+  const clearBtn = document.getElementById(isAdminPrefix ? 'adminOfferProductClearBtn' : 'offerProductClearBtn');
+  const dropdown = document.getElementById(isAdminPrefix ? 'adminOfferProductDropdown' : 'offerProductDropdown');
+  const queryBox = document.getElementById(isAdminPrefix ? 'adminDepoQueryBox' : 'phDepoQueryBox');
+  const depoContent = document.getElementById(isAdminPrefix ? 'adminDepoContent' : 'phDepoContent');
+  const depoSpinner = document.getElementById(isAdminPrefix ? 'adminDepoLoadingSpinner' : 'phDepoLoadingSpinner');
+  const depoCampaigns = document.getElementById(isAdminPrefix ? 'adminDepoCampaigns' : 'phDepoCampaigns');
+
+  if (input) {
+    input.value = '';
+    if (shouldFocus && window.innerWidth > 768) {
+      input.focus();
+    } else {
+      input.blur();
+    }
+  }
+  if (badge) {
+    badge.innerHTML = '';
+    badge.style.display = 'none';
+  }
+  if (clearBtn) clearBtn.style.display = 'none';
+  if (dropdown) {
+    dropdown.innerHTML = '';
+    dropdown.style.display = 'none';
+  }
+  if (queryBox) queryBox.style.display = 'none';
+  if (depoContent) depoContent.style.display = 'none';
+  if (depoSpinner) depoSpinner.style.display = 'none';
+  if (depoCampaigns) depoCampaigns.innerHTML = '';
+
+  // Depo hafızasını ve aktif depo sekmesini Selçuk'a sıfırla
+  if (window.lastQueriedBarcode) window.lastQueriedBarcode[prefix] = '';
+  if (window.lastDepoData) window.lastDepoData[prefix] = null;
+  if (window.selectedDepoIndex) window.selectedDepoIndex[prefix] = 0;
+  if (typeof window.switchDepoProvider === 'function') {
+    window.switchDepoProvider(prefix, 'selcuk');
+  }
+
+  // Adet, Min Alım, Fiyat, Barem ve İskonto/Komisyon alanlarını sıfırla
+  const qtyEl = document.getElementById(isAdminPrefix ? 'adminOfferQuantity' : 'offerQuantity');
+  if (qtyEl) qtyEl.value = '';
+  const minAlimEl = document.getElementById(isAdminPrefix ? 'adminOfferMinAlim' : 'offerMinAlim');
+  if (minAlimEl) minAlimEl.value = '1';
+  const dPriceEl = document.getElementById(isAdminPrefix ? 'adminOfferDepoPrice' : 'offerDepoPrice');
+  if (dPriceEl) dPriceEl.value = '0';
+  const sPriceInt = document.getElementById(isAdminPrefix ? 'adminOfferSalePriceInt' : 'offerSalePriceInt');
+  if (sPriceInt) sPriceInt.value = '';
+  const sPriceDec = document.getElementById(isAdminPrefix ? 'adminOfferSalePriceDec' : 'offerSalePriceDec');
+  if (sPriceDec) sPriceDec.value = '';
+  const sPrice = document.getElementById(isAdminPrefix ? 'adminOfferSalePrice' : 'offerSalePrice');
+  if (sPrice) sPrice.value = '0';
+  const anaEl = document.getElementById(isAdminPrefix ? 'adminOfferAlimSartiAna' : 'offerAlimSartiAna');
+  if (anaEl) anaEl.value = '1';
+  const mfEl = document.getElementById(isAdminPrefix ? 'adminOfferAlimSartiMf' : 'offerAlimSartiMf');
+  if (mfEl) mfEl.value = '0';
+  const komEl = document.getElementById(isAdminPrefix ? 'adminOfferKomisyonOrani' : 'offerKomisyonOrani');
+  if (komEl) komEl.value = '0';
+
+  const calcBox = document.getElementById(isAdminPrefix ? 'adminOfferCalcBox' : 'offerCalcBox');
+  if (calcBox) calcBox.style.display = 'none';
+  const calcDetails = document.getElementById(isAdminPrefix ? 'adminOfferCalcDetails' : 'offerCalcDetails');
+  if (calcDetails) calcDetails.innerHTML = '-';
+
+  // Açık teklif çakışma uyarısı ve geçmiş barem kutularını kapat
+  const cBox = document.getElementById(isAdminPrefix ? 'adminOfferConflictBox' : 'phOfferConflictBox');
+  if (cBox) {
+    cBox.innerHTML = '';
+    cBox.style.display = 'none';
+  }
+  const hBox = document.getElementById(isAdminPrefix ? 'adminOfferHistoryBox' : 'phOfferHistoryBox');
+  if (hBox) {
+    hBox.innerHTML = '';
+    hBox.style.display = 'none';
+  }
+
+  // Teklif Kaynağı'nı varsayılan "Depodan Çekilecek" yap ve Miad kutusunu gizle
+  const depoRadio = document.querySelector(`input[name="${prefix}OfferSourceType"][value="depo"]`);
+  const stokRadio = document.querySelector(`input[name="${prefix}OfferSourceType"][value="stok"]`);
+  if (depoRadio) depoRadio.checked = true;
+  if (stokRadio) stokRadio.checked = false;
+  const expEl = document.getElementById(isAdminPrefix ? 'adminOfferExpiry' : 'offerExpiry');
+  if (expEl) expEl.value = '';
+  if (typeof window.toggleOfferSourceType === 'function') {
+    window.toggleOfferSourceType(prefix);
+  }
+
+  // Hedef (Tüm Grup) ve Özel Eczane seçimlerini sıfırla
+  const hedefEl = document.getElementById(isAdminPrefix ? 'adminOfferHedef' : 'offerHedef');
+  if (hedefEl) hedefEl.value = '0';
+  const ozelBox = document.getElementById(isAdminPrefix ? 'adminOfferOzelEczanelerBox' : 'offerOzelEczanelerBox');
+  if (ozelBox) ozelBox.style.display = 'none';
+  const checklistSel = isAdminPrefix ? '.admin-pharmacy-checklist input[type="checkbox"]' : '.ph-pharmacy-checklist input[type="checkbox"]';
+  document.querySelectorAll(checklistSel).forEach(cb => { cb.checked = false; });
+
+  // Teklif Notu, Bitiş Tarihi Switch ve Mesaj Kutusunu sıfırla
+  const noteEl = document.getElementById(isAdminPrefix ? 'adminOfferNote' : 'offerNote');
+  if (noteEl) noteEl.value = '';
+  const hasEndEl = document.getElementById(isAdminPrefix ? 'adminOfferHasEndDate' : 'offerHasEndDate');
+  if (hasEndEl) hasEndEl.checked = false;
+  const endBox = document.getElementById(isAdminPrefix ? 'adminOfferEndDateBox' : 'offerEndDateBox');
+  if (endBox) endBox.style.display = 'none';
+  const endEl = document.getElementById(isAdminPrefix ? 'adminOfferEndDate' : 'offerEndDate');
+  if (endEl) endEl.value = '';
+
+  const msgEl = document.getElementById(isAdminPrefix ? 'adminNewOfferMsg' : 'newOfferMsg');
+  if (msgEl) {
+    msgEl.innerHTML = '';
+    msgEl.style.display = 'none';
+  }
+};
+
 // Tek Tıkla Seçilen Ürünü Temizleme ve Yeni Aramaya Hazır Hale Getirme
 window.clearSelectedProduct = function(prefix = 'ph') {
+  if (!window._offerFormResetSeq) window._offerFormResetSeq = { admin: 0, ph: 0 };
+  window._offerFormResetSeq[prefix] = (window._offerFormResetSeq[prefix] || 0) + 1;
+
   const inputId = prefix === 'admin' ? 'adminOfferProduct' : 'offerProduct';
   const badgeId = prefix === 'admin' ? 'adminOfferProductBadge' : 'offerProductBadge';
   const clearBtnId = prefix === 'admin' ? 'adminOfferProductClearBtn' : 'offerProductClearBtn';
@@ -2693,6 +2820,7 @@ window.clearSelectedProduct = function(prefix = 'ph') {
   const mfEl = document.getElementById(mfId);
   if (mfEl) mfEl.value = '0';
 
+  if (window.lastQueriedBarcode) window.lastQueriedBarcode[prefix] = '';
   if (window.lastDepoData) {
     window.lastDepoData[prefix] = null;
   }
@@ -2931,6 +3059,13 @@ window.navigateToTab = function(key) {
     key = 'deliveries';
   }
   const isAdmin = currentUser && currentUser.role === 'admin';
+
+  // Teklif Oluştur ekranından çıkıldığında veya ekran tekrar açıldığında yarım kalan formu tamamen sıfırla
+  const wasNewOfferOpen = !!(document.querySelector('#tab-new-offer.active') || document.querySelector('#ph-tab-new-offer.active'));
+  const isGoingToNewOffer = (key === 'new-offer' || key === 'teklif-ekle');
+  if ((wasNewOfferOpen || isGoingToNewOffer) && typeof window.resetNewOfferForm === 'function') {
+    window.resetNewOfferForm(isAdmin ? 'admin' : 'ph', false);
+  }
 
   // Sayfa bölünmesini önlemek için TÜM sekmeleri temizle
   document.querySelectorAll('.tab-content, .ph-tab-content').forEach(c => c.classList.remove('active'));
@@ -5039,6 +5174,7 @@ window.lastQueriedBarcode = { admin: '', ph: '' };
 
 async function queryLiveDepoForOffer(item, prefix = 'ph', forceRefresh = false) {
   if (!item || !item.barcode) return;
+  const reqSeq = (window._offerFormResetSeq && window._offerFormResetSeq[prefix]) || 0;
   window.lastQueriedBarcode[prefix] = item.barcode;
 
   const currentProvider = window.currentDepoProvider[prefix] || 'selcuk';
@@ -5051,7 +5187,9 @@ async function queryLiveDepoForOffer(item, prefix = 'ph', forceRefresh = false) 
   if (titleEl) {
     titleEl.innerText = currentProvider === 'alliance' 
       ? '🏥 Alliance Healthcare (Cencora Canlı Hızlı Sipariş & Kampanyalar)'
-      : '🏛️ Selçuk Ecza Webdepo (Canlı Hızlı Sipariş & Kampanyalar)';
+      : (currentProvider === 'iskoop'
+        ? '🟢 İskoop (İstanbul Ecza Koop Canlı SAP Sipariş & Kampanyalar)'
+        : '🏛️ Selçuk Ecza Webdepo (Canlı Hızlı Sipariş & Kampanyalar)');
   }
 
   const box = document.getElementById(boxId);
@@ -5069,8 +5207,10 @@ async function queryLiveDepoForOffer(item, prefix = 'ph', forceRefresh = false) 
       headers: authHeaders(),
       body: JSON.stringify({ barcode: item.barcode, depoType: currentProvider, forceRefresh })
     });
+    if (((window._offerFormResetSeq && window._offerFormResetSeq[prefix]) || 0) !== reqSeq) return;
     if (!res.ok) throw new Error('Depo yanıt vermedi');
     const result = await res.json();
+    if (((window._offerFormResetSeq && window._offerFormResetSeq[prefix]) || 0) !== reqSeq) return;
     const data = result.data;
     if (!data) return;
 
@@ -5086,6 +5226,7 @@ async function queryLiveDepoForOffer(item, prefix = 'ph', forceRefresh = false) 
     renderDepoDataToBox(data, prefix);
 
   } catch (err) {
+    if (((window._offerFormResetSeq && window._offerFormResetSeq[prefix]) || 0) !== reqSeq) return;
     if (spinner) spinner.style.display = 'none';
     if (content) {
       content.style.display = 'block';
@@ -6006,6 +6147,7 @@ window.toggleOfferSourceType = function(prefix = 'ph') {
 // --- MADDE 7 & 8: AÇIK TEKLİF ÇAKIŞMA UYARISI + GEÇMİŞ BAREM PUSULASI ---
 window.fetchProductIntelligenceForOffer = async function(productName, prefix = 'ph') {
   if (!productName || productName.trim().length < 3) return;
+  const reqSeq = (window._offerFormResetSeq && window._offerFormResetSeq[prefix]) || 0;
   const conflictBox = document.getElementById(prefix === 'admin' ? 'adminOfferConflictBox' : 'phOfferConflictBox');
   const historyBox = document.getElementById(prefix === 'admin' ? 'adminOfferHistoryBox' : 'phOfferHistoryBox');
 
@@ -6013,8 +6155,10 @@ window.fetchProductIntelligenceForOffer = async function(productName, prefix = '
     const res = await fetch(`/api/market/product-intelligence?product=${encodeURIComponent(productName.trim())}`, {
       headers: authHeaders()
     });
+    if (((window._offerFormResetSeq && window._offerFormResetSeq[prefix]) || 0) !== reqSeq) return;
     if (!res.ok) return;
     const data = await res.json();
+    if (((window._offerFormResetSeq && window._offerFormResetSeq[prefix]) || 0) !== reqSeq) return;
 
     // 1. Esnek Açık Teklif Uyarısı
     if (conflictBox) {
@@ -6645,8 +6789,18 @@ window.quickStartSuggestedOffer = function(productName) {
   navigateToTab('new-offer');
   const isAdm = currentUser?.role === 'admin';
   const input = document.getElementById(isAdm ? 'adminOfferProduct' : 'offerProduct');
+  const clearBtn = document.getElementById(isAdm ? 'adminOfferProductClearBtn' : 'offerProductClearBtn');
   if (input) {
     input.value = productName;
+    if (clearBtn) clearBtn.style.display = 'inline-flex';
     fetchProductIntelligenceForOffer(productName, isAdm ? 'admin' : 'ph');
   }
 };
+
+// iOS Safari / Mobil BFCache geri dönüşlerinde yarım kalan Teklif Oluştur formunu sıfırla
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted && typeof window.resetNewOfferForm === 'function') {
+    window.resetNewOfferForm('admin', false);
+    window.resetNewOfferForm('ph', false);
+  }
+});
