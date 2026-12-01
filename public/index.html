@@ -243,6 +243,19 @@
                 <span class="submenu-bullet">•</span>
                 <span class="submenu-text">Ciro & Hacim Trendi</span>
               </button>
+              <div style="margin: 6px 10px; border-top: 1px solid rgba(255,255,255,0.08);"></div>
+              <button class="submenu-link-btn" data-tab="tab-smart-demands">
+                <span class="submenu-bullet">🙋‍♂️</span>
+                <span class="submenu-text">Ortak Alım & Talep Havuzu</span>
+              </button>
+              <button class="submenu-link-btn" data-tab="tab-smart-watchlist">
+                <span class="submenu-bullet">🔔</span>
+                <span class="submenu-text">İlaç Takip Alarmlarım</span>
+              </button>
+              <button class="submenu-link-btn" data-tab="tab-smart-advisor">
+                <span class="submenu-bullet">🧭</span>
+                <span class="submenu-text">Borç Eritme & Katkı Özeti</span>
+              </button>
             </div>
           </div>
 
@@ -360,6 +373,19 @@
                 <span class="submenu-bullet">•</span>
                 <span class="submenu-text">Tavsiye & Fırsat İlaçlar</span>
               </button>
+              <div style="margin: 6px 10px; border-top: 1px solid rgba(255,255,255,0.08);"></div>
+              <button class="submenu-link-btn ph-sub-link" data-phtab="ph-tab-smart-demands">
+                <span class="submenu-bullet">🙋‍♂️</span>
+                <span class="submenu-text">Ortak Alım & Talep Havuzu</span>
+              </button>
+              <button class="submenu-link-btn ph-sub-link" data-phtab="ph-tab-smart-watchlist">
+                <span class="submenu-bullet">🔔</span>
+                <span class="submenu-text">İlaç Takip Alarmlarım</span>
+              </button>
+              <button class="submenu-link-btn ph-sub-link" data-phtab="ph-tab-smart-advisor">
+                <span class="submenu-bullet">🧭</span>
+                <span class="submenu-text">Borç Eritme & Katkı Özeti</span>
+              </button>
             </div>
           </div>
 
@@ -430,10 +456,16 @@
         </div>
 
         <div class="navbar-right">
-          <!-- Hızlı Yeni Teklif Butonu -->
-          <button id="btnHeaderNewOffer" class="btn-fast-new-offer" style="display: none;" onclick="openUniversalNewOfferModal()">
-            <span>➕</span>
-            <span>Yeni Teklif Oluştur</span>
+          <!-- İlaç Takip Alarm Bildirimi -->
+          <button id="btnWatchlistBell" type="button" onclick="navigateToSmartTab('watchlist')" title="Takip Ettiğim İlaç Alarmları" style="display: none; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; align-items: center; gap: 5px;">
+            <span>🔔</span>
+            <span id="watchlistBellCount">0</span>
+          </button>
+
+          <!-- Personel / Kargo Modu (Bakiye Gizli Mod) -->
+          <button id="btnStaffModeToggle" type="button" onclick="toggleStaffMode()" title="Bakiye ve cari rakamları gizleyip yalnızca Kargo & Karekod ekranlarını açık bırakır" style="background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+            <span id="staffModeIcon">👨‍🔬</span>
+            <span id="staffModeLabel">Personel Modu</span>
           </button>
 
           <!-- Hızlı Tema Değiştirme Butonu -->
@@ -468,6 +500,8 @@
 
       <!-- ==================== ADMİN GÖRÜNÜMÜ ==================== -->
       <div id="adminView" style="display: none;">
+        <!-- Eski Siteden Kaçak İşlem Radarı Kırmızı Uyarı Bandı -->
+        <div id="adminUnauthorizedRadarBanner" style="display: none; margin: 16px 20px 0 20px; background: #fef2f2; border: 1.5px solid #f87171; border-radius: 10px; padding: 14px 18px; box-shadow: 0 4px 12px rgba(239,68,68,0.1);"></div>
         <main class="main-content" style="padding: 24px 20px;">
 
       <!-- ==================== SEKME 0: ANASAYFA DASHBOARD (ADMİN) ==================== -->
@@ -1362,28 +1396,36 @@
           </div>
 
           <!-- 4. İSKOOP (İSTANBUL ECZACILAR KOOPERATİFİ) -->
-          <div class="card p-4" style="background: #ffffff; border: 1px solid #eff2f5; border-radius: 12px; opacity: 0.95;">
+          <div class="card p-4" style="background: #ffffff; border: 1px solid #16a34a; border-radius: 12px; box-shadow: 0 0 20px 0 rgba(22, 163, 74, 0.08);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
               <div style="display: flex; align-items: center; gap: 10px;">
                 <div style="width: 38px; height: 38px; border-radius: 8px; background: #dcfce7; color: #16a34a; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800;">İ</div>
                 <div>
                   <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #181c32;">İskoop (Kooperatif)</h3>
-                  <div style="font-size: 11px; color: #64748b;">online.iskoop.org.tr</div>
+                  <div style="font-size: 11px; color: #64748b;">esube.iskoop.org (SAP e-Şube)</div>
                 </div>
               </div>
-              <span class="badge" style="background: #f1f5f9; color: #64748b; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 6px;">Yakında</span>
+              <span id="adminIskoopBadge" class="badge" style="background: #e8fff3; color: #50cd89; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 6px;">● Aktif</span>
             </div>
-            <div style="margin-bottom: 14px;">
-              <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Ortak No / Kullanıcı Adı</label>
-              <input type="text" id="adminIskoopUser" placeholder="Ortak Numaranız" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
-            </div>
-            <div style="margin-bottom: 18px;">
-              <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Şifre</label>
-              <input type="password" id="adminIskoopPass" placeholder="Şifreniz" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
-            </div>
-            <button type="button" onclick="alert('İskoop Kooperatif entegrasyonu hazırlanıyor.')" class="btn btn-sm" style="width: 100%; background: #f8fafc; color: #64748b; border: 1px solid #e2e8f0; font-weight: 600; padding: 9px; border-radius: 6px;">
-              Altyapı Hazırlanıyor
-            </button>
+            <form id="formAdminIskoopCreds" onsubmit="handleSaveIskoopCreds(event, 'admin')">
+              <div style="margin-bottom: 14px;">
+                <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Ortak No / Kullanıcı Adı <span style="color: #f1416c;">*</span></label>
+                <input type="text" id="adminIskoopUser" value="i021757" required placeholder="Örn: i021757" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
+              </div>
+              <div style="margin-bottom: 14px;">
+                <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Şifre <span style="color: #f1416c;">*</span></label>
+                <input type="password" id="adminIskoopPass" value="iskoop1214" required placeholder="Şifreniz" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
+              </div>
+              <div id="adminIskoopStatusBox" style="display: none; padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 10px; font-weight: 600;"></div>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" onclick="testDepoConnection('iskoop', 'admin')" class="btn btn-sm btn-light-primary" style="flex: 1; padding: 8px; font-size: 12px; font-weight: 600;">
+                  🔄 Bağlantıyı Test Et
+                </button>
+                <button type="submit" class="btn btn-sm btn-primary" style="flex: 1; padding: 8px; font-size: 12px; font-weight: 600; background: #16a34a; border-color: #16a34a;">
+                  💾 Bilgileri Kaydet
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </div>
@@ -1726,16 +1768,21 @@
                   <div id="adminOfferProductDropdown" class="autocomplete-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #ffffff; border: 1px solid #e4e6ef; border-radius: 6px; max-height: 260px; overflow-y: auto; z-index: 1000; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin-top: 4px;"></div>
                 </div>
                 <div id="adminOfferProductBadge" style="display: none; margin-top: 6px; font-size: 12px; color: #50cd89; font-weight: 600;"></div>
+                <!-- Esnek Açık Teklif Çakışma Uyarısı (Madde 7) -->
+                <div id="adminOfferConflictBox" style="display: none; margin-top: 10px; padding: 12px 14px; background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 8px; font-size: 12px; color: #92400e;"></div>
                 
                 <!-- Canlı Depo ve Kampanya Paneli (Selçuk & Alliance) -->
                 <div id="adminDepoQueryBox" style="display: none; margin-top: 12px; padding: 16px; background: #f0f7ff; border: 1.5px solid #93c5fd; border-radius: 10px; box-shadow: 0 2px 8px rgba(37,99,235,0.06);">
                   <!-- Depo Seçici Sekmeleri -->
-                  <div style="display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1.5px solid #bfdbfe; padding-bottom: 8px;">
+                  <div style="display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1.5px solid #bfdbfe; padding-bottom: 8px; flex-wrap: wrap;">
                     <button type="button" id="adminDepoTabSelcuk" class="btn btn-sm" onclick="switchDepoProvider('admin', 'selcuk')" style="padding: 6px 14px; font-weight: 700; border-radius: 6px; font-size: 12px; background: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; cursor: pointer;">
                       🏛️ Selçuk Ecza Webdepo
                     </button>
                     <button type="button" id="adminDepoTabAlliance" class="btn btn-sm" onclick="switchDepoProvider('admin', 'alliance')" style="padding: 6px 14px; font-weight: 700; border-radius: 6px; font-size: 12px; background: #ffffff; color: #334155; border: 1px solid #cbd5e1; cursor: pointer;">
                       🏥 Alliance Healthcare (Cencora)
+                    </button>
+                    <button type="button" id="adminDepoTabIskoop" class="btn btn-sm" onclick="switchDepoProvider('admin', 'iskoop')" style="padding: 6px 14px; font-weight: 700; border-radius: 6px; font-size: 12px; background: #ffffff; color: #334155; border: 1px solid #cbd5e1; cursor: pointer;">
+                      🟢 İskoop (Kooperatif)
                     </button>
                   </div>
 
@@ -1856,11 +1903,32 @@
             <div class="card p-4" style="background: #ffffff; border: 1px solid #eff2f5; border-radius: 10px; box-shadow: 0 0 20px 0 rgba(76,87,125,0.02);">
               
               <!-- Miad Tarihi * -->
+              <!-- Teklif Kaynağı (Madde 14: Depodan Çekilecek vs Elimdeki Stok) -->
               <div class="form-group" style="margin-bottom: 18px;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: #3f4254; margin-bottom: 8px;">
+                  Teklif Kaynağı <span style="color: #f1416c;">*</span>
+                </label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                  <label id="lblAdminSourceDepo" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 2px solid #0284c7; background: #f0f9ff; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700; color: #0369a1;">
+                    <input type="radio" name="adminOfferSourceType" value="depo" checked onchange="toggleOfferSourceType('admin')">
+                    <span>🏢 Depodan Çekilecek</span>
+                  </label>
+                  <label id="lblAdminSourceStok" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #e4e6ef; background: #ffffff; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; color: #475569;">
+                    <input type="radio" name="adminOfferSourceType" value="stok" onchange="toggleOfferSourceType('admin')">
+                    <span>🏠 Elimdeki Stoktan</span>
+                  </label>
+                </div>
+                <div id="adminSourceDepoInfo" style="margin-top: 8px; padding: 8px 12px; background: #f0f9ff; border: 1px dashed #7dd3fc; border-radius: 6px; font-size: 11px; color: #0369a1; font-weight: 600;">
+                  ⚡ Miad girmenize gerek yoktur. Teklif listesinde <strong>"🏢 Depo Yeni Sevk"</strong> olarak görünür; gönderimde ITS karekoddan otomatik okunur.
+                </div>
+              </div>
+
+              <!-- Miad Tarihi (Sadece Elimdeki Stoktan seçilirse aktif) -->
+              <div id="adminOfferExpiryGroup" class="form-group" style="display: none; margin-bottom: 18px;">
                 <label style="display: block; font-size: 13px; font-weight: 600; color: #3f4254; margin-bottom: 8px;">
                   Miad Tarihi <span style="color: #f1416c;">*</span>
                 </label>
-                <input type="date" id="adminOfferExpiry" required placeholder="Miad Tarihi Girin" class="form-control et-input" style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid #e4e6ef; font-size: 13px;">
+                <input type="date" id="adminOfferExpiry" placeholder="Miad Tarihi Girin" class="form-control et-input" style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid #e4e6ef; font-size: 13px;">
               </div>
 
               <!-- Hedef -->
@@ -1907,6 +1975,9 @@
               <div id="adminOfferEndDateBox" style="display: none; margin-top: 10px;">
                 <input type="date" id="adminOfferEndDate" class="form-control et-input" style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid #e4e6ef; font-size: 13px;">
               </div>
+
+              <!-- Geçmiş Teklif & Barem Hafızası (Madde 8) -->
+              <div id="adminOfferHistoryBox" style="display: none; margin-top: 18px; padding: 14px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;"></div>
             </div>
           </div>
 
@@ -2266,6 +2337,11 @@
         </section>
       </div>
 
+      <!-- ==================== SEKME: AKILLI ARAÇLAR (ADMİN) ==================== -->
+      <div id="tab-smart-demands" class="tab-content"><div id="adminSmartDemandsRoot"></div></div>
+      <div id="tab-smart-watchlist" class="tab-content"><div id="adminSmartWatchlistRoot"></div></div>
+      <div id="tab-smart-advisor" class="tab-content"><div id="adminSmartAdvisorRoot"></div></div>
+
     </main>
   </div>
 
@@ -2598,16 +2674,21 @@
                   <div id="offerProductDropdown" class="autocomplete-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #ffffff; border: 1px solid #e4e6ef; border-radius: 6px; max-height: 260px; overflow-y: auto; z-index: 1000; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin-top: 4px;"></div>
                 </div>
                 <div id="offerProductBadge" style="display: none; margin-top: 6px; font-size: 12px; color: #50cd89; font-weight: 600;"></div>
+                <!-- Esnek Açık Teklif Çakışma Uyarısı (Madde 7) -->
+                <div id="phOfferConflictBox" style="display: none; margin-top: 10px; padding: 12px 14px; background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 8px; font-size: 12px; color: #92400e;"></div>
                 
                 <!-- Canlı Depo ve Kampanya Paneli (Selçuk & Alliance - Eczane) -->
                 <div id="phDepoQueryBox" style="display: none; margin-top: 12px; padding: 16px; background: #f0f7ff; border: 1.5px solid #93c5fd; border-radius: 10px; box-shadow: 0 2px 8px rgba(37,99,235,0.06);">
                   <!-- Depo Seçici Sekmeleri -->
-                  <div style="display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1.5px solid #bfdbfe; padding-bottom: 8px;">
+                  <div style="display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1.5px solid #bfdbfe; padding-bottom: 8px; flex-wrap: wrap;">
                     <button type="button" id="phDepoTabSelcuk" class="btn btn-sm" onclick="switchDepoProvider('ph', 'selcuk')" style="padding: 6px 14px; font-weight: 700; border-radius: 6px; font-size: 12px; background: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; cursor: pointer;">
                       🏛️ Selçuk Ecza Webdepo
                     </button>
                     <button type="button" id="phDepoTabAlliance" class="btn btn-sm" onclick="switchDepoProvider('ph', 'alliance')" style="padding: 6px 14px; font-weight: 700; border-radius: 6px; font-size: 12px; background: #ffffff; color: #334155; border: 1px solid #cbd5e1; cursor: pointer;">
                       🏥 Alliance Healthcare (Cencora)
+                    </button>
+                    <button type="button" id="phDepoTabIskoop" class="btn btn-sm" onclick="switchDepoProvider('ph', 'iskoop')" style="padding: 6px 14px; font-weight: 700; border-radius: 6px; font-size: 12px; background: #ffffff; color: #334155; border: 1px solid #cbd5e1; cursor: pointer;">
+                      🟢 İskoop (Kooperatif)
                     </button>
                   </div>
 
@@ -2728,11 +2809,31 @@
             <div class="card p-4" style="background: #ffffff; border: 1px solid #eff2f5; border-radius: 10px; box-shadow: 0 0 20px 0 rgba(76,87,125,0.02);">
               
               <!-- Miad Tarihi * -->
+              <!-- Teklif Kaynağı (Madde 14: Depodan Çekilecek vs Elimdeki Stok) -->
               <div class="form-group" style="margin-bottom: 18px;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: #3f4254; margin-bottom: 8px;">
+                  Teklif Kaynağı <span style="color: #f1416c;">*</span>
+                </label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                  <label id="lblPhSourceDepo" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 2px solid #0284c7; background: #f0f9ff; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700; color: #0369a1;">
+                    <input type="radio" name="phOfferSourceType" value="depo" checked onchange="toggleOfferSourceType('ph')">
+                    <span>🏢 Depodan Çekilecek</span>
+                  </label>
+                  <label id="lblPhSourceStok" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #e4e6ef; background: #ffffff; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; color: #475569;">
+                    <input type="radio" name="phOfferSourceType" value="stok" onchange="toggleOfferSourceType('ph')">
+                    <span>🏠 Elimdeki Stoktan</span>
+                  </label>
+                </div>
+                <div id="phSourceDepoInfo" style="margin-top: 8px; padding: 8px 12px; background: #f0f9ff; border: 1px dashed #7dd3fc; border-radius: 6px; font-size: 11px; color: #0369a1; font-weight: 600;">
+                  ⚡ Miad girmenize gerek yoktur. Teklif listesinde <strong>"🏢 Depo Yeni Sevk"</strong> olarak görünür; gönderimde ITS karekoddan otomatik okunur.
+                </div>
+              </div>
+
+              <div id="phOfferExpiryGroup" class="form-group" style="display: none; margin-bottom: 18px;">
                 <label style="display: block; font-size: 13px; font-weight: 600; color: #3f4254; margin-bottom: 8px;">
                   Miad Tarihi <span style="color: #f1416c;">*</span>
                 </label>
-                <input type="date" id="offerExpiry" required placeholder="Miad Tarihi Girin" class="form-control et-input" style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid #e4e6ef; font-size: 13px;">
+                <input type="date" id="offerExpiry" placeholder="Miad Tarihi Girin" class="form-control et-input" style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid #e4e6ef; font-size: 13px;">
               </div>
 
               <!-- Hedef -->
@@ -2779,6 +2880,9 @@
               <div id="offerEndDateBox" style="display: none; margin-top: 10px;">
                 <input type="date" id="offerEndDate" class="form-control et-input" style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid #e4e6ef; font-size: 13px;">
               </div>
+
+              <!-- Geçmiş Teklif & Barem Hafızası (Madde 8) -->
+              <div id="phOfferHistoryBox" style="display: none; margin-top: 18px; padding: 14px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;"></div>
             </div>
           </div>
 
@@ -3328,28 +3432,36 @@
           </div>
 
           <!-- 4. İSKOOP -->
-          <div class="card p-4" style="background: #ffffff; border: 1px solid #eff2f5; border-radius: 12px; opacity: 0.95;">
+          <div class="card p-4" style="background: #ffffff; border: 1px solid #16a34a; border-radius: 12px; box-shadow: 0 0 20px 0 rgba(22, 163, 74, 0.08);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
               <div style="display: flex; align-items: center; gap: 10px;">
                 <div style="width: 38px; height: 38px; border-radius: 8px; background: #dcfce7; color: #16a34a; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800;">İ</div>
                 <div>
                   <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #181c32;">İskoop (Kooperatif)</h3>
-                  <div style="font-size: 11px; color: #64748b;">online.iskoop.org.tr</div>
+                  <div style="font-size: 11px; color: #64748b;">esube.iskoop.org (SAP e-Şube)</div>
                 </div>
               </div>
-              <span class="badge" style="background: #f1f5f9; color: #64748b; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 6px;">Yakında</span>
+              <span id="phIskoopBadge" class="badge" style="background: #e8fff3; color: #50cd89; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 6px;">● Aktif</span>
             </div>
-            <div style="margin-bottom: 14px;">
-              <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Ortak No / Kullanıcı Adı</label>
-              <input type="text" id="phIskoopUser" placeholder="Ortak Numaranız" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
-            </div>
-            <div style="margin-bottom: 18px;">
-              <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Şifre</label>
-              <input type="password" id="phIskoopPass" placeholder="Şifreniz" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
-            </div>
-            <button type="button" onclick="alert('İskoop Kooperatif entegrasyonu hazırlanıyor.')" class="btn btn-sm" style="width: 100%; background: #f8fafc; color: #64748b; border: 1px solid #e2e8f0; font-weight: 600; padding: 9px; border-radius: 6px;">
-              Altyapı Hazırlanıyor
-            </button>
+            <form id="formPhIskoopCreds" onsubmit="handleSaveIskoopCreds(event, 'ph')">
+              <div style="margin-bottom: 14px;">
+                <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Ortak No / Kullanıcı Adı <span style="color: #f1416c;">*</span></label>
+                <input type="text" id="phIskoopUser" value="i021757" required placeholder="Örn: i021757" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
+              </div>
+              <div style="margin-bottom: 14px;">
+                <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Şifre <span style="color: #f1416c;">*</span></label>
+                <input type="password" id="phIskoopPass" value="iskoop1214" required placeholder="Şifreniz" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
+              </div>
+              <div id="phIskoopStatusBox" style="display: none; padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 10px; font-weight: 600;"></div>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" onclick="testDepoConnection('iskoop', 'ph')" class="btn btn-sm btn-light-primary" style="flex: 1; padding: 8px; font-size: 12px; font-weight: 600;">
+                  🔄 Bağlantıyı Test Et
+                </button>
+                <button type="submit" class="btn btn-sm btn-primary" style="flex: 1; padding: 8px; font-size: 12px; font-weight: 600; background: #16a34a; border-color: #16a34a;">
+                  💾 Bilgileri Kaydet
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </div>
@@ -3450,6 +3562,11 @@
           </form>
         </div>
       </div>
+
+      <!-- ==================== SEKME: AKILLI ARAÇLAR (ECZANE) ==================== -->
+      <div id="ph-tab-smart-demands" class="ph-tab-content"><div id="phSmartDemandsRoot"></div></div>
+      <div id="ph-tab-smart-watchlist" class="ph-tab-content"><div id="phSmartWatchlistRoot"></div></div>
+      <div id="ph-tab-smart-advisor" class="ph-tab-content"><div id="phSmartAdvisorRoot"></div></div>
 
     </main>
   </div>
@@ -3942,31 +4059,44 @@
         <input type="hidden" id="itsNotepadTxKey">
 
         <!-- Bilgi & Sayaç Kartı -->
-        <div style="background: #f8fafc; border: 1px solid #eff2f5; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div style="background: #f8fafc; border: 1px solid #eff2f5; border-radius: 10px; padding: 14px 18px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
           <div>
             <span style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: #a1a5b7; display: block;">Paket Hedef Adedi</span>
             <div id="itsNotepadTargetKutu" style="font-size: 16px; font-weight: 800; color: #181c32; margin-top: 2px;">0 Kutu</div>
           </div>
           <div style="border-left: 1px solid #e2e8f0; padding-left: 16px;">
-            <span style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: #a1a5b7; display: block;">Notepade Okutulan / Yapıştırılan</span>
+            <span style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: #a1a5b7; display: block;">Benzersiz Karekod</span>
             <div id="itsNotepadCurrentCount" style="font-size: 16px; font-weight: 800; color: #009ef7; margin-top: 2px;">0 Karekod</div>
+          </div>
+          <div style="border-left: 1px solid #e2e8f0; padding-left: 16px;">
+            <span style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: #a1a5b7; display: block;" id="itsCounterpartyRoleLabel">Karşı Eczane GLN</span>
+            <div style="display: flex; align-items: center; gap: 6px; margin-top: 2px;">
+              <code id="itsCounterpartyGlnText" style="font-size: 13px; font-weight: 800; color: #0f172a; background: #e2e8f0; padding: 2px 6px; border-radius: 4px;">-</code>
+              <button type="button" onclick="copyCounterpartyGln()" style="background: #0284c7; color: #fff; border: none; border-radius: 4px; padding: 2px 7px; font-size: 10px; font-weight: 700; cursor: pointer;">Kopyala</button>
+            </div>
           </div>
           <div id="itsNotepadStatusBadge" style="padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; background: #fef9c3; color: #854d0e;">
             ⏳ Karekod Bekleniyor
           </div>
         </div>
 
+        <!-- Mükerrer Okuma & GS1 Miad Algılama Çubuğu -->
+        <div id="itsSmartLiveBar" style="display: none; margin-bottom: 12px; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; align-items: center; justify-content: space-between; gap: 10px;"></div>
+
         <!-- Hızlı Talimat Kutusu -->
         <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 12px; color: #166534; display: flex; align-items: center; gap: 8px;">
           <span style="font-size: 16px;">💡</span>
-          <span><strong>İpucu:</strong> Barkod okuyucu (karekod tabancası) ile ardışık okutabilir veya eczane programınızdan (Eczanem, Byte, İlon vb.) kopyaladığınız karekod listesini doğrudan buraya yapıştırabilirsiniz. Eczacılar artık mail göndermek zorunda kalmaz!</span>
+          <span><strong>İpucu:</strong> Barkod okuyucu ile kutuları ardışık okutabilirsiniz (aynı kutu iki kez okutulursa sistem uyarır, GS1 son kullanma tarihini otomatik okur). Alıcı eczane <strong>.TXT İndir</strong> ile TEBEOS / Botanik / Eczanem / İlon programına 5 saniyede aktarabilir!</span>
         </div>
 
         <!-- Metin Alanı (Notepad) -->
         <div style="margin-bottom: 14px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
             <label for="itsNotepadTextarea" style="font-weight: 700; font-size: 13px; color: #181c32;">ITS Karekod Metni (Her satıra 1 Karekod):</label>
-            <div style="display: flex; gap: 8px;">
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" onclick="downloadItsNotepadTxt()" class="btn btn-sm" style="background: #dcfce7; color: #15803d; border: 1px solid #86efac; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;">
+                📥 .TXT İndir (Otomasyon)
+              </button>
               <button type="button" onclick="copyItsNotepadToClipboard()" class="btn btn-sm" style="background: #f1faff; color: #009ef7; border: 1px solid #b5e4fc; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 6px; cursor: pointer;">
                 📋 Tümünü Kopyala
               </button>
@@ -4260,6 +4390,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261129_1"></script>
+  <script src="app.js?v=20261201_2"></script>
 </body>
 </html>

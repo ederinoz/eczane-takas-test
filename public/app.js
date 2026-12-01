@@ -430,31 +430,51 @@ function renderMarketTables(offers) {
       ? `<span style="background: #fef3c7; color: #b45309; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 2px;" title="Özel: ${o.hedefEczaneler.join(', ')}">🎯 Özel</span>`
       : '';
 
-    // Miad gün hesabı
-    let daysHtml = '';
-    if (o.expiry) {
+    // Miad gün hesabı & Depo Yeni Sevk / Yakın Miad rozeti
+    let expiryCellHtml = '';
+    if (o.sourceType === 'depo' || o.expiry === 'DEPODAN_YENI' || !o.expiry) {
+      expiryCellHtml = `
+        <span style="background: #e0f2fe; color: #0369a1; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; display: inline-block;">🏢 Depo Yeni Sevk</span>
+        <div style="font-size: 10px; color: #64748b; margin-top: 2px;">Siparişle çekilecek</div>
+      `;
+    } else {
+      let daysHtml = '';
       const exp = new Date(o.expiry);
       const now = new Date();
       if (!isNaN(exp.getTime())) {
         const days = Math.ceil((exp - now) / (1000 * 60 * 60 * 24));
-        if (days > 0) {
+        if (days > 0 && days <= 180) {
+          daysHtml = `<div style="font-size: 10px; background: #fff1f2; color: #e11d48; font-weight: 700; margin-top: 3px; padding: 2px 6px; border-radius: 4px; display: inline-block;">🔥 Yakın Miad (${days} Gün)</div>`;
+        } else if (days > 180) {
           daysHtml = `<div style="font-size: 11px; color: #009ef7; font-weight: 600; margin-top: 2px;">${days} Gün</div>`;
         }
       }
+      expiryCellHtml = `<div style="font-size: 12px; color: #3f4254; font-weight: 500;">${escapeHtml(o.expiry)}</div>${daysHtml}`;
     }
 
-    // Katıl butonu veya Kendi Teklifiniz
+    // Katıl butonu veya Kendi Teklifiniz + WhatsApp Duyuru
     let actionBtn = '';
     if (isMine) {
-      actionBtn = '<span class="badge" style="background: #f4f6fa; color: #a1a5b7; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 4px;">Sizin Teklifiniz</span>';
+      actionBtn = `
+        <div style="display: inline-flex; align-items: center; gap: 4px;">
+          <span class="badge" style="background: #f4f6fa; color: #a1a5b7; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 4px;">Sizin Teklifiniz</span>
+          <button type="button" onclick="shareOfferOnWhatsApp('${o.id}')" title="WhatsApp Grubunda Duyur" style="background: #dcfce7; color: #15803d; border: 1px solid #86efac; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 5px; cursor: pointer;">🟢 Paylaş</button>
+        </div>
+      `;
     } else {
       actionBtn = `<button type="button" class="btn btn-sm btn-teklif-katil" onclick="openJoinOfferScreen('${o.id}')" style="background: #009ef7; color: #ffffff; font-weight: 700; font-size: 12px; padding: 5px 14px; border-radius: 6px; border: none; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,158,247,0.2);">Katıl</button>`;
     }
 
-    // Fiyat ve barem
-    const depoStr = Number(o.depoPrice || 0).toFixed(2);
-    const saleStr = Number(o.salePrice || 0).toFixed(2);
+    // Fiyat, barem ve Cebimde Kalan Net Nakit rozeti
+    const depoNum = Number(o.depoPrice || 0);
+    const saleNum = Number(o.salePrice || 0);
+    const depoStr = depoNum.toFixed(2);
+    const saleStr = saleNum.toFixed(2);
+    const boxSaving = depoNum > saleNum ? (depoNum - saleNum) : 0;
     const baremRuleStr = o.discountRule ? `<div style="font-size: 11px; color: #7e8299; margin-top: 2px;">${escapeHtml(o.discountRule)}</div>` : '';
+    const netCashBadge = boxSaving >= 0.5
+      ? `<div style="font-size: 10px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; padding: 2px 6px; border-radius: 4px; font-weight: 700; display: inline-block; margin-top: 3px;">💰 +₺${boxSaving.toFixed(2)}/kutu kâr</div>`
+      : '';
 
     // Teklif notu
     let noteHtml = '<span style="color: #d1d5db;">-</span>';
@@ -492,8 +512,7 @@ function renderMarketTables(offers) {
           ${escapeHtml(o.creatorPharmacy)}
         </td>
         <td style="text-align: center; vertical-align: middle; padding: 12px 14px;">
-          <div style="font-size: 12px; color: #3f4254; font-weight: 500;">${escapeHtml(o.expiry)}</div>
-          ${daysHtml}
+          ${expiryCellHtml}
         </td>
         <td style="text-align: right; color: #7e8299; font-size: 13px; vertical-align: middle; padding: 12px 14px;">
           ₺ ${depoStr}
@@ -501,6 +520,7 @@ function renderMarketTables(offers) {
         <td style="text-align: right; vertical-align: middle; padding: 12px 14px;">
           <div style="color: #181c32; font-weight: 600; font-size: 13px;">₺ ${saleStr}</div>
           ${baremRuleStr}
+          ${netCashBadge}
         </td>
         <td style="text-align: center; color: #7e8299; font-size: 12px; vertical-align: middle; padding: 12px 14px;">
           ${escapeHtml(o.date || '-')}
@@ -595,10 +615,22 @@ window.updateJoinScreenTotalCalc = function(prefix, optOffer) {
   const qtyInput = document.getElementById(`${prefix}JoinScreenQtyInput`);
   const qty = parseInt(qtyInput?.value, 10) || 0;
   const total = qty * (offer.salePrice || 0);
+  const depoTotal = qty * (offer.depoPrice || offer.salePrice || 0);
+  const netCashSaved = Math.max(0, depoTotal - total);
+  const pctSaved = depoTotal > 0 ? Math.round((netCashSaved / depoTotal) * 100) : 0;
 
   const calcEl = document.getElementById(`${prefix}JoinScreenTotalCalc`);
   if (calcEl) {
-    calcEl.innerText = `Toplam Tutar: ₺ ${total.toFixed(2)}`;
+    if (netCashSaved > 1) {
+      calcEl.innerHTML = `
+        <div>Toplam Tutar: <strong>₺ ${total.toFixed(2)}</strong></div>
+        <div style="margin-top: 6px; padding: 6px 10px; background: #dcfce7; color: #166534; border: 1px solid #86efac; border-radius: 6px; font-size: 12px; font-weight: 800;">
+          🎯 Depo yerine buradan alarak net ₺ ${netCashSaved.toFixed(2)} cebinizde kalıyor (%${pctSaved} ekstra kâr)
+        </div>
+      `;
+    } else {
+      calcEl.innerText = `Toplam Tutar: ₺ ${total.toFixed(2)}`;
+    }
   }
 };
 
@@ -833,7 +865,13 @@ if (formAdminNewOffer) {
     const product = document.getElementById('adminOfferProduct').value.trim();
     const quantity = parseInt(document.getElementById('adminOfferQuantity').value, 10);
     const minAlim = parseInt(document.getElementById('adminOfferMinAlim')?.value, 10) || 1;
-    const expiry = document.getElementById('adminOfferExpiry').value;
+    const sourceType = document.querySelector('input[name="adminOfferSourceType"]:checked')?.value || 'depo';
+    const rawExpiry = document.getElementById('adminOfferExpiry').value;
+    if (sourceType === 'stok' && !rawExpiry) {
+      alert('Elimdeki stoktan dağıtım seçtiğinizde lütfen ürünün Miad tarihini giriniz.');
+      return;
+    }
+    const expiry = sourceType === 'depo' ? 'DEPODAN_YENI' : rawExpiry;
     const depoPrice = parseFloat(document.getElementById('adminOfferDepoPrice').value);
     const salePrice = parseFloat(document.getElementById('adminOfferSalePrice').value);
     const adminAna = parseInt(document.getElementById('adminOfferAlimSartiAna')?.value, 10) || 1;
@@ -850,21 +888,26 @@ if (formAdminNewOffer) {
       const res = await fetch('/api/market/offers/create', {
         method: 'POST',
         headers: authHeaders(),
-        body: JSON.stringify({ product, quantity, minAlim, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, hedef, hedefEczaneler, note })
+        body: JSON.stringify({ product, quantity, minAlim, sourceType, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, hedef, hedefEczaneler, note })
       });
       const result = await res.json();
       if (!res.ok) throw new Error(result.error || 'Teklif açılamadı');
 
       msgEl.style.background = '#d1fae5';
       msgEl.style.color = '#065f46';
-      msgEl.innerText = '✅ Teklifiniz başarıyla gruba açıldı ve Pazar Yeri listesine eklendi!';
+      msgEl.innerHTML = `✅ Teklifiniz başarıyla gruba açıldı! <button type="button" onclick="shareOfferOnWhatsApp('${result.offer?.id}')" style="margin-left:10px;background:#16a34a;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-weight:700;cursor:pointer;">🟢 WhatsApp Grubunda Duyur</button>`;
       msgEl.style.display = 'block';
 
       formAdminNewOffer.reset();
+      toggleOfferSourceType('admin');
       const adminCalcBox = document.getElementById('adminOfferCalcBox');
       if (adminCalcBox) adminCalcBox.style.display = 'none';
       const adminBadge = document.getElementById('adminOfferProductBadge');
       if (adminBadge) adminBadge.style.display = 'none';
+      const conflictBox = document.getElementById('adminOfferConflictBox');
+      if (conflictBox) conflictBox.style.display = 'none';
+      const histBox = document.getElementById('adminOfferHistoryBox');
+      if (histBox) histBox.style.display = 'none';
       const ozelBox = document.getElementById('adminOfferOzelEczanelerBox');
       if (ozelBox) ozelBox.style.display = 'none';
       document.querySelectorAll('.admin-pharmacy-checklist input:checked').forEach(cb => cb.checked = false);
@@ -873,12 +916,6 @@ if (formAdminNewOffer) {
       fetchMyOffers(true);
       fetchMarketOffers();
       fetchPharmacyDashboard();
-      setTimeout(() => {
-        msgEl.style.display = 'none';
-        const adminMarketTab = document.querySelector('#adminSidebarNav .nav-link-btn[data-tab="tab-market"]');
-        if (adminMarketTab) adminMarketTab.click();
-      }, 1200);
-
     } catch (err) {
       msgEl.style.background = '#fee2e2';
       msgEl.style.color = '#991b1b';
@@ -896,7 +933,13 @@ if (formNewOffer) {
     const product = document.getElementById('offerProduct').value.trim();
     const quantity = parseInt(document.getElementById('offerQuantity').value, 10);
     const minAlim = parseInt(document.getElementById('offerMinAlim')?.value, 10) || 1;
-    const expiry = document.getElementById('offerExpiry').value;
+    const sourceType = document.querySelector('input[name="phOfferSourceType"]:checked')?.value || 'depo';
+    const rawExpiry = document.getElementById('offerExpiry').value;
+    if (sourceType === 'stok' && !rawExpiry) {
+      alert('Elimdeki stoktan dağıtım seçtiğinizde lütfen ürünün Miad tarihini giriniz.');
+      return;
+    }
+    const expiry = sourceType === 'depo' ? 'DEPODAN_YENI' : rawExpiry;
     const depoPrice = parseFloat(document.getElementById('offerDepoPrice').value);
     const salePrice = parseFloat(document.getElementById('offerSalePrice').value);
     const phAna = parseInt(document.getElementById('offerAlimSartiAna')?.value, 10) || 1;
@@ -913,21 +956,26 @@ if (formNewOffer) {
       const res = await fetch('/api/market/offers/create', {
         method: 'POST',
         headers: authHeaders(),
-        body: JSON.stringify({ product, quantity, minAlim, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, hedef, hedefEczaneler, note })
+        body: JSON.stringify({ product, quantity, minAlim, sourceType, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, hedef, hedefEczaneler, note })
       });
       const result = await res.json();
       if (!res.ok) throw new Error(result.error || 'Teklif açılamadı');
 
       msgEl.style.background = '#d1fae5';
       msgEl.style.color = '#065f46';
-      msgEl.innerText = '✅ Teklifiniz başarıyla gruba açıldı ve Pazar Yeri listesine eklendi!';
+      msgEl.innerHTML = `✅ Teklifiniz başarıyla gruba açıldı! <button type="button" onclick="shareOfferOnWhatsApp('${result.offer?.id}')" style="margin-left:10px;background:#16a34a;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-weight:700;cursor:pointer;">🟢 WhatsApp Grubunda Duyur</button>`;
       msgEl.style.display = 'block';
 
       formNewOffer.reset();
+      toggleOfferSourceType('ph');
       const calcBox = document.getElementById('offerCalcBox');
       if (calcBox) calcBox.style.display = 'none';
       const badge = document.getElementById('offerProductBadge');
       if (badge) badge.style.display = 'none';
+      const conflictBox = document.getElementById('phOfferConflictBox');
+      if (conflictBox) conflictBox.style.display = 'none';
+      const histBox = document.getElementById('phOfferHistoryBox');
+      if (histBox) histBox.style.display = 'none';
       const ozelBox = document.getElementById('offerOzelEczanelerBox');
       if (ozelBox) ozelBox.style.display = 'none';
       document.querySelectorAll('.ph-pharmacy-checklist input:checked').forEach(cb => cb.checked = false);
@@ -936,13 +984,6 @@ if (formNewOffer) {
       fetchMyOffers(true);
       fetchMarketOffers();
       fetchPharmacyDashboard();
-      setTimeout(() => {
-        msgEl.style.display = 'none';
-        // Pazar yerine geç
-        const marketTabBtn = document.querySelector('.ph-nav-link[data-phtab="ph-tab-market"]');
-        if (marketTabBtn) marketTabBtn.click();
-      }, 1500);
-
     } catch (err) {
       msgEl.style.background = '#fee2e2';
       msgEl.style.color = '#991b1b';
@@ -2798,6 +2839,10 @@ window.clearSelectedProduct = function(prefix = 'ph') {
   if (window.lastDepoData) {
     window.lastDepoData[prefix] = null;
   }
+  const cBox = document.getElementById(prefix === 'admin' ? 'adminOfferConflictBox' : 'phOfferConflictBox');
+  if (cBox) cBox.style.display = 'none';
+  const hBox = document.getElementById(prefix === 'admin' ? 'adminOfferHistoryBox' : 'phOfferHistoryBox');
+  if (hBox) hBox.style.display = 'none';
 
   if (prefix === 'admin' && typeof calcAdminOffer === 'function') calcAdminOffer();
   if (prefix === 'ph' && typeof calcOffer === 'function') calcOffer();
@@ -2881,9 +2926,11 @@ window.toggleProductDropdown = async function(prefix = 'ph', event) {
         if (prefix === 'admin') {
           if (typeof calcAdminOffer === 'function') calcAdminOffer();
           queryLiveDepoForOffer(item, 'admin');
+          if (typeof fetchProductIntelligenceForOffer === 'function') fetchProductIntelligenceForOffer(item.name, 'admin');
         } else {
           if (typeof calcOffer === 'function') calcOffer();
           queryLiveDepoForOffer(item, 'ph');
+          if (typeof fetchProductIntelligenceForOffer === 'function') fetchProductIntelligenceForOffer(item.name, 'ph');
         }
       });
     });
@@ -2978,6 +3025,7 @@ const calcAdminOffer = setupDynamicPricingCalculator('adminOfferDepoPrice', 'adm
 setupProductAutocomplete('offerProduct', 'offerProductDropdown', 'offerProductBadge', 'offerDepoPrice', (item) => { 
   if (calcOffer) calcOffer(); 
   queryLiveDepoForOffer(item, 'ph');
+  if (typeof fetchProductIntelligenceForOffer === 'function') fetchProductIntelligenceForOffer(item.name, 'ph');
 });
 setupProductAutocomplete('uniOfferProduct', 'uniOfferProductDropdown', 'uniOfferProductBadge', 'uniOfferDepoPrice', (item) => { 
   if (calcUniOffer) calcUniOffer(); 
@@ -2986,6 +3034,7 @@ setupProductAutocomplete('uniOfferProduct', 'uniOfferProductDropdown', 'uniOffer
 setupProductAutocomplete('adminOfferProduct', 'adminOfferProductDropdown', 'adminOfferProductBadge', 'adminOfferDepoPrice', (item) => { 
   if (calcAdminOffer) calcAdminOffer(); 
   queryLiveDepoForOffer(item, 'admin');
+  if (typeof fetchProductIntelligenceForOffer === 'function') fetchProductIntelligenceForOffer(item.name, 'admin');
 });
 
 // Başlangıç Kontrolü
@@ -3027,6 +3076,10 @@ document.addEventListener('click', (e) => {
 });
 
 window.navigateToTab = function(key) {
+  // Personel / Kargo Modu aktifse sadece Alımlarım ve Gönderimlerim sekmelerine izin ver
+  if (window.isStaffModeActive && !['deliveries', 'gonderimler', 'my-purchases', 'alimlarim'].includes(key)) {
+    key = 'deliveries';
+  }
   const isAdmin = currentUser && currentUser.role === 'admin';
 
   // Sayfa bölünmesini önlemek için TÜM sekmeleri temizle
@@ -3110,10 +3163,11 @@ window.navigateToTab = function(key) {
     }
 
     const analyticsKeys = ['products', 'savings', 'scorecard', 'trust', 'leverage', 'grup-finansmani', 'ai', 'procurement', 'turnover', 'analytics'];
+    const smartToolKeys = ['smart-demands', 'smart-watchlist', 'smart-advisor'];
     const isAnalyticsSub = analyticsKeys.includes(key) || targetId === 'tab-leverage';
 
     const adminDrop = document.getElementById('adminAnalyticsDropdown');
-    if (isAnalyticsSub) {
+    if (isAnalyticsSub || smartToolKeys.includes(key)) {
       if (adminDrop) adminDrop.classList.add('open');
       document.querySelectorAll('#adminAnalyticsSubmenu .submenu-link-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.tab === targetId);
@@ -3136,6 +3190,10 @@ window.navigateToTab = function(key) {
     } else {
       if (periodBar) periodBar.style.display = 'none';
     }
+
+    if (key === 'smart-demands' && typeof loadSmartDemandsView === 'function') loadSmartDemandsView('admin');
+    if (key === 'smart-watchlist' && typeof loadSmartWatchlistView === 'function') loadSmartWatchlistView('admin');
+    if (key === 'smart-advisor' && typeof loadSmartAdvisorView === 'function') loadSmartAdvisorView('admin');
 
     if (key === 'market' || key === 'acilan-teklifler') fetchMarketOffers('', true);
     if (key === 'my-offers' || key === 'tekliflerim') fetchMyOffers();
@@ -3175,7 +3233,10 @@ window.navigateToTab = function(key) {
       'depo-baglantilari': 'ph-tab-depo-credentials',
       'external-credentials': 'ph-tab-external-credentials',
       'password': 'ph-tab-password',
-      'sifre-degistir': 'ph-tab-password'
+      'sifre-degistir': 'ph-tab-password',
+      'smart-demands': 'ph-tab-smart-demands',
+      'smart-watchlist': 'ph-tab-smart-watchlist',
+      'smart-advisor': 'ph-tab-smart-advisor'
     };
     const targetId = phMap[key] || key;
     const targetEl = document.getElementById(targetId);
@@ -3184,6 +3245,13 @@ window.navigateToTab = function(key) {
     const navBtn = document.querySelector(`.ph-nav-link[data-phtab="${targetId}"]`) ||
                     document.querySelector(`.ph-sub-link[data-phtab="${targetId}"]`);
     if (navBtn) navBtn.classList.add('active');
+
+    if (['smart-demands', 'smart-watchlist', 'smart-advisor', 'karne', 'analytics'].includes(key)) {
+      const anDrop = document.getElementById('phAnalyticsDropdown');
+      if (anDrop) anDrop.classList.add('open');
+      const anBtn = document.getElementById('btnPhAnalyticsToggle');
+      if (anBtn) anBtn.classList.add('active');
+    }
 
     if (key === 'profile' || key === 'depo-credentials' || key === 'depo-baglantilari' || key === 'password' || key === 'sifre-degistir' || key === 'external-credentials') {
       const profDrop = document.getElementById('phProfileDropdown');
@@ -3204,6 +3272,9 @@ window.navigateToTab = function(key) {
     if (key === 'profile') populateProfileTab();
     if (key === 'depo-credentials' || key === 'depo-baglantilari') fetchUserDepoCredentials('ph');
     if (key === 'external-credentials') loadExternalCredentials();
+    if (key === 'smart-demands' && typeof loadSmartDemandsView === 'function') loadSmartDemandsView('ph');
+    if (key === 'smart-watchlist' && typeof loadSmartWatchlistView === 'function') loadSmartWatchlistView('ph');
+    if (key === 'smart-advisor' && typeof loadSmartAdvisorView === 'function') loadSmartAdvisorView('ph');
   }
 
   closeMobileSidebar();
@@ -4775,32 +4846,30 @@ window.switchDepoProvider = function(prefix = 'ph', provider = 'selcuk') {
 
   const btnSelcuk = document.getElementById(prefix === 'admin' ? 'adminDepoTabSelcuk' : 'phDepoTabSelcuk');
   const btnAlliance = document.getElementById(prefix === 'admin' ? 'adminDepoTabAlliance' : 'phDepoTabAlliance');
+  const btnIskoop = document.getElementById(prefix === 'admin' ? 'adminDepoTabIskoop' : 'phDepoTabIskoop');
   const titleEl = document.getElementById(prefix === 'admin' ? 'adminDepoTitle' : 'phDepoTitle');
 
-  if (provider === 'selcuk') {
-    if (btnSelcuk) {
-      btnSelcuk.style.background = '#2563eb';
-      btnSelcuk.style.color = '#ffffff';
-      btnSelcuk.style.borderColor = '#1d4ed8';
+  const setBtnStyle = (btn, active, activeBg = '#2563eb', activeBorder = '#1d4ed8') => {
+    if (!btn) return;
+    if (active) {
+      btn.style.background = activeBg;
+      btn.style.color = '#ffffff';
+      btn.style.borderColor = activeBorder;
+    } else {
+      btn.style.background = '#ffffff';
+      btn.style.color = '#334155';
+      btn.style.borderColor = '#cbd5e1';
     }
-    if (btnAlliance) {
-      btnAlliance.style.background = '#ffffff';
-      btnAlliance.style.color = '#334155';
-      btnAlliance.style.borderColor = '#cbd5e1';
-    }
-    if (titleEl) titleEl.innerText = '🏛️ Selçuk Ecza Webdepo (Canlı Hızlı Sipariş & Kampanyalar)';
-  } else {
-    if (btnSelcuk) {
-      btnSelcuk.style.background = '#ffffff';
-      btnSelcuk.style.color = '#334155';
-      btnSelcuk.style.borderColor = '#cbd5e1';
-    }
-    if (btnAlliance) {
-      btnAlliance.style.background = '#2563eb';
-      btnAlliance.style.color = '#ffffff';
-      btnAlliance.style.borderColor = '#1d4ed8';
-    }
-    if (titleEl) titleEl.innerText = '🏥 Alliance Healthcare (Cencora Canlı Hızlı Sipariş & Kampanyalar)';
+  };
+
+  setBtnStyle(btnSelcuk, provider === 'selcuk');
+  setBtnStyle(btnAlliance, provider === 'alliance');
+  setBtnStyle(btnIskoop, provider === 'iskoop', '#16a34a', '#15803d');
+
+  if (titleEl) {
+    if (provider === 'selcuk') titleEl.innerText = '🏛️ Selçuk Ecza Webdepo (Canlı Hızlı Sipariş & Kampanyalar)';
+    else if (provider === 'alliance') titleEl.innerText = '🏥 Alliance Healthcare (Cencora Canlı Hızlı Sipariş & Kampanyalar)';
+    else if (provider === 'iskoop') titleEl.innerText = '🟢 İskoop (İstanbul Ecza Koop Canlı SAP Sipariş & Kampanyalar)';
   }
 
   const barcode = window.lastQueriedBarcode[prefix];
@@ -4817,6 +4886,7 @@ async function fetchUserDepoCredentials(prefix = 'admin') {
     const creds = await res.json();
     const selcuk = creds.selcuk || {};
     const alliance = creds.alliance || {};
+    const iskoop = creds.iskoop || {};
 
     // Selçuk ecza alanları
     const userInput = document.getElementById(prefix === 'admin' ? 'adminSelcukUser' : 'phSelcukUser');
@@ -4846,6 +4916,19 @@ async function fetchUserDepoCredentials(prefix = 'admin') {
       alBadge.innerText = alliance.status === 'CONNECTED' ? '● Aktif / Bağlı' : '● Hazır';
       alBadge.style.background = '#e8fff3';
       alBadge.style.color = '#50cd89';
+    }
+
+    // İskoop alanları
+    const iskUserInput = document.getElementById(prefix === 'admin' ? 'adminIskoopUser' : 'phIskoopUser');
+    const iskPassInput = document.getElementById(prefix === 'admin' ? 'adminIskoopPass' : 'phIskoopPass');
+    const iskBadge = document.getElementById(prefix === 'admin' ? 'adminIskoopBadge' : 'phIskoopBadge');
+
+    if (iskUserInput && iskoop.username) iskUserInput.value = iskoop.username;
+    if (iskPassInput && iskoop.password) iskPassInput.value = iskoop.password;
+    if (iskBadge) {
+      iskBadge.innerText = iskoop.status === 'CONNECTED' ? '● Aktif / Bağlı' : '● Hazır';
+      iskBadge.style.background = '#e8fff3';
+      iskBadge.style.color = '#50cd89';
     }
   } catch (err) {
     console.error('Depo kimlik bilgisi yükleme hatası:', err);
@@ -4948,7 +5031,54 @@ window.handleSaveAllianceCreds = async function(e, prefix = 'admin') {
   }
 };
 
-// 3. Depo Bağlantısını Test Et (Selçuk veya Alliance)
+// 2.2 Kullanıcının İskoop Bilgilerini Kaydet
+window.handleSaveIskoopCreds = async function(e, prefix = 'admin') {
+  if (e) e.preventDefault();
+  const username = document.getElementById(prefix === 'admin' ? 'adminIskoopUser' : 'phIskoopUser').value.trim();
+  const password = document.getElementById(prefix === 'admin' ? 'adminIskoopPass' : 'phIskoopPass').value;
+  const statusBox = document.getElementById(prefix === 'admin' ? 'adminIskoopStatusBox' : 'phIskoopStatusBox');
+
+  if (!username || !password) {
+    alert('Ortak numarası ve şifre zorunludur.');
+    return;
+  }
+
+  try {
+    const payload = {
+      iskoop: {
+        enabled: true,
+        username,
+        password,
+        status: 'CONNECTED',
+        lastUpdated: new Date().toISOString()
+      }
+    };
+    const res = await fetch('/api/user/depo-credentials', {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify(payload)
+    });
+    const d = await res.json();
+    if (d.success) {
+      if (statusBox) {
+        statusBox.style.display = 'block';
+        statusBox.style.background = '#e8fff3';
+        statusBox.style.border = '1px solid #bbf7d0';
+        statusBox.style.color = '#166534';
+        statusBox.innerText = '✅ İskoop giriş bilgileriniz başarıyla kaydedildi!';
+      }
+      const accBadge = document.getElementById(prefix === 'admin' ? 'adminDepoAccountBadge' : 'phDepoAccountBadge');
+      if (accBadge && window.currentDepoProvider[prefix] === 'iskoop') accBadge.innerText = `Kullanıcı: ${username}`;
+      alert('İskoop (İstanbul Ecza Koop) giriş bilgileriniz kaydedildi.');
+    } else {
+      alert('Kayıt hatası: ' + (d.error || 'Bilinmeyen hata'));
+    }
+  } catch (err) {
+    alert('Sunucu hatası: ' + err.message);
+  }
+};
+
+// 3. Depo Bağlantısını Test Et (Selçuk, Alliance veya İskoop)
 async function testDepoConnection(warehouse = 'selcuk', prefix = 'admin') {
   let payload = { warehouse };
   let statusBox;
@@ -4959,6 +5089,12 @@ async function testDepoConnection(warehouse = 'selcuk', prefix = 'admin') {
     const password = document.getElementById(prefix === 'admin' ? 'adminAlliancePass' : 'phAlliancePass')?.value;
     statusBox = document.getElementById(prefix === 'admin' ? 'adminAllianceStatusBox' : 'phAllianceStatusBox');
     payload.pharmacyCode = pharmacyCode;
+    payload.username = username;
+    payload.password = password;
+  } else if (warehouse === 'iskoop') {
+    const username = document.getElementById(prefix === 'admin' ? 'adminIskoopUser' : 'phIskoopUser')?.value.trim();
+    const password = document.getElementById(prefix === 'admin' ? 'adminIskoopPass' : 'phIskoopPass')?.value;
+    statusBox = document.getElementById(prefix === 'admin' ? 'adminIskoopStatusBox' : 'phIskoopStatusBox');
     payload.username = username;
     payload.password = password;
   } else {
@@ -5285,6 +5421,17 @@ window.openItsNotepadModal = function(transactionKey, isReadOnly = false) {
     actionButtons.style.display = isReadOnly ? 'none' : 'flex';
   }
 
+  // Karşı Eczane GLN Bilgisini Göster
+  const counterparty = isReadOnly ? (item.seller || item.ekleyen || '') : (item.buyer || item.katilan || '');
+  const roleLabelEl = document.getElementById('itsCounterpartyRoleLabel');
+  const glnEl = document.getElementById('itsCounterpartyGlnText');
+  if (roleLabelEl) roleLabelEl.innerText = isReadOnly ? 'Gönderici GLN' : 'Alıcı GLN';
+  if (glnEl) {
+    const map = window.cachedGlnMap || {};
+    const foundGln = map[counterparty] || map[(counterparty || '').toLowerCase().trim()] || '-';
+    glnEl.innerText = foundGln;
+  }
+
   window.handleItsNotepadInput();
 
   modal.classList.add('active');
@@ -5299,38 +5446,116 @@ window.closeItsNotepadModal = function() {
   currentItsShipment = null;
 };
 
+window.parseGs1ExpiryClient = function(lines) {
+  for (const raw of lines) {
+    const m = raw.match(/\(17\)(\d{2})(\d{2})(\d{2})/) || raw.match(/^01\d{14}17(\d{2})(\d{2})(\d{2})/);
+    if (m) {
+      const year = 2000 + parseInt(m[1], 10);
+      const mm = parseInt(m[2], 10);
+      let dd = parseInt(m[3], 10);
+      if (mm >= 1 && mm <= 12) {
+        if (dd === 0) dd = new Date(year, mm, 0).getDate();
+        return `${year}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+      }
+    }
+  }
+  return null;
+};
+
+window.deduplicateItsNotepad = function() {
+  const textarea = document.getElementById('itsNotepadTextarea');
+  if (!textarea || textarea.readOnly) return;
+  const unique = Array.from(new Set(textarea.value.split('\n').map(l => l.trim()).filter(Boolean)));
+  textarea.value = unique.join('\n');
+  window.handleItsNotepadInput();
+};
+
 window.handleItsNotepadInput = function() {
   const textarea = document.getElementById('itsNotepadTextarea');
   const targetKutu = currentItsShipment ? (currentItsShipment.quantity || 1) : 1;
   const rawText = textarea ? textarea.value : '';
 
-  // Satırları ayır ve temizle
   const lines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
-  const count = lines.length;
+  const uniqueSet = new Set(lines);
+  const uniqueCount = uniqueSet.size;
+  const dupCount = lines.length - uniqueCount;
 
   const countEl = document.getElementById('itsNotepadCurrentCount');
-  if (countEl) countEl.innerText = `${count} Karekod`;
+  if (countEl) countEl.innerText = `${uniqueCount} Karekod`;
+
+  const smartBar = document.getElementById('itsSmartLiveBar');
+  const detectedExpiry = window.parseGs1ExpiryClient(lines);
+  if (smartBar) {
+    if (dupCount > 0) {
+      smartBar.style.display = 'flex';
+      smartBar.style.background = '#fef2f2';
+      smartBar.style.border = '1px solid #fca5a5';
+      smartBar.style.color = '#b91c1c';
+      smartBar.innerHTML = `
+        <span>🚨 DİKKAT: <strong>${dupCount} adet mükerrer (aynı kutu)</strong> karekod okutuldu!</span>
+        <button type="button" onclick="deduplicateItsNotepad()" style="background:#dc2626;color:#fff;border:none;border-radius:5px;padding:3px 10px;font-size:11px;font-weight:700;cursor:pointer;">✨ Çiftleri Temizle</button>
+      `;
+    } else if (detectedExpiry) {
+      smartBar.style.display = 'flex';
+      smartBar.style.background = '#eff6ff';
+      smartBar.style.border = '1px solid #93c5fd';
+      smartBar.style.color = '#1e40af';
+      smartBar.innerHTML = `<span>📅 GS1 Karekoddan Otomatik Okunan Miad: <strong>${detectedExpiry}</strong></span>`;
+    } else {
+      smartBar.style.display = 'none';
+    }
+  }
 
   const statusBadge = document.getElementById('itsNotepadStatusBadge');
   if (statusBadge) {
-    if (count === 0) {
+    if (uniqueCount === 0) {
       statusBadge.style.background = '#fef9c3';
       statusBadge.style.color = '#854d0e';
       statusBadge.innerText = '⏳ Karekod Bekleniyor';
-    } else if (count === targetKutu) {
+    } else if (uniqueCount === targetKutu) {
       statusBadge.style.background = '#dcfce7';
       statusBadge.style.color = '#15803d';
-      statusBadge.innerText = `✅ Tamamlandı (${count}/${targetKutu} Kutu)`;
-    } else if (count < targetKutu) {
+      statusBadge.innerText = `✅ Tamamlandı (${uniqueCount}/${targetKutu} Kutu)`;
+    } else if (uniqueCount < targetKutu) {
       statusBadge.style.background = '#fed7aa';
       statusBadge.style.color = '#9a3412';
-      statusBadge.innerText = `⚠️ Eksik: ${targetKutu - count} Karekod Daha Gerekli`;
+      statusBadge.innerText = `⚠️ Eksik: ${targetKutu - uniqueCount} Karekod Daha Gerekli`;
     } else {
       statusBadge.style.background = '#e0f2fe';
       statusBadge.style.color = '#0369a1';
-      statusBadge.innerText = `ℹ️ ${count}/${targetKutu} Kutu (${count - targetKutu} Fazla Okutuldu)`;
+      statusBadge.innerText = `ℹ️ ${uniqueCount}/${targetKutu} Kutu (${uniqueCount - targetKutu} Fazla Okutuldu)`;
     }
   }
+};
+
+window.copyCounterpartyGln = function() {
+  const gln = document.getElementById('itsCounterpartyGlnText')?.innerText?.trim();
+  if (!gln || gln === '-') {
+    alert('GLN numarası bulunamadı.');
+    return;
+  }
+  navigator.clipboard?.writeText(gln);
+  alert(`✅ Eczane GLN Kodu kopyalandı: ${gln}`);
+};
+
+window.downloadItsNotepadTxt = function() {
+  const textarea = document.getElementById('itsNotepadTextarea');
+  const lines = Array.from(new Set((textarea ? textarea.value : '').split('\n').map(l => l.trim()).filter(Boolean)));
+  if (lines.length === 0) {
+    alert('İndirilecek karekod bulunamadı.');
+    return;
+  }
+  const prod = (currentItsShipment?.productName || currentItsShipment?.product || 'TAKAS_ITS').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 30);
+  const gln = document.getElementById('itsCounterpartyGlnText')?.innerText?.trim() || '';
+  const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `ITS_${prod}_${gln !== '-' ? gln + '_' : ''}${lines.length}Adet.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 };
 
 window.copyItsNotepadToClipboard = function() {
@@ -5378,8 +5603,8 @@ window.submitItsNotepad = async function(andSend = false) {
 
   try {
     if (andSend) {
-      // Hem kaydet hem kargoya ver
-      const res = await fetch('/api/market/shipments/send', {
+      // Önce karekodları kaydet, ardından Depo mu Plasiyer mi seçim penceresini aç!
+      const res = await fetch('/api/market/shipments/its', {
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({
@@ -5389,12 +5614,13 @@ window.submitItsNotepad = async function(andSend = false) {
         })
       });
       const result = await res.json();
-      if (!res.ok) throw new Error(result.error || 'İşlem başarısız');
+      if (!res.ok) throw new Error(result.error || 'Karekod kaydedilemedi');
 
-      alert(`✅ ${lines.length} adet ITS karekodu kaydedildi ve paket başarıyla gönderildi olarak işaretlendi!\n\nAlıcı eczane artık mail beklemeden doğrudan kendi panelinden karekodları tek tıkla kopyalayabilir.`);
       window.closeItsNotepadModal();
       await fetchMyDeliveries(true);
-      if (typeof fetchPharmacyDeliveries === 'function') fetchPharmacyDeliveries();
+      if (typeof handleSendShipment === 'function') {
+        handleSendShipment(key);
+      }
     } else {
       // Yalnızca karekodları kaydet
       const res = await fetch('/api/market/shipments/its', {
@@ -5847,9 +6073,681 @@ window.loadAdminExternalSummary = async function() {
   }
 };
 
-// Sayfa yüklendiğinde veya profil açıldığında kasayı yükle
+// Sayfa yüklendiğinde veya profil açıldığında kasayı ve akıllı sistemleri başlat
 document.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => {
     if (typeof loadExternalCredentials === 'function') loadExternalCredentials();
-  }, 1000);
+    if (typeof initSmartPlatformFeatures === 'function') initSmartPlatformFeatures();
+  }, 800);
 });
+
+// ============================================================================
+// YENİ NESİL AKILLI PLATFORM MODÜLLERİ (Madde 3, 4, 6, 7, 8, 9, 11, 12, 13, 14)
+// ============================================================================
+window.cachedGlnMap = {};
+window.isStaffModeActive = localStorage.getItem('takas_staff_mode') === '1';
+
+window.initSmartPlatformFeatures = async function() {
+  // 1. GLN Haritasını Önbelleğe Al
+  try {
+    const gRes = await fetch('/api/pharmacy/gln-map', { headers: authHeaders() });
+    if (gRes.ok) window.cachedGlnMap = await gRes.json();
+  } catch (e) {}
+
+  // 2. Personel Modu Önceden Açık Bırakıldıysa Uygula
+  applyStaffModeUI(window.isStaffModeActive);
+
+  // 3. Watchlist Zilini ve Admin Kaçak İşlem Radarını Kontrol Et
+  refreshWatchlistBell();
+  checkAdminUnauthorizedRadar();
+
+  // 4. Tam Otomatik Arka Plan Veri Yenileme (30 saniyede bir sessiz nabız - Madde 4)
+  startSilentAutoSync();
+};
+
+// --- MADDE 14: HIZLI TEKLİF KAYNAĞI (DEPODAN ÇEKİLECEK VS ELİMDEKİ STOK) ---
+window.toggleOfferSourceType = function(prefix = 'ph') {
+  const isAdm = prefix === 'admin';
+  const radioName = isAdm ? 'adminOfferSourceType' : 'phOfferSourceType';
+  const selected = document.querySelector(`input[name="${radioName}"]:checked`)?.value || 'depo';
+
+  const expGroup = document.getElementById(isAdm ? 'adminOfferExpiryGroup' : 'phOfferExpiryGroup');
+  const expInput = document.getElementById(isAdm ? 'adminOfferExpiry' : 'offerExpiry');
+  const depoInfo = document.getElementById(isAdm ? 'adminSourceDepoInfo' : 'phSourceDepoInfo');
+  const lblDepo = document.getElementById(isAdm ? 'lblAdminSourceDepo' : 'lblPhSourceDepo');
+  const lblStok = document.getElementById(isAdm ? 'lblAdminSourceStok' : 'lblPhSourceStok');
+
+  if (selected === 'depo') {
+    if (expGroup) expGroup.style.display = 'none';
+    if (expInput) expInput.required = false;
+    if (depoInfo) depoInfo.style.display = 'block';
+    if (lblDepo) { lblDepo.style.border = '2px solid #0284c7'; lblDepo.style.background = '#f0f9ff'; lblDepo.style.color = '#0369a1'; lblDepo.style.fontWeight = '700'; }
+    if (lblStok) { lblStok.style.border = '1px solid #e4e6ef'; lblStok.style.background = '#ffffff'; lblStok.style.color = '#475569'; lblStok.style.fontWeight = '600'; }
+  } else {
+    if (expGroup) expGroup.style.display = 'block';
+    if (expInput) expInput.required = true;
+    if (depoInfo) depoInfo.style.display = 'none';
+    if (lblStok) { lblStok.style.border = '2px solid #16a34a'; lblStok.style.background = '#f0fdf4'; lblStok.style.color = '#15803d'; lblStok.style.fontWeight = '700'; }
+    if (lblDepo) { lblDepo.style.border = '1px solid #e4e6ef'; lblDepo.style.background = '#ffffff'; lblDepo.style.color = '#475569'; lblDepo.style.fontWeight = '600'; }
+  }
+};
+
+// --- MADDE 7 & 8: AÇIK TEKLİF ÇAKIŞMA UYARISI + GEÇMİŞ BAREM PUSULASI ---
+window.fetchProductIntelligenceForOffer = async function(productName, prefix = 'ph') {
+  if (!productName || productName.trim().length < 3) return;
+  const conflictBox = document.getElementById(prefix === 'admin' ? 'adminOfferConflictBox' : 'phOfferConflictBox');
+  const historyBox = document.getElementById(prefix === 'admin' ? 'adminOfferHistoryBox' : 'phOfferHistoryBox');
+
+  try {
+    const res = await fetch(`/api/market/product-intelligence?product=${encodeURIComponent(productName.trim())}`, {
+      headers: authHeaders()
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+
+    // 1. Esnek Açık Teklif Uyarısı
+    if (conflictBox) {
+      if (data.activeConflicts && data.activeConflicts.length > 0) {
+        const itemsHtml = data.activeConflicts.map(c => {
+          const miadTag = c.sourceType === 'depo' || c.expiry === 'DEPODAN_YENI' ? 'Depo Yeni Sevk' : c.expiry;
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:#ffffff;border:1px solid #fde68a;border-radius:6px;margin-top:6px;gap:8px;flex-wrap:wrap;">
+              <div>
+                <strong style="color:#b45309;">${escapeHtml(c.creatorPharmacy)}</strong> — Kalan: <strong>${c.kalan} Kutu</strong> | 
+                Fiyat: <strong>₺${Number(c.salePrice).toFixed(2)}</strong> (${escapeHtml(c.discountRule)}) | Miad: ${escapeHtml(miadTag)}
+              </div>
+              <button type="button" onclick="openJoinOfferScreen('${c.id}')" style="background:#0284c7;color:#fff;border:none;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;">👉 Bu Teklife Katıl</button>
+            </div>
+          `;
+        }).join('');
+
+        conflictBox.innerHTML = `
+          <div style="font-weight:800;font-size:12px;color:#b45309;margin-bottom:4px;">
+            ⚠️ DİKKAT: Bu İlaç İçin Şu Anda Açık Teklif Bulunuyor!
+          </div>
+          <div style="font-size:11px;color:#92400e;">
+            Dilerseniz mevcut teklifin bitmesini bekleyebilir, doğrudan o teklife katılabilir veya farklı barem/miad şartınız varsa yine de yeni teklifinizi açabilirsiniz:
+          </div>
+          ${itemsHtml}
+        `;
+        conflictBox.style.display = 'block';
+      } else {
+        conflictBox.style.display = 'none';
+      }
+    }
+
+    // 2. Geçmiş Teklif & Barem Hafızası (Ticari Sır Korumalı)
+    if (historyBox) {
+      if (data.history && data.history.length > 0) {
+        const rowsHtml = data.history.map(h => `
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:6px 4px;font-size:11px;color:#64748b;">${escapeHtml(h.date || '-')}</td>
+            <td style="padding:6px 4px;font-size:11px;font-weight:700;color:#1e293b;">${escapeHtml(h.creatorPharmacy)}</td>
+            <td style="padding:6px 4px;font-size:11px;">
+              <span style="background:#e0f2fe;color:#0369a1;padding:2px 6px;border-radius:4px;font-weight:700;">${escapeHtml(h.discountRule)}</span>
+              <div style="font-size:10px;color:#16a34a;font-weight:700;margin-top:2px;">Depo altı %${h.advantagePercent} avantaj</div>
+            </td>
+            <td style="padding:6px 4px;font-size:11px;font-weight:700;text-align:right;color:#0f172a;">₺${Number(h.salePrice).toFixed(2)}</td>
+            <td style="padding:6px 4px;font-size:11px;text-align:right;font-weight:700;color:#15803d;">${escapeHtml(h.fillStatus)}</td>
+          </tr>
+        `).join('');
+
+        historyBox.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-weight:800;font-size:13px;color:#0f172a;">📜 Bu İlacın Grup Geçmişi & Barem Pusulası</span>
+            <span style="font-size:10px;background:#dcfce7;color:#166534;padding:2px 7px;border-radius:4px;font-weight:700;">Son ${data.history.length} Kayıt</span>
+          </div>
+          <div style="font-size:11px;color:#64748b;margin-bottom:8px;">
+            İlaç zamlarından yanılmamak için TL fiyatıyla birlikte <strong>Barem Şartı</strong> ve <strong>Depo Altı % Avantaj</strong> oranını baz alabilirsiniz:
+          </div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;">
+              <thead>
+                <tr style="border-bottom:2px solid #cbd5e1;text-align:left;font-size:10px;color:#64748b;text-transform:uppercase;">
+                  <th style="padding:4px;">Tarih</th>
+                  <th style="padding:4px;">Açan Eczane</th>
+                  <th style="padding:4px;">Barem & % Kâr</th>
+                  <th style="padding:4px;text-align:right;">Birim</th>
+                  <th style="padding:4px;text-align:right;">Sonuç</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+        historyBox.style.display = 'block';
+      } else {
+        historyBox.innerHTML = `
+          <div style="font-size:12px;color:#64748b;font-weight:600;">
+            📜 <strong>Grup Geçmişi:</strong> Bu ilaç için henüz kapanmış geçmiş teklif kaydı bulunmuyor (İlk teklifi siz açıyorsunuz).
+          </div>
+        `;
+        historyBox.style.display = 'block';
+      }
+    }
+  } catch (e) {}
+};
+
+// --- WHATSAPP GRUP DUYURU KARTI ---
+window.shareOfferOnWhatsApp = function(offerId) {
+  const all = [...(currentMarketOffers || []), ...(myOffersCache || [])];
+  const o = all.find(x => String(x.id) === String(offerId));
+  if (!o) {
+    alert('Teklif bilgisi bulunamadı.');
+    return;
+  }
+  const depo = Number(o.depoPrice || 0);
+  const sale = Number(o.salePrice || 0);
+  const advPct = depo > sale && depo > 0 ? Math.round(((depo - sale) / depo) * 100) : 0;
+  const miadInfo = (o.sourceType === 'depo' || o.expiry === 'DEPODAN_YENI') ? '🏢 Depo Yeni Sevk' : o.expiry;
+
+  const text =
+    `💊 *YENİ GRUP TEKLİFİ AÇILDI* (#${o.id})\n` +
+    `🏥 *Açan:* ${o.creatorPharmacy}\n` +
+    `📦 *Ürün:* ${o.product}\n` +
+    `🔢 *Adet:* ${o.kalan} Kutu (Min. Alım: ${o.minAlim || 1})\n` +
+    `💰 *Depo:* ${depo.toFixed(2)} TL ➔ *Takas:* ${sale.toFixed(2)} TL ${o.discountRule || ''}\n` +
+    (advPct > 0 ? `🎯 *Avantaj:* Depo fiyatının %${advPct} altında!\n` : '') +
+    `📅 *Kaynak/Miad:* ${miadInfo}\n` +
+    `👉 Katılmak için portal linki: ${window.location.origin}`;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      alert('✅ Şık WhatsApp grup duyuru mesajı panoya kopyalandı!\nWhatsApp grubuna doğrudan yapıştırıp gönderebilirsiniz.');
+    }).catch(() => prompt('WhatsApp mesajını kopyalayın:', text));
+  } else {
+    prompt('WhatsApp mesajını kopyalayın:', text);
+  }
+};
+
+// --- MADDE 11: PERSONEL / KARGO MODU (BAKİYE GİZLİ MOD) ---
+window.toggleStaffMode = function() {
+  if (!window.isStaffModeActive) {
+    const pin = prompt('🔒 Personel / Kargo Moduna geçiliyor.\n\nBu modda tüm TL cari bakiyeler, grup bakiyesi ve analizler gizlenir; yalnızca Gönderimlerim, Alımlarım ve Karekod Okutma açık kalır.\n\nPersonel modundan geri çıkmak için 4 haneli bir Eczacı Kilidi belirleyin (boş bırakırsanız şifresiz çıkılır):', '');
+    if (pin === null) return;
+    if (pin.trim()) localStorage.setItem('takas_staff_pin', pin.trim());
+    else localStorage.removeItem('takas_staff_pin');
+
+    window.isStaffModeActive = true;
+    localStorage.setItem('takas_staff_mode', '1');
+    applyStaffModeUI(true);
+  } else {
+    const savedPin = localStorage.getItem('takas_staff_pin');
+    if (savedPin) {
+      const entered = prompt('🔑 Tam Yetkili Eczacı Moduna dönmek için belirlediğiniz kilit şifresini giriniz:');
+      if (entered === null) return;
+      if (entered.trim() !== savedPin) {
+        alert('❌ Hatalı kilit şifresi! Personel modu aktif kalmaya devam ediyor.');
+        return;
+      }
+    }
+    window.isStaffModeActive = false;
+    localStorage.setItem('takas_staff_mode', '0');
+    applyStaffModeUI(false);
+  }
+};
+
+function applyStaffModeUI(active) {
+  const btn = document.getElementById('btnStaffModeToggle');
+  const icon = document.getElementById('staffModeIcon');
+  const lbl = document.getElementById('staffModeLabel');
+  const topLinks = document.querySelector('.et-top-nav-links');
+
+  // Gizlenecek menü sekmeleri (Sadece Alımlarım ve Gönderimlerim kalır)
+  const allowedTabs = new Set(['tab-deliveries', 'tab-my-purchases', 'ph-tab-deliveries', 'ph-tab-my-purchases']);
+  document.querySelectorAll('#adminSidebarNav .nav-link-btn, #phSidebarNav .ph-nav-link').forEach(el => {
+    const t = el.getAttribute('data-tab') || el.getAttribute('data-phtab');
+    if (!t) {
+      el.style.display = active ? 'none' : '';
+      return;
+    }
+    el.style.display = (active && !allowedTabs.has(t)) ? 'none' : '';
+  });
+  document.querySelectorAll('.sidebar-dropdown-group').forEach(g => {
+    g.style.display = active ? 'none' : '';
+  });
+  if (topLinks) topLinks.style.display = active ? 'none' : 'flex';
+
+  if (btn && icon && lbl) {
+    if (active) {
+      btn.style.background = '#dc2626';
+      btn.style.color = '#ffffff';
+      btn.style.borderColor = '#b91c1c';
+      icon.innerText = '🔓';
+      lbl.innerText = 'Personel Modundan Çık';
+      navigateToTab('deliveries');
+    } else {
+      btn.style.background = '#f8fafc';
+      btn.style.color = '#334155';
+      btn.style.borderColor = '#cbd5e1';
+      icon.innerText = '👨‍🔬';
+      lbl.innerText = 'Personel Modu';
+    }
+  }
+}
+
+// --- MADDE 3: ADMİN ESKİ SİTEDEN "KAÇAK İŞLEM" RADARI ---
+window.checkAdminUnauthorizedRadar = async function() {
+  if (!currentUser || currentUser.role !== 'admin') return;
+  const banner = document.getElementById('adminUnauthorizedRadarBanner');
+  if (!banner) return;
+
+  try {
+    const res = await fetch('/api/admin/unauthorized-radar', { headers: authHeaders() });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data.alerts || data.alerts.length === 0) {
+      banner.style.display = 'none';
+      return;
+    }
+
+    window.latestRadarAlerts = data.alerts;
+    const itemsHtml = data.alerts.slice(0, 4).map((a, idx) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#ffffff;border:1px solid #fecaca;border-radius:8px;padding:8px 12px;margin-top:8px;gap:10px;flex-wrap:wrap;">
+        <div style="font-size:12px;color:#7f1d1d;">
+          🚨 <strong>${escapeHtml(a.pharmacyName)}</strong> eski siteden (eczanetakas.com) doğrudan <strong>#${escapeHtml(a.offerId)} - ${escapeHtml(a.product)}</strong> (${a.quantity} kutu) teklifi açtı! <span style="color:#991b1b;">(${escapeHtml(a.date)})</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" onclick="copyRadarWhatsappWarning(${idx})" style="background:#16a34a;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;">📱 WhatsApp Uyarı Kopyala</button>
+          <button type="button" onclick="dismissRadarItem('${a.alertId}')" style="background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer;">✓ İncelendi</button>
+        </div>
+      </div>
+    `).join('');
+
+    banner.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-weight:800;font-size:14px;color:#991b1b;">
+          🛰️ Kaçak İşlem Radarı: ${data.alerts.length} Eczane Yeni Sistem Yerine Eski Siteden İşlem Yaptı!
+        </div>
+      </div>
+      ${itemsHtml}
+    `;
+    banner.style.display = 'block';
+  } catch (e) {}
+};
+
+window.copyRadarWhatsappWarning = function(idx) {
+  const a = (window.latestRadarAlerts || [])[idx];
+  if (!a) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(a.whatsappText).then(() => {
+      alert(`✅ ${a.pharmacyName} için kurumsal hatırlatma mesajı panoya kopyalandı!`);
+    });
+  } else {
+    prompt('Mesajı kopyalayın:', a.whatsappText);
+  }
+};
+
+window.dismissRadarItem = async function(alertId) {
+  try {
+    await fetch('/api/admin/unauthorized-radar/dismiss', {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ alertId })
+    });
+    checkAdminUnauthorizedRadar();
+  } catch (e) {}
+};
+
+// --- MADDE 4: TAM OTOMATİK SESSİZ EKRAN YENİLEME (30 SANİYE) ---
+let autoSyncTimer = null;
+function startSilentAutoSync() {
+  if (autoSyncTimer) clearInterval(autoSyncTimer);
+  autoSyncTimer = setInterval(() => {
+    if (!currentUser || document.hidden) return;
+    // Aktif sekmeyi sessizce tazele ("Siteden Güncelle"ye basmaya gerek kalmadan)
+    const activeMarket = document.querySelector('#tab-market.active, #ph-tab-market.active');
+    if (activeMarket) {
+      const q = (document.getElementById('phMarketSearch')?.value || document.getElementById('adminMarketSearch')?.value || '').trim();
+      fetchMarketOffers(q, false);
+    }
+    const activeDeliveries = document.querySelector('#tab-deliveries.active, #ph-tab-deliveries.active');
+    if (activeDeliveries && typeof fetchMyDeliveries === 'function') fetchMyDeliveries(true);
+    const activePurchases = document.querySelector('#tab-my-purchases.active, #ph-tab-my-purchases.active');
+    if (activePurchases && typeof fetchMyPurchases === 'function') fetchMyPurchases(true);
+
+    refreshWatchlistBell();
+    if (currentUser.role === 'admin') checkAdminUnauthorizedRadar();
+  }, 30000);
+}
+
+// --- MADDE 6: ORTAK ALIM & ACİL İLAÇ TALEP HAVUZU ---
+window.navigateToSmartTab = function(which) {
+  if (which === 'watchlist') navigateToTab('smart-watchlist');
+  else if (which === 'demands') navigateToTab('smart-demands');
+  else navigateToTab('smart-advisor');
+};
+
+window.loadSmartDemandsView = async function(prefix = 'ph') {
+  const root = document.getElementById(prefix === 'admin' ? 'adminSmartDemandsRoot' : 'phSmartDemandsRoot');
+  if (!root) return;
+  root.innerHTML = '<div class="card p-4">Yükleniyor...</div>';
+
+  try {
+    const res = await fetch('/api/market/demands', { headers: authHeaders() });
+    const list = res.ok ? await res.json() : [];
+
+    const cardsHtml = list.map(d => {
+      const isUrgent = d.type === 'urgent';
+      const pct = Math.min(100, Math.round(((d.collectedQuantity || 0) / Math.max(1, d.targetQuantity || 1)) * 100));
+      const badge = isUrgent
+        ? '<span style="background:#fee2e2;color:#dc2626;font-weight:800;font-size:11px;padding:3px 8px;border-radius:6px;">🚨 Acil / Yok İlaç Talebi</span>'
+        : '<span style="background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:11px;padding:3px 8px;border-radius:6px;">🤝 Ortak Barem / MF Toplama</span>';
+
+      const closedBadge = d.status !== 'OPEN'
+        ? `<span style="background:#dcfce7;color:#15803d;font-weight:800;font-size:11px;padding:3px 8px;border-radius:6px;">✅ ${escapeHtml(d.fulfilledBy || 'Karşılandı')} Tarafından Üstlenildi</span>`
+        : '';
+
+      return `
+        <div class="card p-4" style="background:#ffffff;border:1.5px solid ${isUrgent ? '#fca5a5' : '#bfdbfe'};border-radius:12px;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                ${badge}
+                ${closedBadge}
+                <span style="font-size:12px;color:#64748b;font-weight:600;">Başlatan: <strong>${escapeHtml(d.creatorPharmacy)}</strong> (${escapeHtml(d.createdAt)})</span>
+              </div>
+              <h3 style="margin:0;font-size:16px;font-weight:800;color:#0f172a;">${escapeHtml(d.product)}</h3>
+              <div style="font-size:12px;color:#475569;margin-top:4px;">
+                <strong>Hedef Şart:</strong> ${escapeHtml(d.suggestedBarem)} ${d.note ? ' — <em>' + escapeHtml(d.note) + '</em>' : ''}
+              </div>
+            </div>
+            <div style="text-align:right;min-width:190px;">
+              <div style="font-size:14px;font-weight:800;color:#0284c7;">
+                Toplanan: ${d.collectedQuantity} / ${d.targetQuantity} Kutu
+              </div>
+              <div style="font-size:11px;color:#64748b;">(${d.participantCount} Eczane Katıldı${d.myRequestedQuantity ? ' • Sizin Talebiniz: ' + d.myRequestedQuantity + ' Kutu' : ''})</div>
+              <div style="width:100%;height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:6px;">
+                <div style="width:${pct}%;height:100%;background:${pct >= 100 ? '#16a34a' : '#0284c7'};"></div>
+              </div>
+            </div>
+          </div>
+
+          ${d.status === 'OPEN' ? `
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #f1f5f9;flex-wrap:wrap;">
+              <button type="button" onclick="promptJoinDemand('${d.id}', '${escapeHtml(d.product)}')" style="background:#0284c7;color:#fff;border:none;border-radius:6px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">
+                ➕ Bana da Yaz (Talebe Katıl)
+              </button>
+              <button type="button" onclick="fulfillDemandAndOpenOffer('${d.id}', '${escapeHtml(d.product)}', ${d.collectedQuantity})" style="background:#16a34a;color:#fff;border:none;border-radius:6px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">
+                🚀 Bu Havuzu Ben Çekip Dağıtıyorum (Borç Erit)
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+
+    root.innerHTML = `
+      <div style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 style="margin:0;font-size:20px;font-weight:800;color:#181c32;">🙋‍♂️ Ortak Alım & Acil İlaç Talep Havuzu</h2>
+          <p style="margin:4px 0 0;font-size:13px;color:#64748b;">
+            İhtiyacınız olan ilacı veya ortak MF baremi toplamak istediğiniz ürünü yazın; kota dolduğunda bakiyesi ekside olan eczane depodan çekip dağıtsın!
+          </p>
+        </div>
+      </div>
+
+      <div class="card p-4" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;margin-bottom:20px;">
+        <h3 style="margin:0 0 12px;font-size:15px;font-weight:800;color:#0f172a;">➕ Yeni İlaç Talebi / Ortak Alım Havuzu Başlat</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px;">
+          <select id="${prefix}DemandType" class="form-control" style="height:40px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;font-weight:700;">
+            <option value="pool">🤝 Ortak Barem / MF Toplama</option>
+            <option value="urgent">🚨 Acil Hasta / Yok İlaç Talebi</option>
+          </select>
+          <input type="text" id="${prefix}DemandProduct" placeholder="İlaç Adı (Örn: ARVELES 25 MG)" class="form-control" style="height:40px;border:1px solid #cbd5e1;border-radius:6px;padding:0 12px;">
+          <input type="number" id="${prefix}DemandMyQty" min="1" placeholder="Benim İhtiyacım (Kutu)" class="form-control" style="height:40px;border:1px solid #cbd5e1;border-radius:6px;padding:0 12px;">
+          <input type="number" id="${prefix}DemandTargetQty" min="1" placeholder="Hedef Havuz (Örn: 50 Kutu)" class="form-control" style="height:40px;border:1px solid #cbd5e1;border-radius:6px;padding:0 12px;">
+          <input type="text" id="${prefix}DemandBarem" placeholder="Hedef Şart (Örn: 50+15 Barem)" class="form-control" style="height:40px;border:1px solid #cbd5e1;border-radius:6px;padding:0 12px;">
+        </div>
+        <div style="display:flex;gap:10px;">
+          <input type="text" id="${prefix}DemandNote" placeholder="Kısa açıklama (opsiyonel)..." class="form-control" style="flex:1;height:40px;border:1px solid #cbd5e1;border-radius:6px;padding:0 12px;">
+          <button type="button" onclick="submitNewDemand('${prefix}')" style="background:#0284c7;color:#fff;border:none;border-radius:6px;padding:0 20px;font-weight:800;cursor:pointer;">Havuzu Yayınla</button>
+        </div>
+      </div>
+
+      <div>${cardsHtml || '<div class="card p-4 text-muted">Henüz açık talep havuzu bulunmuyor.</div>'}</div>
+    `;
+  } catch (err) {
+    root.innerHTML = `<div class="card p-4 text-danger">Hata: ${escapeHtml(err.message)}</div>`;
+  }
+};
+
+window.submitNewDemand = async function(prefix) {
+  const type = document.getElementById(`${prefix}DemandType`)?.value || 'pool';
+  const product = document.getElementById(`${prefix}DemandProduct`)?.value.trim();
+  const myQuantity = parseInt(document.getElementById(`${prefix}DemandMyQty`)?.value, 10);
+  const targetQuantity = parseInt(document.getElementById(`${prefix}DemandTargetQty`)?.value, 10) || myQuantity;
+  const suggestedBarem = document.getElementById(`${prefix}DemandBarem`)?.value.trim();
+  const note = document.getElementById(`${prefix}DemandNote`)?.value.trim();
+
+  if (!product || !myQuantity) {
+    alert('Lütfen ilaç adını ve kendi talep kutu adedinizi giriniz.');
+    return;
+  }
+  const res = await fetch('/api/market/demands', {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify({ type, product, myQuantity, targetQuantity, suggestedBarem, note })
+  });
+  const d = await res.json();
+  if (!res.ok) { alert(d.error || 'Talep açılamadı'); return; }
+  loadSmartDemandsView(prefix);
+};
+
+window.promptJoinDemand = async function(demandId, product) {
+  const qtyStr = prompt(`${product} ortak alım havuzundan kaç kutu talep ediyorsunuz?`, '10');
+  if (!qtyStr) return;
+  const quantity = parseInt(qtyStr, 10);
+  if (!quantity || quantity <= 0) return;
+  const res = await fetch('/api/market/demands/join', {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify({ demandId, quantity })
+  });
+  const d = await res.json();
+  if (!res.ok) { alert(d.error || 'Katılım başarısız'); return; }
+  alert(`✅ ${d.message}`);
+  loadSmartDemandsView(currentUser?.role === 'admin' ? 'admin' : 'ph');
+};
+
+window.fulfillDemandAndOpenOffer = async function(demandId, product, totalQty) {
+  if (!confirm(`${product} için toplanan ${totalQty} kutuluk talebi üstlenip Teklif Oluştur ekranına geçmek istiyor musunuz?`)) return;
+  const res = await fetch('/api/market/demands/fulfill', {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify({ demandId })
+  });
+  if (res.ok) {
+    navigateToTab('new-offer');
+    const isAdm = currentUser?.role === 'admin';
+    const prodInput = document.getElementById(isAdm ? 'adminOfferProduct' : 'offerProduct');
+    const qtyInput = document.getElementById(isAdm ? 'adminOfferQuantity' : 'offerQuantity');
+    if (prodInput) prodInput.value = product;
+    if (qtyInput) qtyInput.value = totalQty;
+  }
+};
+
+// --- MADDE 6: İLAÇ TAKİP ALARMLARIM (WATCHLIST) ---
+async function refreshWatchlistBell() {
+  if (!currentUser || window.isStaffModeActive) return;
+  const bell = document.getElementById('btnWatchlistBell');
+  const countSpan = document.getElementById('watchlistBellCount');
+  if (!bell || !countSpan) return;
+
+  try {
+    const res = await fetch('/api/user/watchlist', { headers: authHeaders() });
+    if (!res.ok) return;
+    const data = await res.json();
+    const matchCount = (data.matches || []).length;
+    if (matchCount > 0) {
+      countSpan.innerText = `${matchCount} Fırsat`;
+      bell.style.display = 'inline-flex';
+    } else {
+      bell.style.display = 'none';
+    }
+  } catch (e) {}
+}
+
+window.loadSmartWatchlistView = async function(prefix = 'ph') {
+  const root = document.getElementById(prefix === 'admin' ? 'adminSmartWatchlistRoot' : 'phSmartWatchlistRoot');
+  if (!root) return;
+  root.innerHTML = '<div class="card p-4">Yükleniyor...</div>';
+
+  try {
+    const res = await fetch('/api/user/watchlist', { headers: authHeaders() });
+    const data = res.ok ? await res.json() : { items: [], matches: [] };
+
+    const tagsHtml = (data.items || []).map(item => `
+      <span style="display:inline-flex;align-items:center;gap:6px;background:#e0f2fe;color:#0369a1;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;">
+        🔔 ${escapeHtml(item)}
+        <button type="button" onclick="removeWatchlistTerm('${escapeHtml(item)}', '${prefix}')" style="background:none;border:none;color:#dc2626;font-weight:900;cursor:pointer;">✕</button>
+      </span>
+    `).join('');
+
+    const matchesHtml = (data.matches || []).map(m => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#f0fdf4;border:1px solid #86efac;border-radius:10px;margin-bottom:10px;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div style="font-weight:800;color:#166534;font-size:14px;">🎯 ${escapeHtml(m.product)}</div>
+          <div style="font-size:12px;color:#15803d;">Açan: <strong>${escapeHtml(m.creatorPharmacy)}</strong> • Kalan: <strong>${m.kalan} Kutu</strong> • Fiyat: <strong>₺${Number(m.salePrice).toFixed(2)}</strong> ${escapeHtml(m.discountRule)}</div>
+        </div>
+        <button type="button" onclick="openJoinOfferScreen('${m.offerId}')" style="background:#16a34a;color:#fff;border:none;border-radius:6px;padding:7px 14px;font-weight:700;cursor:pointer;">Hemen Katıl</button>
+      </div>
+    `).join('');
+
+    root.innerHTML = `
+      <div style="margin-bottom:20px;">
+        <h2 style="margin:0;font-size:20px;font-weight:800;color:#181c32;">🔔 İlaç Takip Alarmlarım</h2>
+        <p style="margin:4px 0 0;font-size:13px;color:#64748b;">Çok sattığınız ilaçları ekleyin; gruptan biri teklif açtığı anda üst barda zil uyarısı yanar.</p>
+      </div>
+
+      <div class="card p-4" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:20px;">
+        <div style="display:flex;gap:10px;margin-bottom:14px;">
+          <input type="text" id="${prefix}WatchInput" placeholder="Takip edilecek ilaç adını yazın (Örn: CORASPIN, AUGMENTIN, MAJEZIK)..." class="form-control" style="flex:1;height:42px;border:1px solid #cbd5e1;border-radius:8px;padding:0 14px;">
+          <button type="button" onclick="addWatchlistTerm('${prefix}')" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:0 22px;font-weight:800;cursor:pointer;">➕ Alarm Ekle</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">${tagsHtml || '<span style="font-size:12px;color:#94a3b8;">Henüz takip listesine ilaç eklemediniz.</span>'}</div>
+      </div>
+
+      <div class="card p-4" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;">
+        <h3 style="margin:0 0 12px;font-size:15px;font-weight:800;color:#0f172a;">🟢 Şu An Açık Olan Eşleşen Teklifler (${(data.matches || []).length})</h3>
+        ${matchesHtml || '<div style="font-size:13px;color:#64748b;">Takip ettiğiniz ilaçlar için şu an açık teklif bulunmuyor. Açıldığı an üst barda bildirim alacaksınız.</div>'}
+      </div>
+    `;
+  } catch (e) {}
+};
+
+window.addWatchlistTerm = async function(prefix) {
+  const val = document.getElementById(`${prefix}WatchInput`)?.value.trim();
+  if (!val) return;
+  await fetch('/api/user/watchlist', {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify({ product: val })
+  });
+  refreshWatchlistBell();
+  loadSmartWatchlistView(prefix);
+};
+
+window.removeWatchlistTerm = async function(term, prefix) {
+  await fetch('/api/user/watchlist/remove', {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify({ product: term })
+  });
+  refreshWatchlistBell();
+  loadSmartWatchlistView(prefix);
+};
+
+// --- MADDE 6, 12, 13: BORÇ ERİTME REHBERİ + YAKIN MİAD KURTARMA + AYLIK GRUP KATKI ÖZETİ ---
+window.loadSmartAdvisorView = async function(prefix = 'ph') {
+  const root = document.getElementById(prefix === 'admin' ? 'adminSmartAdvisorRoot' : 'phSmartAdvisorRoot');
+  if (!root) return;
+  root.innerHTML = '<div class="card p-4">Analiz hazırlanıyor...</div>';
+
+  try {
+    const res = await fetch('/api/pharmacy/smart-advisor', { headers: authHeaders() });
+    const data = await res.json();
+    const mc = data.monthlyContribution || {};
+
+    const suggestionsHtml = (data.fastMovingSuggestions || []).map(s => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:8px;">
+        <div>
+          <div style="font-weight:800;color:#0f172a;font-size:13px;">💊 ${escapeHtml(s.product)}</div>
+          <div style="font-size:11px;color:#64748b;">Grupta toplam <strong>${s.totalBoxes} kutu</strong> hızlı sirkülasyon • Şu an açık teklifi <strong>YOK!</strong></div>
+        </div>
+        <button type="button" onclick="quickStartSuggestedOffer('${escapeHtml(s.product)}')" style="background:#0284c7;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;">➕ Hemen Teklif Aç</button>
+      </div>
+    `).join('');
+
+    const nearMiadHtml = (data.nearExpiryOffers || []).map(n => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:${n.recommendedForYou ? '#fff1f2' : '#f8fafc'};border:1px solid ${n.recommendedForYou ? '#fda4af' : '#e2e8f0'};border-radius:8px;margin-bottom:8px;">
+        <div>
+          <div style="font-weight:800;color:#9f1239;font-size:13px;">
+            🔥 ${escapeHtml(n.product)}
+            ${n.recommendedForYou ? '<span style="background:#e11d48;color:#fff;padding:2px 6px;border-radius:4px;font-size:10px;margin-left:6px;">Sirkülasyonunuza Uygun Öneri</span>' : ''}
+          </div>
+          <div style="font-size:11px;color:#475569;">${escapeHtml(n.creatorPharmacy)} • Kalan: <strong>${n.kalan} Kutu</strong> • Miad: <strong>${n.daysLeft} Gün Kaldı</strong> • ₺${Number(n.salePrice).toFixed(2)}</div>
+        </div>
+        <button type="button" onclick="openJoinOfferScreen('${n.id}')" style="background:#e11d48;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;">Destek Ol & Al</button>
+      </div>
+    `).join('');
+
+    root.innerHTML = `
+      <div style="margin-bottom:20px;">
+        <h2 style="margin:0;font-size:20px;font-weight:800;color:#181c32;">🧭 Akıllı Borç Eritme Rehberi & Aylık Grup Katkım</h2>
+        <p style="margin:4px 0 0;font-size:13px;color:#64748b;">Gruba sağladığınız aylık fayda, kişisel kârınız ve en hızlı eriyecek fırsat ilaçlar.</p>
+      </div>
+
+      <!-- Madde 13: Aylık Grup Katkım & Kazancım Kartları -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:22px;">
+        <div class="card p-4" style="background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;border-radius:12px;">
+          <div style="font-size:11px;opacity:0.9;font-weight:700;text-transform:uppercase;">Son 30 Gün Meslektaşlara Sağladığınız Avantaj</div>
+          <div style="font-size:24px;font-weight:900;margin-top:6px;">₺ ${(mc.communitySavingsGenerated || 0).toLocaleString('tr-TR')}</div>
+          <div style="font-size:12px;opacity:0.9;margin-top:4px;">${mc.offersOpened || 0} Teklif • ${mc.boxesDistributed || 0} Kutu Dağıtım</div>
+        </div>
+        <div class="card p-4" style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border-radius:12px;">
+          <div style="font-size:11px;opacity:0.9;font-weight:700;text-transform:uppercase;">Son 30 Gün Alımlarınızdan Cebinizde Kalan Kâr</div>
+          <div style="font-size:24px;font-weight:900;margin-top:6px;">₺ ${(mc.personalSavingsEarned || 0).toLocaleString('tr-TR')}</div>
+          <div style="font-size:12px;opacity:0.9;margin-top:4px;">Toplam ${mc.boxesPurchased || 0} Kutu Avantajlı Alım</div>
+        </div>
+        <div class="card p-4" style="background:#ffffff;border:1.5px solid ${data.isDebtor ? '#fca5a5' : '#bbf7d0'};border-radius:12px;">
+          <div style="font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;">Güncel Canlı Takas Bakiyeniz</div>
+          <div style="font-size:24px;font-weight:900;margin-top:6px;color:${data.liveBalance < 0 ? '#dc2626' : '#16a34a'};">
+            ₺ ${Number(data.liveBalance || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2 })}
+          </div>
+          <div style="font-size:12px;color:#475569;margin-top:4px;">
+            ${data.isDebtor ? '💡 Bakiyenizi dengelemek için aşağıdaki hazır talepli ilaçlardan teklif açabilirsiniz.' : '✅ Grup dengeniz pozitif / dengeli durumda.'}
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px;">
+        <!-- Madde 6: Ne Açsam Hemen Gider? -->
+        <div class="card p-4" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;">
+          <h3 style="margin:0 0 6px;font-size:15px;font-weight:800;color:#0f172a;">🚀 "Ne Açsam Hemen Gider?" (Açık Teklifi Olmayan Popüler İlaçlar)</h3>
+          <p style="margin:0 0 12px;font-size:12px;color:#64748b;">Grupta en hızlı tükenen ancak şu an vitrinde hiç açık teklifi bulunmayan ürünler:</p>
+          ${suggestionsHtml || '<div style="font-size:12px;color:#94a3b8;">Tüm popüler ürünlerde aktif teklif bulunuyor.</div>'}
+        </div>
+
+        <!-- Madde 12: Yakın Miad Erime Alarmı -->
+        <div class="card p-4" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;">
+          <h3 style="margin:0 0 6px;font-size:15px;font-weight:800;color:#9f1239;">⏳ Yakın Miad Kurtarma Vitrini (6 Aydan Az Kalanlar)</h3>
+          <p style="margin:0 0 12px;font-size:12px;color:#64748b;">Meslektaşlarımızın elinde miadı yaklaşan ve sirkülasyonunuza uygun ürünler:</p>
+          ${nearMiadHtml || '<div style="font-size:12px;color:#94a3b8;">Şu an 6 ayın altında yakın miadlı açık teklif bulunmuyor.</div>'}
+        </div>
+      </div>
+    `;
+  } catch (err) {
+    root.innerHTML = `<div class="card p-4 text-danger">Hata: ${escapeHtml(err.message)}</div>`;
+  }
+};
+
+window.quickStartSuggestedOffer = function(productName) {
+  navigateToTab('new-offer');
+  const isAdm = currentUser?.role === 'admin';
+  const input = document.getElementById(isAdm ? 'adminOfferProduct' : 'offerProduct');
+  if (input) {
+    input.value = productName;
+    fetchProductIntelligenceForOffer(productName, isAdm ? 'admin' : 'ph');
+  }
+};

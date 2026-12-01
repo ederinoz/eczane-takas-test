@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const config = require('./config');
-const { recordSyncAudit } = require('./syncService');
+const { recordSyncAudit, syncFinalizedTransactionToMainSite, extractExpiryFromItsBarcodes } = require('./syncService');
 
 const activeOffersPath = path.join(config.dataDir, 'active_offers.json');
 const pendingQueuePath = path.join(config.dataDir, 'pending_queue.json');
@@ -173,7 +173,7 @@ function getActiveOffers(user = null) {
 /**
  * Yeni Teklif Oluştur (Eczanenin Pazar Yerine Teklif Açması)
  */
-function createOffer({ pharmacyName, product, quantity, minAlim, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, hedef, hedefEczaneler, note, targetQuantity, baremler }) {
+function createOffer({ pharmacyName, product, quantity, minAlim, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, hedef, hedefEczaneler, note, targetQuantity, baremler, sourceType }) {
   if (!pharmacyName || !product || !quantity || !salePrice) {
     throw new Error('Eczane adı, ürün, adet ve satış fiyatı zorunludur');
   }
@@ -201,6 +201,8 @@ function createOffer({ pharmacyName, product, quantity, minAlim, expiry, depoPri
   const isOzel = parseInt(hedef, 10) === 1;
   const eczanelerList = Array.isArray(hedefEczaneler) ? hedefEczaneler : [];
   const parsedTargetQty = parseInt(targetQuantity, 10) || parseInt(quantity, 10);
+  const effectiveSource = sourceType === 'stok' ? 'stok' : (expiry && expiry !== 'DEPODAN_YENI' && !sourceType ? 'stok' : 'depo');
+  const effectiveExpiry = effectiveSource === 'depo' ? (expiry || 'DEPODAN_YENI') : (expiry || '2027-12-31');
 
   const newOffer = {
     id: newId,
@@ -214,7 +216,8 @@ function createOffer({ pharmacyName, product, quantity, minAlim, expiry, depoPri
     durum: 'AKTİF',
     minAlim: parseInt(minAlim, 10) || 1,
     creatorPharmacy: pharmacyName.trim(),
-    expiry: expiry || '2027-12-31',
+    sourceType: effectiveSource,
+    expiry: effectiveExpiry,
     depoPrice: parseFloat(depoPrice) || (parseFloat(salePrice) * 1.2),
     salePrice: parseFloat(salePrice),
     alimSarti: alimSarti || '',
@@ -224,20 +227,13 @@ function createOffer({ pharmacyName, product, quantity, minAlim, expiry, depoPri
     hedefEczaneler: isOzel ? eczanelerList : [],
     note: (note || '').trim(),
     discountRule: ruleText ? (ruleText.startsWith('(') ? ruleText : `(${ruleText})`) : '',
+    createdInNewPortal: true,
     date: new Date().toISOString().split('T')[0],
     createdAt: Date.now()
   };
 
   offers.unshift(newOffer);
   fs.writeFileSync(activeOffersPath, JSON.stringify(offers, null, 2), 'utf-8');
-
-  recordSyncAudit({
-    action: 'OFFER_CREATE',
-    offerId: newId,
-    pharmacyName: pharmacyName.trim(),
-    details: `${newOffer.product} için ${newOffer.kalan} kutuluk takas teklifi oluşturuldu (Hedef: ${parsedTargetQty} kutu).`,
-    status: 'SUCCESS'
-  });
 
   // my_offers.json varsa oraya da ekle
   const myOffersPath = path.join(config.dataDir, 'my_offers.json');
@@ -296,11 +292,13 @@ function joinOffer({ offerId, buyerPharmacy, quantity }) {
   const nowStr = new Date().toISOString().split('T')[0];
 
   let daysLeft = '';
-  if (offer.expiry) {
+  if (offer.expiry && offer.expiry !== 'DEPODAN_YENI') {
     const expDate = new Date(offer.expiry);
     const diffTime = expDate - new Date();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     if (diffDays > 0) daysLeft = `${diffDays} Gün`;
+  } else if (offer.sourceType === 'depo' || offer.expiry === 'DEPODAN_YENI') {
+    daysLeft = 'Depo Yeni Sevk';
   }
 
   const newTx = {
@@ -318,6 +316,7 @@ function joinOffer({ offerId, buyerPharmacy, quantity }) {
     depoPrice: offer.depoPrice || (offer.salePrice * 1.25),
     barem: offer.discountRule || '',
     discountRule: offer.discountRule || '',
+    sourceType: offer.sourceType || (offer.expiry === 'DEPODAN_YENI' ? 'depo' : 'stok'),
     expiry: offer.expiry || '',
     daysLeft: daysLeft || '400 Gün',
     amount: totalAmount,
@@ -378,7 +377,14 @@ function sendShipment({ transactionKey, requestingPharmacy, isAdmin, itsBarcodes
   if (deliveryNote) tx.deliveryNote = deliveryNote;
 
   if (itsBarcodes !== undefined) {
-    tx.itsBarcodes = Array.isArray(itsBarcodes) ? itsBarcodes : [];
+    const rawArr = Array.isArray(itsBarcodes) ? itsBarcodes : [];
+    const uniqueArr = Array.from(new Set(rawArr.map(s => String(s || '').trim()).filter(Boolean)));
+    tx.itsBarcodes = uniqueArr;
+    const detectedExpiry = extractExpiryFromItsBarcodes(uniqueArr);
+    if (detectedExpiry) {
+      tx.expiry = detectedExpiry;
+      tx.expiryExtractedFromIts = true;
+    }
   }
   if (itsBarcodesText !== undefined) {
     tx.itsBarcodesText = String(itsBarcodesText || '');
@@ -403,7 +409,7 @@ function sendShipment({ transactionKey, requestingPharmacy, isAdmin, itsBarcodes
 }
 
 /**
- * Gönderim ITS Karekodlarını Kaydet (Notepad)
+ * Gönderim ITS Karekodlarını Kaydet (Notepad + Akıllı Sayaç + Mükerrer Kontrol + GS1 Miad Okuma)
  */
 function saveShipmentItsBarcodes({ transactionKey, requestingPharmacy, isAdmin, itsBarcodes, itsBarcodesText }) {
   let pendingQueue = [];
@@ -422,15 +428,42 @@ function saveShipmentItsBarcodes({ transactionKey, requestingPharmacy, isAdmin, 
     throw new Error('Sadece gönderici eczane karekod kaydedebilir');
   }
 
-  tx.itsBarcodes = Array.isArray(itsBarcodes) ? itsBarcodes : [];
-  tx.itsBarcodesText = String(itsBarcodesText || '');
+  const rawLines = Array.isArray(itsBarcodes)
+    ? itsBarcodes.map(s => String(s || '').trim()).filter(Boolean)
+    : String(itsBarcodesText || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+
+  const uniqueLines = [];
+  const seenCodes = new Set();
+  let duplicateCount = 0;
+  for (const line of rawLines) {
+    if (seenCodes.has(line)) {
+      duplicateCount++;
+    } else {
+      seenCodes.add(line);
+      uniqueLines.push(line);
+    }
+  }
+
+  tx.itsBarcodes = uniqueLines;
+  tx.itsBarcodesText = uniqueLines.join('\n');
   tx.itsUpdatedAt = new Date().toISOString();
+
+  const detectedExpiry = extractExpiryFromItsBarcodes(uniqueLines);
+  if (detectedExpiry) {
+    tx.expiry = detectedExpiry;
+    tx.expiryExtractedFromIts = true;
+  }
 
   fs.writeFileSync(pendingQueuePath, JSON.stringify(pendingQueue, null, 2), 'utf-8');
   return { 
     success: true, 
-    message: 'ITS karekodları başarıyla kaydedildi.', 
-    count: tx.itsBarcodes.length,
+    message: duplicateCount > 0
+      ? `${uniqueLines.length} benzersiz ITS karekodu kaydedildi (${duplicateCount} mükerrer okuma otomatik temizlendi).`
+      : 'ITS karekodları başarıyla kaydedildi.', 
+    count: uniqueLines.length,
+    expectedQuantity: tx.quantity || 0,
+    duplicateCount,
+    detectedExpiry: detectedExpiry || null,
     itsBarcodes: tx.itsBarcodes,
     itsBarcodesText: tx.itsBarcodesText
   };
@@ -554,6 +587,21 @@ function confirmDelivery({ transactionKey, buyerPharmacy, isAdmin }) {
   tx.autoApproved = false;
   tx.approvalType = 'Alıcı Onayladı';
   tx.approvedAt = new Date().toISOString();
+
+  // SADECE İŞLEM KESİNLEŞİNCE (Gönderildi + Alıcı Teslim Aldım Deyince) Ana Siteye Aktarım Tetiklenir
+  syncFinalizedTransactionToMainSite(tx).then(syncInfo => {
+    if (syncInfo && syncInfo.refCode) {
+      tx.mainSiteSynced = Boolean(syncInfo.synced || syncInfo.demoPrepared);
+      tx.mainSiteRefCode = syncInfo.refCode;
+      if (syncInfo.effectiveExpiry && (!tx.expiry || tx.expiry === 'DEPODAN_YENI')) {
+        tx.expiry = syncInfo.effectiveExpiry;
+      }
+      try {
+        fs.writeFileSync(pendingQueuePath, JSON.stringify(pendingQueue, null, 2), 'utf-8');
+      } catch (e) {}
+    }
+  }).catch(() => {});
+
   fs.writeFileSync(pendingQueuePath, JSON.stringify(pendingQueue, null, 2), 'utf-8');
 
   // Teklif varsa gond -> tam aktar
@@ -604,6 +652,13 @@ function checkAutoApprovePendingShipments() {
         tx.approvalType = 'Sistem Tarafından Onaylandı';
         tx.approvedAt = new Date().toISOString();
         changed = true;
+
+        syncFinalizedTransactionToMainSite(tx).then(syncInfo => {
+          if (syncInfo && syncInfo.refCode) {
+            tx.mainSiteSynced = Boolean(syncInfo.synced || syncInfo.demoPrepared);
+            tx.mainSiteRefCode = syncInfo.refCode;
+          }
+        }).catch(() => {});
 
         if (tx.teklifId) {
           if (!offers && fs.existsSync(activeOffersPath)) {

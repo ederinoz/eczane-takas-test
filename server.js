@@ -34,7 +34,24 @@ const {
   scaleOfferProportionally,
   settleOfferBaremDifference
 } = require('./marketService');
-const { getSyncAuditLogs } = require('./syncService');
+const { 
+   getSyncAuditLogs, 
+  scanUnauthorizedMainSiteActivity, 
+  dismissRadarAlert,
+  isMainSiteLiveWriteEnabled 
+} = require('./syncService');
+const {
+  getPharmacyGlnMap,
+  getProductOfferIntelligence,
+  getDemandsPool,
+  createDemand,
+  joinDemandPool,
+  closeOrFulfillDemand,
+  getUserWatchlist,
+  addWatchlistItem,
+  removeWatchlistItem,
+  getSmartAdvisorSummary
+} = require('./smartToolsService');
 const { searchProducts, getProductByBarcode, getTotalCount } = require('./productService');
 const { 
   querySelcukDepo, 
@@ -42,7 +59,9 @@ const {
   saveUserCredentials, 
   testSelcukLogin,
   testAllianceLogin,
-  queryAllianceDepo
+  queryAllianceDepo,
+  testIskoopLogin,
+  queryIskoopDepo
 } = require('./depoService');
 const { getOfficialMembers, scrapeAndSaveMembers } = require('./membersService');
 
@@ -573,13 +592,16 @@ const server = http.createServer(async (req, res) => {
         pharmacyName: session.pharmacyName,
         product: body.product,
         quantity: body.quantity,
+        targetQuantity: body.targetQuantity,
         minAlim: body.minAlim,
+        sourceType: body.sourceType,
         expiry: body.expiry,
         depoPrice: body.depoPrice,
         salePrice: body.salePrice,
         discountRule: body.discountRule,
         alimSarti: body.alimSarti,
         komisyonOrani: body.komisyonOrani,
+        baremler: body.baremler,
         hedef: body.hedef,
         hedefEczaneler: body.hedefEczaneler,
         note: body.note
@@ -731,6 +753,145 @@ const server = http.createServer(async (req, res) => {
     if (!session || session.role !== 'admin') return sendJson(403, { error: 'Admin yetkisi gereklidir' });
     const summary = getAllExternalCredentialsSummary();
     return sendJson(200, summary);
+  }
+
+  // 3g. Admin: Eski Siteden Kaçak İşlem Radarı & Ana Site Canlı Şalteri
+  if (req.method === 'GET' && pathname === '/api/admin/unauthorized-radar') {
+    const session = getSessionFromReq(req);
+    if (!session || session.role !== 'admin') return sendJson(403, { error: 'Admin yetkisi gereklidir' });
+    const radar = scanUnauthorizedMainSiteActivity();
+    return sendJson(200, radar);
+  }
+
+  if (req.method === 'POST' && pathname === '/api/admin/unauthorized-radar/dismiss') {
+    const session = getSessionFromReq(req);
+    if (!session || session.role !== 'admin') return sendJson(403, { error: 'Admin yetkisi gereklidir' });
+    try {
+      const { alertId } = await parseJsonBody(req);
+      return sendJson(200, dismissRadarAlert(alertId));
+    } catch (err) {
+      return sendJson(400, { error: err.message });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/admin/toggle-main-site-write') {
+    const session = getSessionFromReq(req);
+    if (!session || session.role !== 'admin') return sendJson(403, { error: 'Admin yetkisi gereklidir' });
+    try {
+      const { enabled } = await parseJsonBody(req);
+      const settingsPath = path.join(config.dataDir, 'system_settings.json');
+      let current = {};
+      if (fs.existsSync(settingsPath)) {
+        try { current = JSON.parse(fs.readFileSync(settingsPath, 'utf-8')); } catch (e) {}
+      }
+      current.mainSiteLiveWriteEnabled = Boolean(enabled);
+      fs.writeFileSync(settingsPath, JSON.stringify(current, null, 2), 'utf-8');
+      return sendJson(200, { success: true, mainSiteLiveWriteEnabled: current.mainSiteLiveWriteEnabled });
+    } catch (err) {
+      return sendJson(400, { error: err.message });
+    }
+  }
+
+  // 3h. Teklif Oluştururken Açık Teklif Çakışma Uyarısı & Geçmiş Barem Hafızası (Ticari Sır Korumalı)
+  if (req.method === 'GET' && pathname === '/api/market/product-intelligence') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    const product = parsedUrl.searchParams.get('product') || '';
+    const intel = getProductOfferIntelligence(product);
+    return sendJson(200, intel);
+  }
+
+  // 3i. Ortak Alım & Acil İlaç Talep Havuzu (Tersine Teklif)
+  if (req.method === 'GET' && pathname === '/api/market/demands') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    return sendJson(200, getDemandsPool(session));
+  }
+
+  if (req.method === 'POST' && pathname === '/api/market/demands') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    try {
+      const body = await parseJsonBody(req);
+      const created = createDemand({
+        pharmacyName: session.pharmacyName,
+        type: body.type,
+        product: body.product,
+        myQuantity: body.myQuantity,
+        targetQuantity: body.targetQuantity,
+        suggestedBarem: body.suggestedBarem,
+        note: body.note
+      });
+      return sendJson(201, { success: true, demand: created });
+    } catch (err) {
+      return sendJson(400, { error: err.message });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/market/demands/join') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    try {
+      const { demandId, quantity } = await parseJsonBody(req);
+      const resData = joinDemandPool({ demandId, pharmacyName: session.pharmacyName, quantity });
+      return sendJson(200, resData);
+    } catch (err) {
+      return sendJson(400, { error: err.message });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/market/demands/fulfill') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    try {
+      const { demandId } = await parseJsonBody(req);
+      const resData = closeOrFulfillDemand({ demandId, pharmacyName: session.pharmacyName });
+      return sendJson(200, resData);
+    } catch (err) {
+      return sendJson(400, { error: err.message });
+    }
+  }
+
+  // 3j. İlaç Takip Alarm Listem (Watchlist)
+  if (req.method === 'GET' && pathname === '/api/user/watchlist') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    return sendJson(200, getUserWatchlist(session.userId || session.id));
+  }
+
+  if (req.method === 'POST' && pathname === '/api/user/watchlist') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    try {
+      const { product } = await parseJsonBody(req);
+      return sendJson(200, addWatchlistItem(session.userId || session.id, product));
+    } catch (err) {
+      return sendJson(400, { error: err.message });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/user/watchlist/remove') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    try {
+      const { product } = await parseJsonBody(req);
+      return sendJson(200, removeWatchlistItem(session.userId || session.id, product));
+    } catch (err) {
+      return sendJson(400, { error: err.message });
+    }
+  }
+
+  // 3k. Akıllı Rehber (Borç Eritme + Yakın Miad Eşleştirme + Aylık Grup Katkı Özeti + GLN Haritası)
+  if (req.method === 'GET' && pathname === '/api/pharmacy/smart-advisor') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    return sendJson(200, getSmartAdvisorSummary(session.pharmacyName));
+  }
+
+  if (req.method === 'GET' && pathname === '/api/pharmacy/gln-map') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    return sendJson(200, getPharmacyGlnMap());
   }
 
   // 4. Kargo & Teslimat Takibi (Gelen ve Giden Paketler)
@@ -1190,20 +1351,28 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  // Bakiye Detayım GET
+  // Bakiye Detayım GET (Oturumdaki eczanenin gerçek bakiyesi + Alım Üst Limit Kilidi YOK)
   if (req.method === 'GET' && pathname === '/api/pharmacy/balance-detail') {
+    const session = getSessionFromReq(req);
+    const rawName = (session ? session.pharmacyName : 'Soğuksu Eczanesi').replace(/\s*\(Admin\)\s*/i, '').trim();
+    const isAdm = session && session.role === 'admin';
+    const liveData = getLatestData();
+    const phList = Array.isArray(liveData.pharmacies) ? liveData.pharmacies : [];
+    const found = phList.find(p => (p.name || p.pharmacyName || '').toLowerCase().trim() === rawName.toLowerCase());
+    const glnMap = getPharmacyGlnMap();
+
     return sendJson(200, {
-      pharmacy: 'Soğuksu Eczanesi',
-      gln: '8680001105274',
-      gonderilen: 2207665.63,
-      alinan: 2173573.51,
-      kalanBakiye: -20871.11,
-      toplamBakiye: 13221.01,
-      azamiAlim: 75000,
-      azamiSatim: 75000,
-      alimDurum: 'Normal (Alım Yapabilir)',
+      pharmacy: rawName,
+      gln: glnMap[rawName] || (session && session.gln) || '8680001105274',
+      gonderilen: found ? Number(found.totalSent || found.sentVolume || 0) : 0,
+      alinan: found ? Number(found.totalReceived || found.receivedVolume || 0) : 0,
+      kalanBakiye: found ? Number(found.officialBalance || 0) : 0,
+      toplamBakiye: found ? Number(found.liveBalance ?? found.officialBalance ?? 0) : 0,
+      azamiAlim: isAdm ? 75000 : null,
+      azamiSatim: isAdm ? 75000 : null,
+      alimDurum: 'Serbest Alım / Üst Limit Kilidi Yok',
       kullanilanAlim: 0,
-      kalanAlimLimiti: 75000
+      kalanAlimLimiti: null
     });
   }
 
@@ -1224,10 +1393,8 @@ const server = http.createServer(async (req, res) => {
 
   // Kullanıcının Depo Giriş Bilgilerini Getir
   if (req.method === 'GET' && pathname === '/api/user/depo-credentials') {
-    const authHeader = req.headers['authorization'];
-    const token = authHeader && authHeader.split(' ')[1];
-    const session = token ? validateSession(token) : null;
-    const userId = session ? session.id : 'admin-1';
+    const session = getSessionFromReq(req);
+    const userId = session ? (session.userId || session.id) : 'admin-1';
     const creds = getUserCredentials(userId);
     return sendJson(200, creds);
   }
@@ -1235,10 +1402,8 @@ const server = http.createServer(async (req, res) => {
   // Kullanıcının Depo Giriş Bilgilerini Kaydet
   if (req.method === 'POST' && pathname === '/api/user/depo-credentials') {
     try {
-      const authHeader = req.headers['authorization'];
-      const token = authHeader && authHeader.split(' ')[1];
-      const session = token ? validateSession(token) : null;
-      const userId = session ? session.id : 'admin-1';
+      const session = getSessionFromReq(req);
+      const userId = session ? (session.userId || session.id) : 'admin-1';
       const pharmacyName = session ? session.pharmacyName : 'Soğuksu Eczanesi';
 
       const body = await parseJsonBody(req);
@@ -1249,7 +1414,7 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // Depo Bağlantısını Test Et (Selçuk / Alliance vb.)
+  // Depo Bağlantısını Test Et (Selçuk / Alliance / İskoop)
   if (req.method === 'POST' && pathname === '/api/user/test-depo-connection') {
     try {
       const body = await parseJsonBody(req);
@@ -1260,6 +1425,9 @@ const server = http.createServer(async (req, res) => {
       } else if (warehouse === 'alliance') {
         const result = await testAllianceLogin(body.pharmacyCode, body.username, body.password);
         return sendJson(200, result);
+      } else if (warehouse === 'iskoop') {
+        const result = await testIskoopLogin(body.username, body.password);
+        return sendJson(200, result);
       } else {
         return sendJson(200, { success: true, message: `${warehouse.toUpperCase()} altyapı testi başarılı (Entegrasyon modülü hazır).` });
       }
@@ -1268,24 +1436,25 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // Barkod ile Canlı Depo ve Kampanya Sorgusu (Selçuk veya Alliance)
+  // Barkod ile Canlı Depo ve Kampanya Sorgusu (Selçuk, Alliance veya İskoop)
   if (req.method === 'POST' && pathname === '/api/depo/query-product') {
     try {
-      const authHeader = req.headers['authorization'];
-      const token = authHeader && authHeader.split(' ')[1];
-      const session = token ? validateSession(token) : null;
-      const userId = session ? session.id : 'admin-1';
+      const session = getSessionFromReq(req);
+      const userId = session ? (session.userId || session.id) : 'admin-1';
 
       const userCreds = getUserCredentials(userId);
       const body = await parseJsonBody(req);
       const barcode = body.barcode;
-      const depoType = body.depoType || 'selcuk'; // 'selcuk' | 'alliance'
+      const depoType = body.depoType || 'selcuk'; // 'selcuk' | 'alliance' | 'iskoop'
       if (!barcode) return sendJson(400, { success: false, error: 'Barkod girilmelidir.' });
 
       let result;
       if (depoType === 'alliance') {
         const allianceCreds = userCreds.alliance || {};
         result = await queryAllianceDepo(barcode, allianceCreds, Boolean(body.forceRefresh));
+      } else if (depoType === 'iskoop') {
+        const iskoopCreds = userCreds.iskoop || {};
+        result = await queryIskoopDepo(barcode, iskoopCreds, Boolean(body.forceRefresh));
       } else {
         const selcukCreds = userCreds.selcuk || {};
         result = await querySelcukDepo(barcode, selcukCreds, Boolean(body.forceRefresh));
@@ -1340,9 +1509,40 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // 6. Statik Dosyaları Sun (public/ veya data/ klasörü)
+  // 6. Statik Dosyaları Sun (public/ veya güvenli data/ erişimi - Ticari Sır & Kasa Korumalı)
   let filePath;
   if (pathname.startsWith('/data/')) {
+    const baseName = path.basename(pathname).toLowerCase();
+    const blockedFiles = new Set([
+      'users.json',
+      'external_credentials.json',
+      'user_depo_credentials.json',
+      'login_audit.json',
+      'sync_audit.json',
+      'user_watchlists.json'
+    ]);
+    if (blockedFiles.has(baseName)) {
+      return sendJson(403, { error: 'Bu veri dosyasına doğrudan erişim güvenlik nedeniyle kapalıdır.' });
+    }
+    // Ticari Sır Koruması: Eczacıların alım adetlerini içeren kuyruk/geçmiş dosyaları yalnızca oturumdaki eczanenin kendi satırlarını döner
+    if (baseName === 'pending_queue.json' || baseName === 'historical_transactions.json') {
+      const session = getSessionFromReq(req);
+      if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+      const rawFile = path.join(__dirname, pathname);
+      if (!fs.existsSync(rawFile)) return sendJson(200, []);
+      try {
+        const allRows = JSON.parse(fs.readFileSync(rawFile, 'utf-8'));
+        if (session.role === 'admin') return sendJson(200, allRows);
+        const myClean = (session.pharmacyName || '').replace(/\s*\(Admin\)\s*/i, '').trim().toLowerCase();
+        const myRows = allRows.filter(t =>
+          (t.buyer || t.toPharmacy || '').toLowerCase().trim() === myClean ||
+          (t.seller || t.fromPharmacy || '').toLowerCase().trim() === myClean
+        );
+        return sendJson(200, myRows);
+      } catch (e) {
+        return sendJson(200, []);
+      }
+    }
     filePath = path.join(__dirname, pathname);
   } else {
     filePath = path.join(__dirname, 'public', pathname === '/' ? 'index.html' : pathname);
@@ -1365,9 +1565,24 @@ const server = http.createServer(async (req, res) => {
   res.end('404 Bulunamadı');
 });
 
+// Otomatik Arka Plan Veri Senkronizasyonu (Kullanıcının "Siteden Güncelle"ye basmasına gerek kalmadan)
+function startBackgroundMainSiteSync() {
+  if (process.env.RENDER) return; // Bulut Demo ortamında ana siteye bağlanmaz
+  const runSilentSync = async () => {
+    try {
+      const { fetchLiveOffersFromSite } = require('./liveOfferService');
+      await fetchLiveOffersFromSite(3, true);
+    } catch (e) {}
+  };
+  // İlk açılıştan 15 saniye sonra arka planda sessizce başlat (kullanıcıyı siyah ekranda bekletmez) ve her 5 dakikada bir tekrarla
+  setTimeout(runSilentSync, 15000).unref();
+  setInterval(runSilentSync, 5 * 60 * 1000).unref();
+}
+
 server.listen(config.port, '0.0.0.0', () => {
   console.log(`====================================================`);
   console.log(`🔐 Eczane Takas BI & Onaylı Üye Portalı Hazır!`);
   console.log(`Tarayıcınızda açın: http://localhost:${config.port}`);
   console.log(`====================================================`);
+  startBackgroundMainSiteSync();
 });

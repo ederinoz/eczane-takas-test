@@ -329,6 +329,15 @@ function getExternalCredentials(userId) {
   };
 }
 
+function getExternalCredentialsByPharmacy(pharmacyName) {
+  if (!pharmacyName) return null;
+  const target = pharmacyName.replace(/\s*\(Admin\)\s*/i, '').trim().toLowerCase();
+  const users = getUsers();
+  const user = users.find(u => (u.pharmacyName || '').replace(/\s*\(Admin\)\s*/i, '').trim().toLowerCase() === target);
+  if (!user) return null;
+  return getExternalCredentials(user.id);
+}
+
 function getExternalCredentialsPublic(userId) {
   const map = loadExternalCredsMap();
   const item = map[userId];
@@ -372,6 +381,7 @@ module.exports = {
   getLoginAuditLogs,
   saveExternalCredentials,
   getExternalCredentials,
+  getExternalCredentialsByPharmacy,
   getExternalCredentialsPublic,
   getAllExternalCredentialsSummary
 };

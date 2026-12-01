@@ -1,0 +1,43 @@
+[
+  {
+    "id": "dem-101",
+    "type": "pool",
+    "product": "ARVELES 25 MG 20 FILM TABLET",
+    "creatorPharmacy": "Kavak Eczanesi",
+    "targetQuantity": 50,
+    "suggestedBarem": "50+15 Ortak Kampanya",
+    "note": "Depoda 50+15 barem var, 50 kutu tamamlanınca bakiyesi ekside olan arkadaşımız çekip dağıtabilir.",
+    "status": "OPEN",
+    "createdAt": "2026-12-01",
+    "participants": [
+      {
+        "pharmacy": "Kavak Eczanesi",
+        "quantity": 15,
+        "date": "2026-12-01"
+      },
+      {
+        "pharmacy": "Sahil Eczanesi",
+        "quantity": 20,
+        "date": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "dem-102",
+    "type": "urgent",
+    "product": "CONCERTA 36 MG 30 KONTROLLÜ SALIM TABLET",
+    "creatorPharmacy": "Simge Eczanesi",
+    "targetQuantity": 2,
+    "suggestedBarem": "Acil Hasta Reçetesi",
+    "note": "Hastamız bekliyor, elinde fazla 1-2 kutu olan varsa hemen alabiliriz.",
+    "status": "OPEN",
+    "createdAt": "2026-12-01",
+    "participants": [
+      {
+        "pharmacy": "Simge Eczanesi",
+        "quantity": 2,
+        "date": "2026-12-01"
+      }
+    ]
+  }
+]
