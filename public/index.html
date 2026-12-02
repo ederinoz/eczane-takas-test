@@ -1309,12 +1309,12 @@
             <form id="formAdminSelcukCreds" onsubmit="handleSaveSelcukCreds(event, 'admin')">
               <div style="margin-bottom: 14px;">
                 <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Kullanıcı Adı <span style="color: #f1416c;">*</span></label>
-                <input type="text" id="adminSelcukUser" required placeholder="ör: sel23003555384" value="sel23003555384" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
+                <input type="text" id="adminSelcukUser" required placeholder="ör: sel2300..." class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
               </div>
 
               <div style="margin-bottom: 18px;">
                 <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Şifre <span style="color: #f1416c;">*</span></label>
-                <input type="password" id="adminSelcukPass" required placeholder="Depo şifreniz" value="selcuk1214" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
+                <input type="password" id="adminSelcukPass" required placeholder="Depo şifreniz" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
               </div>
 
               <div id="adminSelcukStatusBox" style="display: none; padding: 10px 14px; border-radius: 6px; font-size: 12px; margin-bottom: 14px;"></div>
@@ -1347,16 +1347,16 @@
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
                 <div>
                   <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Eczane Kodu</label>
-                  <input type="text" id="adminAllianceCode" value="23538" placeholder="Örn: 23538" required class="form-control" style="width: 100%; height: 38px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 12px; font-size: 13px;">
+                  <input type="text" id="adminAllianceCode" placeholder="Eczane Kodu" required class="form-control" style="width: 100%; height: 38px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 12px; font-size: 13px;">
                 </div>
                 <div>
                   <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Kullanıcı Adı</label>
-                  <input type="text" id="adminAllianceUser" value="soguksu" placeholder="Örn: soguksu" required class="form-control" style="width: 100%; height: 38px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 12px; font-size: 13px;">
+                  <input type="text" id="adminAllianceUser" placeholder="Kullanıcı Adı" required class="form-control" style="width: 100%; height: 38px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 12px; font-size: 13px;">
                 </div>
               </div>
               <div style="margin-bottom: 14px;">
                 <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Şifre</label>
-                <input type="password" id="adminAlliancePass" value="soguksu55" placeholder="Şifreniz" required class="form-control" style="width: 100%; height: 38px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 12px; font-size: 13px;">
+                <input type="password" id="adminAlliancePass" placeholder="Şifreniz" required class="form-control" style="width: 100%; height: 38px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 12px; font-size: 13px;">
               </div>
               <div id="adminAllianceStatusBox" style="display: none; padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 10px; font-weight: 600;"></div>
               <div style="display: flex; gap: 8px;">
@@ -1410,11 +1410,11 @@
             <form id="formAdminIskoopCreds" onsubmit="handleSaveIskoopCreds(event, 'admin')">
               <div style="margin-bottom: 14px;">
                 <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Ortak No / Kullanıcı Adı <span style="color: #f1416c;">*</span></label>
-                <input type="text" id="adminIskoopUser" value="i021757" required placeholder="Örn: i021757" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
+                <input type="text" id="adminIskoopUser" required placeholder="Örn: i02..." class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
               </div>
               <div style="margin-bottom: 14px;">
                 <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Şifre <span style="color: #f1416c;">*</span></label>
-                <input type="password" id="adminIskoopPass" value="iskoop1214" required placeholder="Şifreniz" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
+                <input type="password" id="adminIskoopPass" required placeholder="Şifreniz" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
               </div>
               <div id="adminIskoopStatusBox" style="display: none; padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 10px; font-weight: 600;"></div>
               <div style="display: flex; gap: 8px;">
@@ -3386,12 +3386,12 @@
             <form id="formPhSelcukCreds" onsubmit="handleSaveSelcukCreds(event, 'ph')">
               <div style="margin-bottom: 14px;">
                 <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Kullanıcı Adı <span style="color: #f1416c;">*</span></label>
-                <input type="text" id="phSelcukUser" required placeholder="ör: sel23003555384" value="sel23003555384" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
+                <input type="text" id="phSelcukUser" required placeholder="ör: sel2300..." class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
               </div>
 
               <div style="margin-bottom: 18px;">
                 <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Şifre <span style="color: #f1416c;">*</span></label>
-                <input type="password" id="phSelcukPass" required placeholder="Depo şifreniz" value="selcuk1214" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
+                <input type="password" id="phSelcukPass" required placeholder="Depo şifreniz" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
               </div>
 
               <div id="phSelcukStatusBox" style="display: none; padding: 10px 14px; border-radius: 6px; font-size: 12px; margin-bottom: 14px;"></div>
@@ -3423,16 +3423,16 @@
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
                 <div>
                   <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Eczane Kodu</label>
-                  <input type="text" id="phAllianceCode" value="23538" placeholder="Örn: 23538" required class="form-control" style="width: 100%; height: 38px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 12px; font-size: 13px;">
+                  <input type="text" id="phAllianceCode" placeholder="Eczane Kodu" required class="form-control" style="width: 100%; height: 38px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 12px; font-size: 13px;">
                 </div>
                 <div>
                   <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Kullanıcı Adı</label>
-                  <input type="text" id="phAllianceUser" value="soguksu" placeholder="Örn: soguksu" required class="form-control" style="width: 100%; height: 38px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 12px; font-size: 13px;">
+                  <input type="text" id="phAllianceUser" placeholder="Kullanıcı Adı" required class="form-control" style="width: 100%; height: 38px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 12px; font-size: 13px;">
                 </div>
               </div>
               <div style="margin-bottom: 14px;">
                 <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Şifre</label>
-                <input type="password" id="phAlliancePass" value="soguksu55" placeholder="Şifreniz" required class="form-control" style="width: 100%; height: 38px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 12px; font-size: 13px;">
+                <input type="password" id="phAlliancePass" placeholder="Şifreniz" required class="form-control" style="width: 100%; height: 38px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 12px; font-size: 13px;">
               </div>
               <div id="phAllianceStatusBox" style="display: none; padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 10px; font-weight: 600;"></div>
               <div style="display: flex; gap: 8px;">
@@ -3486,11 +3486,11 @@
             <form id="formPhIskoopCreds" onsubmit="handleSaveIskoopCreds(event, 'ph')">
               <div style="margin-bottom: 14px;">
                 <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Ortak No / Kullanıcı Adı <span style="color: #f1416c;">*</span></label>
-                <input type="text" id="phIskoopUser" value="i021757" required placeholder="Örn: i021757" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
+                <input type="text" id="phIskoopUser" required placeholder="Örn: i02..." class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
               </div>
               <div style="margin-bottom: 14px;">
                 <label style="display: block; font-size: 12px; font-weight: 600; color: #3f4254; margin-bottom: 6px;">Şifre <span style="color: #f1416c;">*</span></label>
-                <input type="password" id="phIskoopPass" value="iskoop1214" required placeholder="Şifreniz" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
+                <input type="password" id="phIskoopPass" required placeholder="Şifreniz" class="form-control" style="width: 100%; height: 40px; border: 1px solid #e4e6ef; border-radius: 6px; padding: 0 14px; font-size: 13px;">
               </div>
               <div id="phIskoopStatusBox" style="display: none; padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 10px; font-weight: 600;"></div>
               <div style="display: flex; gap: 8px;">
