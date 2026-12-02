@@ -343,10 +343,18 @@ function normName(name) {
 }
 
 /**
- * Gönderim İşlemi: Kargo Gönder (Satıcı Tarafı)
+ * Gönderim İşlemi: Kargo Gönder (Satıcı Tarafı - Tekli veya Toplu Gönderim Destekli)
  * Rezerve durumundan -> Gönderildi durumuna geçer
  */
-function sendShipment({ transactionKey, requestingPharmacy, isAdmin, itsBarcodes, itsBarcodesText, deliveryMethod, deliveryDetail, deliveryNote }) {
+function sendShipment({ transactionKey, transactionKeys, requestingPharmacy, isAdmin, itsBarcodes, itsBarcodesText, deliveryMethod, deliveryDetail, deliveryNote }) {
+  const keysList = Array.isArray(transactionKeys) && transactionKeys.length > 0
+    ? transactionKeys.map(k => String(k || '').trim()).filter(Boolean)
+    : (transactionKey ? [String(transactionKey).trim()] : []);
+
+  if (keysList.length === 0) {
+    throw new Error('Gönderilecek işlem seçilmedi');
+  }
+
   let pendingQueue = [];
   if (fs.existsSync(pendingQueuePath)) {
     try {
@@ -356,56 +364,92 @@ function sendShipment({ transactionKey, requestingPharmacy, isAdmin, itsBarcodes
     }
   }
 
-  const tx = pendingQueue.find(t => t.key === transactionKey || String(t.id) === String(transactionKey));
-  if (!tx) throw new Error('Gönderim kaydı bulunamadı');
+  const isSingle = keysList.length === 1 && !Array.isArray(transactionKeys);
+  const nowIso = new Date().toISOString();
+  const autoApproveTs = Date.now() + (3 * 24 * 60 * 60 * 1000);
+  const shippedItems = [];
 
-  if (!isAdmin && normName(tx.seller) !== normName(requestingPharmacy)) {
-    throw new Error('Sadece gönderici eczane bu işlemi yapabilir');
-  }
-
-  if (tx.durum !== 'Rezerve' && tx.status !== 'Rezerve') {
-    throw new Error('Sadece "Rezerve" durumundaki gönderimler kargolanabilir');
-  }
-
-  tx.durum = 'Gönderildi';
-  tx.status = 'Gönderildi';
-  tx.shippedAt = new Date().toISOString();
-  tx.autoApproveAt = Date.now() + (3 * 24 * 60 * 60 * 1000);
-
-  if (deliveryMethod) tx.deliveryMethod = deliveryMethod;
-  if (deliveryDetail) tx.deliveryDetail = deliveryDetail;
-  if (deliveryNote) tx.deliveryNote = deliveryNote;
-
-  if (itsBarcodes !== undefined) {
-    const rawArr = Array.isArray(itsBarcodes) ? itsBarcodes : [];
-    const uniqueArr = Array.from(new Set(rawArr.map(s => String(s || '').trim()).filter(Boolean)));
-    tx.itsBarcodes = uniqueArr;
-    const detectedExpiry = extractExpiryFromItsBarcodes(uniqueArr);
-    if (detectedExpiry) {
-      tx.expiry = detectedExpiry;
-      tx.expiryExtractedFromIts = true;
+  for (const targetKey of keysList) {
+    const tx = pendingQueue.find(t => t.key === targetKey || String(t.id) === String(targetKey));
+    if (!tx) {
+      if (isSingle) throw new Error('Gönderim kaydı bulunamadı');
+      continue;
     }
+
+    if (!isAdmin && normName(tx.seller) !== normName(requestingPharmacy)) {
+      if (isSingle) throw new Error('Sadece gönderici eczane bu işlemi yapabilir');
+      continue;
+    }
+
+    if (tx.durum !== 'Rezerve' && tx.status !== 'Rezerve') {
+      if (isSingle) throw new Error('Sadece "Rezerve" durumundaki gönderimler kargolanabilir');
+      continue;
+    }
+
+    tx.durum = 'Gönderildi';
+    tx.status = 'Gönderildi';
+    tx.shippedAt = nowIso;
+    tx.autoApproveAt = autoApproveTs;
+
+    if (deliveryMethod) tx.deliveryMethod = deliveryMethod;
+    if (deliveryDetail !== undefined) tx.deliveryDetail = deliveryDetail;
+    if (deliveryNote !== undefined) tx.deliveryNote = deliveryNote;
+
+    // ITS karekodları yalnızca tekli gönderimde doğrudan gönderildiyse işle (toplu gönderimde her satırın mevcut ITS kaydı korunur)
+    if (keysList.length === 1) {
+      if (itsBarcodes !== undefined) {
+        const rawArr = Array.isArray(itsBarcodes) ? itsBarcodes : [];
+        const uniqueArr = Array.from(new Set(rawArr.map(s => String(s || '').trim()).filter(Boolean)));
+        tx.itsBarcodes = uniqueArr;
+        const detectedExpiry = extractExpiryFromItsBarcodes(uniqueArr);
+        if (detectedExpiry) {
+          tx.expiry = detectedExpiry;
+          tx.expiryExtractedFromIts = true;
+        }
+      }
+      if (itsBarcodesText !== undefined) {
+        tx.itsBarcodesText = String(itsBarcodesText || '');
+        tx.itsUpdatedAt = nowIso;
+      }
+    }
+
+    shippedItems.push(tx);
   }
-  if (itsBarcodesText !== undefined) {
-    tx.itsBarcodesText = String(itsBarcodesText || '');
-    tx.itsUpdatedAt = new Date().toISOString();
+
+  if (shippedItems.length === 0) {
+    throw new Error('Seçilen kayıtlar arasında gönderilebilecek "Rezerve" durumunda işlem bulunamadı');
   }
 
   fs.writeFileSync(pendingQueuePath, JSON.stringify(pendingQueue, null, 2), 'utf-8');
 
-  if (tx.teklifId && fs.existsSync(activeOffersPath)) {
+  if (fs.existsSync(activeOffersPath)) {
     try {
       const offers = JSON.parse(fs.readFileSync(activeOffersPath, 'utf-8'));
-      const offer = offers.find(o => String(o.id) === String(tx.teklifId));
-      if (offer) {
-        offer.rez = Math.max(0, (offer.rez || 0) - tx.quantity);
-        offer.gond = (offer.gond || 0) + tx.quantity;
+      let offersUpdated = false;
+      for (const tx of shippedItems) {
+        if (!tx.teklifId) continue;
+        const offer = offers.find(o => String(o.id) === String(tx.teklifId));
+        if (offer) {
+          offer.rez = Math.max(0, (offer.rez || 0) - (tx.quantity || 0));
+          offer.gond = (offer.gond || 0) + (tx.quantity || 0);
+          offersUpdated = true;
+        }
+      }
+      if (offersUpdated) {
         fs.writeFileSync(activeOffersPath, JSON.stringify(offers, null, 2), 'utf-8');
       }
     } catch (e) {}
   }
 
-  return { success: true, message: 'Ürün başarıyla gönderildi olarak işaretlendi.' };
+  const totalBoxes = shippedItems.reduce((sum, t) => sum + (Number(t.quantity) || 0), 0);
+  return {
+    success: true,
+    count: shippedItems.length,
+    totalBoxes,
+    message: shippedItems.length > 1
+      ? `${shippedItems.length} adet gönderim (toplam ${totalBoxes} kutu) başarıyla gönderildi olarak işaretlendi.`
+      : 'Ürün başarıyla gönderildi olarak işaretlendi.'
+  };
 }
 
 /**

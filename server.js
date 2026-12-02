@@ -1043,15 +1043,16 @@ const server = http.createServer(async (req, res) => {
     return sendJson(200, result);
   }
 
-  // 4c. Gönderim Kargo Gönder (Satıcı Tarafı)
+  // 4c. Gönderim Kargo Gönder (Satıcı Tarafı - Tekli veya Toplu Gönderim)
   if (req.method === 'POST' && pathname === '/api/market/shipments/send') {
     const session = getSessionFromReq(req);
     if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
 
     try {
-      const { transactionKey, itsBarcodes, itsBarcodesText, deliveryMethod, deliveryDetail, deliveryNote } = await parseJsonBody(req);
+      const { transactionKey, transactionKeys, itsBarcodes, itsBarcodesText, deliveryMethod, deliveryDetail, deliveryNote } = await parseJsonBody(req);
       const result = sendShipment({
         transactionKey,
+        transactionKeys,
         requestingPharmacy: session.pharmacyName,
         isAdmin: session.role === 'admin',
         itsBarcodes,

@@ -2198,14 +2198,17 @@
       <!-- ==================== SEKME: GÖNDERİMLERİM (ADMİN) ==================== -->
       <div id="tab-deliveries" class="tab-content">
         <section class="card p-4">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
-            <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
               <div style="display: flex; align-items: center; gap: 8px;">
                 <h2 style="font-size: 20px; font-weight: 700; color: #181c32; margin: 0;">Gönderimlerim</h2>
                 <span style="color: #a1a5b7; font-size: 13px; font-weight: 500;">Anasayfa</span>
               </div>
               <button type="button" class="btn btn-sm" onclick="exportShipmentsToExcel()" style="background: #f4fbf7; color: #16a34a; border: 1px solid #bbf7d0; font-weight: 700; font-size: 12px; padding: 6px 14px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
                 <span>📊</span> Aktar
+              </button>
+              <button type="button" id="adminBtnQuickSelectRezerve" onclick="toggleSelectAllVisibleShipments()" style="display: none; background: #eff6ff; color: #0284c7; border: 1px solid #bae6fd; font-weight: 700; font-size: 12px; padding: 6px 12px; border-radius: 6px; cursor: pointer; align-items: center; gap: 6px;">
+                <span>☑️</span> <span id="adminQuickSelectRezerveText">Bekleyenleri Seç</span>
               </button>
             </div>
             <div style="display: flex; gap: 10px; align-items: center;">
@@ -2216,28 +2219,45 @@
           </div>
 
           <!-- Filtreleme Satırı (Toggle) -->
-          <div id="adminDeliveriesFilterRow" style="display: none; margin-bottom: 16px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #eff2f5;">
+          <div id="adminDeliveriesFilterRow" style="display: none; margin-bottom: 14px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #eff2f5;">
             <input type="text" id="adminDeliveriesFilterInput" onkeyup="filterDeliveries(this.value, 'admin')" placeholder="Teklif ID, ilaç adı, katılan eczane veya durum ara..." class="form-control" style="padding: 8px 14px; border-radius: 6px; border: 1px solid #d1d5db; width: 100%; max-width: 400px; font-size: 13px;">
           </div>
 
+          <!-- Şık Yapışkan Toplu Gönderim Aksiyon Çubuğu -->
+          <div id="adminBulkShipmentBar" class="bulk-shipment-bar" style="display: none;">
+            <div class="bulk-shipment-info">
+              <span class="bulk-count-pill" id="adminBulkSelectedCount">0 Seçildi</span>
+              <span class="bulk-meta-text" id="adminBulkSelectedMeta">Toplam 0 Kutu</span>
+            </div>
+            <div class="bulk-shipment-actions">
+              <button type="button" onclick="clearShipmentSelection()" class="bulk-btn-clear">Seçimi Temizle</button>
+              <button type="button" onclick="openBulkSendShipmentModal()" class="bulk-btn-send">
+                <span>🚀</span> <span id="adminBulkSendBtnText">Seçilenleri Toplu Gönder</span>
+              </button>
+            </div>
+          </div>
+
           <div class="table-responsive">
-            <table class="data-table">
+            <table class="data-table deliveries-compact-table">
               <thead>
                 <tr class="fw-bolder text-muted">
-                  <th style="width: 90px;">TEKLİF ID</th>
-                  <th style="width: 175px; white-space: nowrap;">İŞLEM</th>
+                  <th class="ship-cb-col" title="Listelenen bekleyen (Rezerve) gönderimlerin tümünü seç / kaldır">
+                    <input type="checkbox" id="adminSelectAllShipmentsCb" class="ship-master-cb" onchange="handleMasterShipmentCbChange(this.checked)">
+                  </th>
+                  <th style="width: 72px;">TEKLİF</th>
+                  <th style="width: 162px; white-space: nowrap;">İŞLEM</th>
                   <th>ÜRÜN ADI</th>
-                  <th class="text-center" style="width: 70px;">ADET</th>
-                  <th style="width: 100px;">DURUM</th>
+                  <th class="text-center" style="width: 58px;">ADET</th>
+                  <th style="width: 96px;">DURUM</th>
                   <th>KATILAN</th>
-                  <th class="text-center" style="width: 130px;">MİAD TARİHİ</th>
-                  <th class="text-right" style="width: 110px;">DEPO FİYATI</th>
-                  <th class="text-right" style="width: 140px;">SATIŞ FİYATI</th>
-                  <th class="text-center" style="width: 110px;">İŞLEM TARİH</th>
+                  <th class="text-center" style="width: 102px;">MİAD</th>
+                  <th class="text-right" style="width: 96px;">DEPO F.</th>
+                  <th class="text-right" style="width: 110px;">SATIŞ F.</th>
+                  <th class="text-center" style="width: 94px;">TARİH</th>
                 </tr>
               </thead>
               <tbody id="adminDeliveriesTableBody">
-                <tr><td colspan="10" class="text-center py-4">Gönderim kayıtları yükleniyor...</td></tr>
+                <tr><td colspan="11" class="text-center py-4">Gönderim kayıtları yükleniyor...</td></tr>
               </tbody>
             </table>
           </div>
@@ -2900,14 +2920,17 @@
       <!-- ==================== ECZANE SEKME: GÖNDERİMLERİM ==================== -->
       <div id="ph-tab-deliveries" class="ph-tab-content">
         <section class="card p-4">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
-            <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
               <div style="display: flex; align-items: center; gap: 8px;">
                 <h2 style="font-size: 20px; font-weight: 700; color: #181c32; margin: 0;">Gönderimlerim</h2>
                 <span style="color: #a1a5b7; font-size: 13px; font-weight: 500;">Anasayfa</span>
               </div>
               <button type="button" class="btn btn-sm" onclick="exportShipmentsToExcel()" style="background: #f4fbf7; color: #16a34a; border: 1px solid #bbf7d0; font-weight: 700; font-size: 12px; padding: 6px 14px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
                 <span>📊</span> Aktar
+              </button>
+              <button type="button" id="phBtnQuickSelectRezerve" onclick="toggleSelectAllVisibleShipments()" style="display: none; background: #eff6ff; color: #0284c7; border: 1px solid #bae6fd; font-weight: 700; font-size: 12px; padding: 6px 12px; border-radius: 6px; cursor: pointer; align-items: center; gap: 6px;">
+                <span>☑️</span> <span id="phQuickSelectRezerveText">Bekleyenleri Seç</span>
               </button>
             </div>
             <div style="display: flex; gap: 10px; align-items: center;">
@@ -2918,28 +2941,45 @@
           </div>
 
           <!-- Filtreleme Satırı (Toggle) -->
-          <div id="phDeliveriesFilterRow" style="display: none; margin-bottom: 16px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #eff2f5;">
+          <div id="phDeliveriesFilterRow" style="display: none; margin-bottom: 14px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #eff2f5;">
             <input type="text" id="phDeliveriesFilterInput" onkeyup="filterDeliveries(this.value, 'ph')" placeholder="Teklif ID, ilaç adı, katılan eczane veya durum ara..." class="form-control" style="padding: 8px 14px; border-radius: 6px; border: 1px solid #d1d5db; width: 100%; max-width: 400px; font-size: 13px;">
           </div>
 
+          <!-- Şık Yapışkan Toplu Gönderim Aksiyon Çubuğu -->
+          <div id="phBulkShipmentBar" class="bulk-shipment-bar" style="display: none;">
+            <div class="bulk-shipment-info">
+              <span class="bulk-count-pill" id="phBulkSelectedCount">0 Seçildi</span>
+              <span class="bulk-meta-text" id="phBulkSelectedMeta">Toplam 0 Kutu</span>
+            </div>
+            <div class="bulk-shipment-actions">
+              <button type="button" onclick="clearShipmentSelection()" class="bulk-btn-clear">Seçimi Temizle</button>
+              <button type="button" onclick="openBulkSendShipmentModal()" class="bulk-btn-send">
+                <span>🚀</span> <span id="phBulkSendBtnText">Seçilenleri Toplu Gönder</span>
+              </button>
+            </div>
+          </div>
+
           <div class="table-responsive">
-            <table class="data-table">
+            <table class="data-table deliveries-compact-table">
               <thead>
                 <tr class="fw-bolder text-muted">
-                  <th style="width: 90px;">TEKLİF ID</th>
-                  <th style="width: 175px; white-space: nowrap;">İŞLEM</th>
+                  <th class="ship-cb-col" title="Listelenen bekleyen (Rezerve) gönderimlerin tümünü seç / kaldır">
+                    <input type="checkbox" id="phSelectAllShipmentsCb" class="ship-master-cb" onchange="handleMasterShipmentCbChange(this.checked)">
+                  </th>
+                  <th style="width: 72px;">TEKLİF</th>
+                  <th style="width: 162px; white-space: nowrap;">İŞLEM</th>
                   <th>ÜRÜN ADI</th>
-                  <th class="text-center" style="width: 70px;">ADET</th>
-                  <th style="width: 100px;">DURUM</th>
+                  <th class="text-center" style="width: 58px;">ADET</th>
+                  <th style="width: 96px;">DURUM</th>
                   <th>KATILAN</th>
-                  <th class="text-center" style="width: 130px;">MİAD TARİHİ</th>
-                  <th class="text-right" style="width: 110px;">DEPO FİYATI</th>
-                  <th class="text-right" style="width: 140px;">SATIŞ FİYATI</th>
-                  <th class="text-center" style="width: 110px;">İŞLEM TARİH</th>
+                  <th class="text-center" style="width: 102px;">MİAD</th>
+                  <th class="text-right" style="width: 96px;">DEPO F.</th>
+                  <th class="text-right" style="width: 110px;">SATIŞ F.</th>
+                  <th class="text-center" style="width: 94px;">TARİH</th>
                 </tr>
               </thead>
               <tbody id="phDeliveriesTableBody">
-                <tr><td colspan="10" class="text-center py-4">Gönderim kayıtları yükleniyor...</td></tr>
+                <tr><td colspan="11" class="text-center py-4">Gönderim kayıtları yükleniyor...</td></tr>
               </tbody>
             </table>
           </div>
@@ -4072,6 +4112,7 @@
           <select id="shipDepoSelect" class="form-select" style="width: 100%; padding: 8px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 6px;">
             <option value="Selçuk Ecza Deposu">Selçuk Ecza Deposu</option>
             <option value="Alliance Healthcare">Alliance Healthcare</option>
+            <option value="İskoop (İstanbul Ecza Koop)">İskoop (İstanbul Ecza Koop)</option>
             <option value="As Ecza Deposu">As Ecza Deposu</option>
             <option value="Hedef Ecza Deposu">Hedef Ecza Deposu</option>
             <option value="Diğer Depo">Diğer Depo</option>
@@ -4233,6 +4274,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261201_5"></script>
+  <script src="app.js?v=20261202_1"></script>
 </body>
 </html>

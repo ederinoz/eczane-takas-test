@@ -1088,22 +1088,49 @@ function renderPurchases(list, filterQuery = '') {
   if (adminTbody) adminTbody.innerHTML = rowsHtml;
 }
 
-// -------------------- 2. SADECE GÖNDERİMLERİM (SCREENSHOT 2 BİREBİR TASARIM) --------------------
+// -------------------- 2. SADECE GÖNDERİMLERİM (TOPLU SEÇİM & ŞIK KOMPAKT TASARIM) --------------------
+window.selectedShipmentKeys = new Set();
+window.currentBulkShipmentKeys = [];
+window.lastVisibleRezerveKeys = [];
+
+function findShipmentItemByKey(key) {
+  const k = String(key || '');
+  if (Array.isArray(myDeliveriesCache)) {
+    const found = myDeliveriesCache.find(x => String(x.key || x.id) === k);
+    if (found) return found;
+  }
+  if (myDeliveriesCache && Array.isArray(myDeliveriesCache.outgoing)) {
+    const found = myDeliveriesCache.outgoing.find(x => String(x.key || x.id) === k);
+    if (found) return found;
+  }
+  if (currentDeliveries && Array.isArray(currentDeliveries.outgoing)) {
+    const found = currentDeliveries.outgoing.find(x => String(x.key || x.id) === k);
+    if (found) return found;
+  }
+  return null;
+}
+
 async function fetchMyDeliveries(forceRefresh = false) {
   if (!currentUser) return;
-  const pName = (currentUser.pharmacyName || '').trim();
 
   const phTbody = document.getElementById('phDeliveriesTableBody') || document.getElementById('phOutgoingTableBody');
   const adminTbody = document.getElementById('adminDeliveriesTableBody');
+  const activeFilter = (
+    (currentUser.role === 'admin'
+      ? document.getElementById('adminDeliveriesFilterInput')?.value
+      : document.getElementById('phDeliveriesFilterInput')?.value) || ''
+  ).trim();
 
   if (myDeliveriesCache && !forceRefresh) {
-    renderDeliveriesList(myDeliveriesCache);
+    renderDeliveriesList(myDeliveriesCache, activeFilter);
     return;
   }
 
-  const loadingRow = '<tr><td colspan="10" class="text-center py-4" style="color: #009ef7; font-weight: 600;"><span class="spin-animation" style="display:inline-block; margin-right:8px;">⏳</span>Gönderimleriniz taranıyor ve çekiliyor...</td></tr>';
-  if (phTbody) phTbody.innerHTML = loadingRow;
-  if (adminTbody) adminTbody.innerHTML = loadingRow;
+  if (!myDeliveriesCache) {
+    const loadingRow = '<tr><td colspan="11" class="text-center py-4" style="color: #009ef7; font-weight: 600;"><span class="spin-animation" style="display:inline-block; margin-right:8px;">⏳</span>Gönderimleriniz taranıyor ve çekiliyor...</td></tr>';
+    if (phTbody) phTbody.innerHTML = loadingRow;
+    if (adminTbody) adminTbody.innerHTML = loadingRow;
+  }
 
   let list = [];
   try {
@@ -1117,7 +1144,20 @@ async function fetchMyDeliveries(forceRefresh = false) {
   }
 
   myDeliveriesCache = list;
-  renderDeliveriesList(list);
+
+  // Artık "Rezerve" olmayan kayıtları seçim havuzundan düşür
+  const validRezerveSet = new Set(
+    list
+      .filter(it => (it.durum || it.status || 'Rezerve') === 'Rezerve')
+      .map(it => String(it.key || it.id))
+  );
+  Array.from(window.selectedShipmentKeys).forEach(k => {
+    if (!validRezerveSet.has(String(k))) {
+      window.selectedShipmentKeys.delete(k);
+    }
+  });
+
+  renderDeliveriesList(list, activeFilter);
 }
 
 function renderDeliveriesList(list, filterQuery = '') {
@@ -1126,7 +1166,7 @@ function renderDeliveriesList(list, filterQuery = '') {
   if (filterQuery) {
     const q = filterQuery.toLowerCase().trim();
     filtered = list.filter(p =>
-      (p.teklifId || p.offerId || p.id || '').toLowerCase().includes(q) ||
+      String(p.teklifId || p.offerId || p.id || '').toLowerCase().includes(q) ||
       (p.productName || p.product || '').toLowerCase().includes(q) ||
       (p.buyer || p.katilan || '').toLowerCase().includes(q) ||
       (p.durum || p.status || '').toLowerCase().includes(q) ||
@@ -1135,11 +1175,18 @@ function renderDeliveriesList(list, filterQuery = '') {
     );
   }
 
+  window.lastVisibleRezerveKeys = filtered
+    .filter(it => (it.durum || it.status || 'Rezerve') === 'Rezerve')
+    .map(it => String(it.key || it.id));
+
   const rowsHtml = filtered.length === 0
-    ? '<tr><td colspan="10" class="text-center py-4" style="color: var(--text-muted);">Kayıtlı gönderim bulunamadı.</td></tr>'
+    ? '<tr><td colspan="11" class="text-center py-4" style="color: var(--text-muted);">Kayıtlı gönderim bulunamadı.</td></tr>'
     : filtered.map(item => {
-        const key = item.key || item.id;
+        const key = String(item.key || item.id || '');
+        const safeJsKey = key.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         const durum = item.durum || item.status || 'Rezerve';
+        const isRezerve = durum === 'Rezerve';
+        const isSelected = isRezerve && window.selectedShipmentKeys.has(key);
         const itsCount = Array.isArray(item.itsBarcodes) ? item.itsBarcodes.length : (item.itsBarcodesText ? item.itsBarcodesText.trim().split('\n').filter(Boolean).length : 0);
         
         const shippedTime = item.shippedAt ? new Date(item.shippedAt).getTime() : (item.createdAt || (item.date ? new Date(item.date).getTime() : Date.now()));
@@ -1152,14 +1199,36 @@ function renderDeliveriesList(list, filterQuery = '') {
           : 'Süre doldu';
         const isAutoApproved = item.approvalType === 'Sistem Tarafından Onaylandı' || item.autoApproved;
 
+        // Sol Seçim Kutusu (Sadece Rezerve satırlarda aktif boş kutu; diğerlerinde şık durum ikonu)
+        let leftSelectCellHtml = '';
+        if (isRezerve) {
+          leftSelectCellHtml = `
+            <td class="ship-cb-col" onclick="toggleShipmentRowSelection('${safeJsKey}', event)" title="Toplu gönderime eklemek için tıklayın" style="cursor: pointer;">
+              <input type="checkbox" class="ship-row-cb" data-txkey="${escapeHtml(key)}" ${isSelected ? 'checked' : ''} onclick="event.stopPropagation(); toggleShipmentRowSelection('${safeJsKey}', event)">
+            </td>
+          `;
+        } else if (durum === 'Gönderildi' || durum === 'Tamamlandı') {
+          leftSelectCellHtml = `
+            <td class="ship-cb-col" title="${escapeHtml(durum)}">
+              <span class="ship-row-done-dot">✓</span>
+            </td>
+          `;
+        } else {
+          leftSelectCellHtml = `
+            <td class="ship-cb-col" title="İptal Edildi">
+              <span class="ship-row-done-dot" style="color:#cbd5e1;">–</span>
+            </td>
+          `;
+        }
+
         // İşlem butonu mantığı:
         let islemBtn = '';
-        if (durum === 'Rezerve') {
+        if (isRezerve) {
           islemBtn = `
             <div style="display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;">
-              <button type="button" onclick="handleCancelShipment('${key}')" class="btn btn-sm" style="background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; font-weight: 600; font-size: 11px; padding: 4px 7px; border-radius: 5px; cursor: pointer; transition: all 0.15s;" title="Gönderimi İptal Et">İptal</button>
-              <button type="button" onclick="handleSendShipment('${key}')" class="btn btn-sm" style="background: #10b981; color: #ffffff; border: 1px solid #059669; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 5px; cursor: pointer; transition: all 0.15s;" title="Kargoyu Gönderildi Olarak İşaretle">Gönder</button>
-              <button type="button" onclick="openItsNotepadModal('${key}')" class="btn btn-sm" style="background: ${itsCount > 0 ? '#f0fdf4' : '#f8fafc'}; color: ${itsCount > 0 ? '#15803d' : '#0284c7'}; border: 1px ${itsCount > 0 ? 'solid #86efac' : 'dashed #7dd3fc'}; font-weight: 600; font-size: 11px; padding: 4px 7px; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; transition: all 0.15s;" title="${itsCount > 0 ? itsCount + ' Karekod Kayıtlı - Görüntüle / Düzenle' : 'ITS Karekodları Ekle / Okut'}">
+              <button type="button" onclick="handleCancelShipment('${safeJsKey}')" class="btn btn-sm" style="background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; font-weight: 600; font-size: 11px; padding: 4px 7px; border-radius: 5px; cursor: pointer; transition: all 0.15s;" title="Gönderimi İptal Et">İptal</button>
+              <button type="button" onclick="handleSendShipment('${safeJsKey}')" class="btn btn-sm" style="background: #10b981; color: #ffffff; border: 1px solid #059669; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 5px; cursor: pointer; transition: all 0.15s;" title="Kargoyu Gönderildi Olarak İşaretle">Gönder</button>
+              <button type="button" onclick="openItsNotepadModal('${safeJsKey}')" class="btn btn-sm" style="background: ${itsCount > 0 ? '#f0fdf4' : '#f8fafc'}; color: ${itsCount > 0 ? '#15803d' : '#0284c7'}; border: 1px ${itsCount > 0 ? 'solid #86efac' : 'dashed #7dd3fc'}; font-weight: 600; font-size: 11px; padding: 4px 7px; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; transition: all 0.15s;" title="${itsCount > 0 ? itsCount + ' Karekod Kayıtlı - Görüntüle / Düzenle' : 'ITS Karekodları Ekle / Okut'}">
                 <span>📋 ITS</span>
                 ${itsCount > 0 ? `<span style="background: #22c55e; color: #ffffff; font-size: 10px; padding: 0 4px; border-radius: 4px; font-weight: 700;">${itsCount}</span>` : ''}
               </button>
@@ -1170,7 +1239,7 @@ function renderDeliveriesList(list, filterQuery = '') {
             <div style="display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;">
               <span style="background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; font-weight: 600; font-size: 11px; padding: 4px 7px; border-radius: 5px; display: inline-block;">Gönderildi</span>
               <span style="background: #fffbeb; color: #b45309; border: 1px solid #fde68a; font-size: 10px; font-weight: 700; padding: 3px 6px; border-radius: 4px;" title="Alıcı 3 gün içinde onaylamazsa sistem otomatik onaylayacaktır">⏳ ${countdownText}</span>
-              <button type="button" onclick="openItsNotepadModal('${key}', true)" class="btn btn-sm" style="background: ${itsCount > 0 ? '#f0fdf4' : '#f8fafc'}; color: ${itsCount > 0 ? '#15803d' : '#64748b'}; border: 1px solid ${itsCount > 0 ? '#86efac' : '#cbd5e1'}; font-weight: 600; font-size: 11px; padding: 4px 7px; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 3px;" title="Karekodları görüntüle veya kopyala">
+              <button type="button" onclick="openItsNotepadModal('${safeJsKey}', true)" class="btn btn-sm" style="background: ${itsCount > 0 ? '#f0fdf4' : '#f8fafc'}; color: ${itsCount > 0 ? '#15803d' : '#64748b'}; border: 1px solid ${itsCount > 0 ? '#86efac' : '#cbd5e1'}; font-weight: 600; font-size: 11px; padding: 4px 7px; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 3px;" title="Karekodları görüntüle veya kopyala">
                 <span>📋 ITS</span>
                 <span style="background: ${itsCount > 0 ? '#22c55e' : '#94a3b8'}; color: #ffffff; font-size: 10px; padding: 0 4px; border-radius: 4px; font-weight: 700;">${itsCount}</span>
               </button>
@@ -1183,7 +1252,7 @@ function renderDeliveriesList(list, filterQuery = '') {
           islemBtn = `
             <div style="display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;">
               ${compBadge}
-              <button type="button" onclick="openItsNotepadModal('${key}', true)" class="btn btn-sm" style="background: ${itsCount > 0 ? '#f0fdf4' : '#f8fafc'}; color: ${itsCount > 0 ? '#15803d' : '#64748b'}; border: 1px solid ${itsCount > 0 ? '#86efac' : '#cbd5e1'}; font-weight: 600; font-size: 11px; padding: 4px 7px; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 3px;" title="Karekodları görüntüle veya kopyala">
+              <button type="button" onclick="openItsNotepadModal('${safeJsKey}', true)" class="btn btn-sm" style="background: ${itsCount > 0 ? '#f0fdf4' : '#f8fafc'}; color: ${itsCount > 0 ? '#15803d' : '#64748b'}; border: 1px solid ${itsCount > 0 ? '#86efac' : '#cbd5e1'}; font-weight: 600; font-size: 11px; padding: 4px 7px; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 3px;" title="Karekodları görüntüle veya kopyala">
                 <span>📋 ITS</span>
                 <span style="background: ${itsCount > 0 ? '#22c55e' : '#94a3b8'}; color: #ffffff; font-size: 10px; padding: 0 4px; border-radius: 4px; font-weight: 700;">${itsCount}</span>
               </button>
@@ -1195,7 +1264,7 @@ function renderDeliveriesList(list, filterQuery = '') {
 
         // Durum rozeti:
         let durumBadge = '';
-        if (durum === 'Rezerve') {
+        if (isRezerve) {
           durumBadge = `<span style="color: #7239ea; font-weight: 600; font-size: 13px;">Rezerve</span>`;
         } else if (durum === 'Gönderildi') {
           durumBadge = `<span style="color: #009ef7; font-weight: 600; font-size: 13px;">Gönderildi</span>`;
@@ -1213,7 +1282,11 @@ function renderDeliveriesList(list, filterQuery = '') {
           shipMethodBadge = `<div style="font-size: 11px; color: #0284c7; font-weight: 700; margin-top: 3px;">${icon} ${escapeHtml(item.deliveryMethod)}${item.deliveryDetail ? ': ' + escapeHtml(item.deliveryDetail) : ''}${item.deliveryNote ? ' (' + escapeHtml(item.deliveryNote) + ')' : ''}</div>`;
         }
 
-        const daysHtml = item.daysLeft
+        const expiryDisplay = (item.expiry === 'DEPODAN_YENI' || item.sourceType === 'depo')
+          ? '<span style="background:#e0f2fe;color:#0369a1;font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;">🏢 Depo Sevk</span>'
+          : `<span style="font-size: 12.5px; font-weight: 500; color: #3f4254;">${escapeHtml(item.expiry || '-')}</span>`;
+
+        const daysHtml = item.daysLeft && item.expiry !== 'DEPODAN_YENI'
           ? `<div><span style="color: #31b0d5; font-size: 11px; font-weight: 600;">${escapeHtml(item.daysLeft)}</span></div>`
           : '';
 
@@ -1221,9 +1294,16 @@ function renderDeliveriesList(list, filterQuery = '') {
           ? `<br><small style="color: #7e8299; font-size: 11px;">${escapeHtml(item.barem || item.discountRule)}</small>`
           : '';
 
+        const hideMoney = Boolean(window.isStaffModeActive);
+        const depoCellHtml = hideMoney ? '<span style="color:#94a3b8;">•••</span>' : formatCurrency(item.depoPrice);
+        const saleCellHtml = hideMoney
+          ? '<span style="color:#94a3b8;">•••</span>'
+          : `<span style="font-weight: 700; color: #181c32;">${formatCurrency(item.salePrice || item.unitPrice)}</span>${baremHtml}`;
+
         return `
-          <tr>
-            <td style="font-weight: 600; color: #3f4254;">${escapeHtml(item.teklifId || '-')}</td>
+          <tr class="${isSelected ? 'ship-row-selected' : ''}" data-shiprowkey="${escapeHtml(key)}">
+            ${leftSelectCellHtml}
+            <td style="font-weight: 700; color: #3f4254; font-size: 12.5px; white-space: nowrap;">${escapeHtml(item.teklifId || '-')}</td>
             <td>${islemBtn}</td>
             <td style="font-weight: 600; color: #181c32;">
               <span title="${escapeHtml(item.productName || item.product || '')}">${escapeHtml(item.productName || item.product || '')}</span>
@@ -1232,15 +1312,14 @@ function renderDeliveriesList(list, filterQuery = '') {
             <td>${durumBadge}${shipMethodBadge}</td>
             <td style="font-weight: 500; color: #3f4254;">${escapeHtml(item.buyer || '-')}</td>
             <td class="text-center">
-              <span style="font-size: 13px; font-weight: 500; color: #3f4254;">${escapeHtml(item.expiry || '-')}</span>
+              ${expiryDisplay}
               ${daysHtml}
             </td>
-            <td class="text-right" style="font-weight: 500; color: #3f4254;">${formatCurrency(item.depoPrice)}</td>
-            <td class="text-right">
-              <span style="font-weight: 700; color: #181c32;">${formatCurrency(item.salePrice || item.unitPrice)}</span>
-              ${baremHtml}
+            <td class="text-right" style="font-weight: 500; color: #3f4254; white-space: nowrap;">${depoCellHtml}</td>
+            <td class="text-right" style="white-space: nowrap;">
+              ${saleCellHtml}
             </td>
-            <td class="text-center" style="font-size: 12px; color: #7e8299;">${escapeHtml(item.date || '-')}</td>
+            <td class="text-center" style="font-size: 12px; color: #7e8299; white-space: nowrap;">${escapeHtml(item.date || '-')}</td>
           </tr>
         `;
       }).join('');
@@ -1249,22 +1328,136 @@ function renderDeliveriesList(list, filterQuery = '') {
   const adminTbody = document.getElementById('adminDeliveriesTableBody');
   if (phTbody) phTbody.innerHTML = rowsHtml;
   if (adminTbody) adminTbody.innerHTML = rowsHtml;
+
+  updateBulkShipmentUI();
 }
 
-// -------------------- İŞLEM VE FİLTRE EYLEMLERİ --------------------
+// -------------------- TOPLU VE TEKLİ GÖNDERİM YÖNETİMİ --------------------
+window.toggleShipmentRowSelection = function(key, event) {
+  const k = String(key || '');
+  if (!k) return;
+  if (window.selectedShipmentKeys.has(k)) {
+    window.selectedShipmentKeys.delete(k);
+  } else {
+    window.selectedShipmentKeys.add(k);
+  }
+
+  // Satır görünümünü ve checkbox'ı anında güncelle (tüm tabloyu yeniden çizmeden akıcı geçiş)
+  const isSel = window.selectedShipmentKeys.has(k);
+  document.querySelectorAll(`input.ship-row-cb`).forEach(cb => {
+    if (cb.getAttribute('data-txkey') === k) cb.checked = isSel;
+  });
+  document.querySelectorAll(`tr[data-shiprowkey]`).forEach(tr => {
+    if (tr.getAttribute('data-shiprowkey') === k) {
+      tr.classList.toggle('ship-row-selected', isSel);
+    }
+  });
+
+  updateBulkShipmentUI();
+};
+
+window.handleMasterShipmentCbChange = function(checked) {
+  const visibleKeys = window.lastVisibleRezerveKeys || [];
+  if (checked) {
+    visibleKeys.forEach(k => window.selectedShipmentKeys.add(String(k)));
+  } else {
+    visibleKeys.forEach(k => window.selectedShipmentKeys.delete(String(k)));
+  }
+  const activeFilter = (
+    (currentUser && currentUser.role === 'admin'
+      ? document.getElementById('adminDeliveriesFilterInput')?.value
+      : document.getElementById('phDeliveriesFilterInput')?.value) || ''
+  ).trim();
+  renderDeliveriesList(myDeliveriesCache || [], activeFilter);
+};
+
+window.toggleSelectAllVisibleShipments = function() {
+  const visibleKeys = window.lastVisibleRezerveKeys || [];
+  if (visibleKeys.length === 0) return;
+  const allSelected = visibleKeys.every(k => window.selectedShipmentKeys.has(String(k)));
+  window.handleMasterShipmentCbChange(!allSelected);
+};
+
+window.clearShipmentSelection = function() {
+  window.selectedShipmentKeys.clear();
+  const activeFilter = (
+    (currentUser && currentUser.role === 'admin'
+      ? document.getElementById('adminDeliveriesFilterInput')?.value
+      : document.getElementById('phDeliveriesFilterInput')?.value) || ''
+  ).trim();
+  renderDeliveriesList(myDeliveriesCache || [], activeFilter);
+};
+
+function updateBulkShipmentUI() {
+  const visibleKeys = window.lastVisibleRezerveKeys || [];
+  const selectedArr = Array.from(window.selectedShipmentKeys);
+  const selectedCount = selectedArr.length;
+
+  let totalBoxes = 0;
+  let totalAmount = 0;
+  const buyersSet = new Set();
+
+  selectedArr.forEach(k => {
+    const item = findShipmentItemByKey(k);
+    if (item) {
+      const q = Number(item.quantity) || 0;
+      const p = Number(item.salePrice || item.unitPrice || 0);
+      totalBoxes += q;
+      totalAmount += q * p;
+      if (item.buyer || item.buyerPharmacy) buyersSet.add(item.buyer || item.buyerPharmacy);
+    }
+  });
+
+  const allVisibleSelected = visibleKeys.length > 0 && visibleKeys.every(k => window.selectedShipmentKeys.has(String(k)));
+  const someVisibleSelected = !allVisibleSelected && visibleKeys.some(k => window.selectedShipmentKeys.has(String(k)));
+
+  ['admin', 'ph'].forEach(prefix => {
+    const masterCb = document.getElementById(`${prefix}SelectAllShipmentsCb`);
+    if (masterCb) {
+      masterCb.disabled = visibleKeys.length === 0;
+      masterCb.checked = allVisibleSelected;
+      masterCb.indeterminate = someVisibleSelected;
+    }
+
+    const quickBtn = document.getElementById(`${prefix}BtnQuickSelectRezerve`);
+    const quickTxt = document.getElementById(`${prefix}QuickSelectRezerveText`);
+    if (quickBtn && quickTxt) {
+      if (visibleKeys.length > 0) {
+        quickBtn.style.display = 'inline-flex';
+        quickTxt.innerText = allVisibleSelected
+          ? `Seçimi Kaldır (${visibleKeys.length})`
+          : `Bekleyenleri Seç (${visibleKeys.length})`;
+      } else {
+        quickBtn.style.display = 'none';
+      }
+    }
+
+    const bar = document.getElementById(`${prefix}BulkShipmentBar`);
+    const countEl = document.getElementById(`${prefix}BulkSelectedCount`);
+    const metaEl = document.getElementById(`${prefix}BulkSelectedMeta`);
+    const btnTextEl = document.getElementById(`${prefix}BulkSendBtnText`);
+
+    if (bar) {
+      if (selectedCount > 0) {
+        bar.style.display = 'flex';
+        if (countEl) countEl.innerText = `✅ ${selectedCount} Gönderim Seçildi`;
+        const moneyPart = window.isStaffModeActive ? '' : ` • 💰 ${formatCurrency(totalAmount)}`;
+        if (metaEl) metaEl.innerText = `📦 Toplam ${totalBoxes.toLocaleString('tr-TR')} Kutu • 🏥 ${buyersSet.size} Alıcı Eczane${moneyPart}`;
+        if (btnTextEl) btnTextEl.innerText = `Seçilenleri Toplu Gönder (${selectedCount})`;
+      } else {
+        bar.style.display = 'none';
+      }
+    }
+  });
+}
+
 window.handleSendShipment = function(key) {
   const modal = document.getElementById('modalSendShipmentMethod');
   if (!modal) return;
+  window.currentBulkShipmentKeys = [];
   document.getElementById('shipmentActionTxKey').value = key;
 
-  let item = null;
-  if (myDeliveriesCache && myDeliveriesCache.outgoing) {
-    item = myDeliveriesCache.outgoing.find(x => (x.key || x.id) == key);
-  }
-  if (!item && currentDeliveries && currentDeliveries.outgoing) {
-    item = currentDeliveries.outgoing.find(x => (x.key || x.id) == key);
-  }
-
+  const item = findShipmentItemByKey(key);
   const pTitle = document.getElementById('shipmentModalProductTitle');
   const bTitle = document.getElementById('shipmentModalBuyerTitle');
   if (item) {
@@ -1274,6 +1467,63 @@ window.handleSendShipment = function(key) {
     if (pTitle) pTitle.innerText = 'Paket Gönderimi';
     if (bTitle) bTitle.innerText = '';
   }
+
+  const noteInput = document.getElementById('shipmentNoteInput');
+  if (noteInput) noteInput.value = '';
+  const customInput = document.getElementById('shipCustomDetailInput');
+  if (customInput) customInput.value = '';
+
+  const rDepo = document.querySelector('input[name="shipMethodRadio"][value="Depo"]');
+  if (rDepo) rDepo.checked = true;
+  window.toggleShipmentFields();
+
+  modal.style.display = 'flex';
+};
+
+window.openBulkSendShipmentModal = function() {
+  const keys = Array.from(window.selectedShipmentKeys);
+  if (keys.length === 0) {
+    alert('Lütfen önce tablonun solundaki kutucuklardan en az bir bekleyen (Rezerve) gönderim seçiniz.');
+    return;
+  }
+  if (keys.length === 1) {
+    window.handleSendShipment(keys[0]);
+    return;
+  }
+
+  const modal = document.getElementById('modalSendShipmentMethod');
+  if (!modal) return;
+
+  window.currentBulkShipmentKeys = keys;
+  document.getElementById('shipmentActionTxKey').value = '';
+
+  const selectedItems = keys.map(k => findShipmentItemByKey(k)).filter(Boolean);
+  const totalBoxes = selectedItems.reduce((s, it) => s + (Number(it.quantity) || 0), 0);
+  const buyers = Array.from(new Set(selectedItems.map(it => it.buyerPharmacy || it.buyer || 'Eczane')));
+
+  const pTitle = document.getElementById('shipmentModalProductTitle');
+  const bTitle = document.getElementById('shipmentModalBuyerTitle');
+
+  if (pTitle) {
+    pTitle.innerHTML = `📦 Toplu Gönderim — <span style="color:#059669;">${keys.length} Sipariş</span> (Toplam ${totalBoxes} Kutu)`;
+  }
+  if (bTitle) {
+    const summaryRows = selectedItems.map(it => `
+      <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #e2e8f0;font-size:11.5px;">
+        <span style="font-weight:600;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(it.productName || it.product || 'Ürün')} <strong>(${it.quantity || 1} Kutu)</strong></span>
+        <span style="color:#0284c7;font-weight:700;white-space:nowrap;">➔ ${escapeHtml(it.buyerPharmacy || it.buyer || '-')}</span>
+      </div>
+    `).join('');
+    bTitle.innerHTML = `
+      <div style="margin-bottom:6px;font-weight:600;color:#475569;">${buyers.length} Alıcı Eczane: ${escapeHtml(buyers.slice(0, 3).join(', '))}${buyers.length > 3 ? ` +${buyers.length - 3} diğer` : ''}</div>
+      <div style="max-height:115px;overflow-y:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;padding:4px 8px;">${summaryRows}</div>
+    `;
+  }
+
+  const noteInput = document.getElementById('shipmentNoteInput');
+  if (noteInput) noteInput.value = '';
+  const customInput = document.getElementById('shipCustomDetailInput');
+  if (customInput) customInput.value = '';
 
   const rDepo = document.querySelector('input[name="shipMethodRadio"][value="Depo"]');
   if (rDepo) rDepo.checked = true;
@@ -1314,8 +1564,9 @@ window.toggleShipmentFields = function() {
 };
 
 window.confirmSendShipmentWithMethod = async function() {
-  const key = document.getElementById('shipmentActionTxKey').value;
-  if (!key) return;
+  const isBulk = Array.isArray(window.currentBulkShipmentKeys) && window.currentBulkShipmentKeys.length > 0;
+  const singleKey = document.getElementById('shipmentActionTxKey').value;
+  if (!isBulk && !singleKey) return;
 
   const method = document.querySelector('input[name="shipMethodRadio"]:checked')?.value || 'Depo';
   let detail = '';
@@ -1326,22 +1577,35 @@ window.confirmSendShipmentWithMethod = async function() {
   }
   const note = document.getElementById('shipmentNoteInput')?.value.trim() || '';
 
+  const payload = {
+    deliveryMethod: method,
+    deliveryDetail: detail,
+    deliveryNote: note
+  };
+  if (isBulk) {
+    payload.transactionKeys = window.currentBulkShipmentKeys;
+  } else {
+    payload.transactionKey = singleKey;
+  }
+
   try {
     const res = await fetch('/api/market/shipments/send', {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify({
-        transactionKey: key,
-        deliveryMethod: method,
-        deliveryDetail: detail,
-        deliveryNote: note
-      })
+      body: JSON.stringify(payload)
     });
     const result = await res.json();
     if (!res.ok) throw new Error(result.error || 'İşlem başarısız');
 
+    if (isBulk) {
+      window.currentBulkShipmentKeys.forEach(k => window.selectedShipmentKeys.delete(String(k)));
+      window.currentBulkShipmentKeys = [];
+    } else if (singleKey) {
+      window.selectedShipmentKeys.delete(String(singleKey));
+    }
+
     window.closeSendShipmentModal();
-    alert(`✅ Ürün başarıyla gönderildi olarak işaretlendi!\nTeslimat Yöntemi: ${method} (${detail || 'Belirtilmedi'})`);
+    alert(`✅ ${result.message || 'Gönderim başarıyla işaretlendi!'}\nTeslimat Yöntemi: ${method}${detail ? ' (' + detail + ')' : ''}`);
     await fetchMyDeliveries(true);
     fetchPharmacyDeliveries();
   } catch (err) {
