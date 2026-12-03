@@ -32,7 +32,8 @@ const {
   terminateOffer,
   saveShipmentItsBarcodes,
   scaleOfferProportionally,
-  settleOfferBaremDifference
+  settleOfferBaremDifference,
+  getOfferDepotDispatchList
 } = require('./marketService');
 const { 
    getSyncAuditLogs, 
@@ -670,6 +671,24 @@ const server = http.createServer(async (req, res) => {
         offerId,
         buyerPharmacy: session.pharmacyName,
         quantity
+      });
+      return sendJson(200, result);
+    } catch (err) {
+      return sendJson(400, { error: err.message });
+    }
+  }
+
+  // 3a-0. Depo Sevk / Taşıma Listesi (Ticari Sır Korumalı: Sadece Eczane, Bölge ve Kutu Adedi)
+  if (req.method === 'GET' && pathname === '/api/market/offers/depot-dispatch') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+
+    try {
+      const offerId = (parsedUrl.searchParams.get('offerId') || '').trim();
+      const result = getOfferDepotDispatchList({
+        offerId,
+        requestingPharmacy: session.pharmacyName,
+        isAdmin: session.role === 'admin'
       });
       return sendJson(200, result);
     } catch (err) {

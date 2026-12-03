@@ -1,114 +1,142 @@
 [
   {
     "id": 2,
-    "name": "Kavak Eczanesi"
+    "name": "Kavak Eczanesi",
+    "district": "Kavak"
   },
   {
     "id": 3,
-    "name": "Vural Eczanesi/Tekkeköy"
+    "name": "Vural Eczanesi/Tekkeköy",
+    "district": "Tekkeköy"
   },
   {
     "id": 4,
-    "name": "Yeni Ayvacık Eczanesi"
+    "name": "Yeni Ayvacık Eczanesi",
+    "district": "Ayvacık"
   },
   {
     "id": 5,
-    "name": "Sevgi Eczanesi"
+    "name": "Sevgi Eczanesi",
+    "district": "İlkadım"
   },
   {
     "id": 6,
-    "name": "Dokuz Eylül Eczanesi"
+    "name": "Dokuz Eylül Eczanesi",
+    "district": "İlkadım"
   },
   {
     "id": 7,
-    "name": "Benek Eczanesi"
+    "name": "Benek Eczanesi",
+    "district": "İlkadım"
   },
   {
     "id": 8,
-    "name": "Yeni Yaşam Eczanesi"
+    "name": "Yeni Yaşam Eczanesi",
+    "district": "İlkadım"
   },
   {
     "id": 9,
-    "name": "Güney Eczanesi"
+    "name": "Güney Eczanesi",
+    "district": "Canik"
   },
   {
     "id": 10,
-    "name": "Araştırma Eczanesi"
+    "name": "Araştırma Eczanesi",
+    "district": "İlkadım"
   },
   {
     "id": 11,
-    "name": "Terme Eczanesi"
+    "name": "Terme Eczanesi",
+    "district": "Terme"
   },
   {
     "id": 13,
-    "name": "Malkoçoğlu Eczanesi"
+    "name": "Malkoçoğlu Eczanesi",
+    "district": "Canik"
   },
   {
     "id": 14,
-    "name": "Çatalçam Eczanesi"
+    "name": "Çatalçam Eczanesi",
+    "district": "Atakum"
   },
   {
     "id": 15,
-    "name": "Erturan Eczanesi"
+    "name": "Erturan Eczanesi",
+    "district": "İlkadım"
   },
   {
     "id": 16,
-    "name": "Hasköy Malkoç Eczanesi"
+    "name": "Hasköy Malkoç Eczanesi",
+    "district": "Canik"
   },
   {
     "id": 17,
-    "name": "Sahil Eczanesi"
+    "name": "Sahil Eczanesi",
+    "district": "Atakum"
   },
   {
     "id": 18,
-    "name": "Duygu Eczanesi"
+    "name": "Duygu Eczanesi",
+    "district": "İlkadım"
   },
   {
     "id": 19,
-    "name": "Uysal Eczanesi"
+    "name": "Uysal Eczanesi",
+    "district": "İlkadım"
   },
   {
     "id": 20,
-    "name": "Duruşehir Eczanesi"
+    "name": "Duruşehir Eczanesi",
+    "district": "İlkadım"
   },
   {
     "id": 21,
-    "name": "Simge Eczanesi"
+    "name": "Simge Eczanesi",
+    "district": "Atakum"
   },
   {
     "id": 22,
-    "name": "Ağabali Eczanesi"
+    "name": "Ağabali Eczanesi",
+    "district": "İlkadım"
   },
   {
     "id": 23,
-    "name": "Annelerparkı eczanesi"
+    "name": "Annelerparkı eczanesi",
+    "district": "İlkadım"
   },
   {
     "id": 24,
-    "name": "Dereköy Muşta"
+    "name": "Dereköy Muşta",
+    "district": "İlkadım"
   },
   {
     "id": 25,
-    "name": "Akalın Eczanesi"
+    "name": "Akalın Eczanesi",
+    "district": "Terme"
   },
   {
     "id": 26,
-    "name": "Terme Gümüş Eczanesi"
+    "name": "Terme Gümüş Eczanesi",
+    "district": "Terme"
   },
   {
     "id": 27,
-    "name": "Hülya Eczanesi"
+    "name": "Hülya Eczanesi",
+    "district": "Terme"
   },
   {
     "id": 28,
-    "name": "Cankor Eczanesi"
+    "name": "Cankor Eczanesi",
+    "district": "Atakum"
   },
   {
     "id": 29,
-    "name": "Gökdelen Kule Eczanesi"
+    "name": "Gökdelen Kule Eczanesi",
+    "district": "Atakum"
   },
   {
     "id": 44,
-    "name": "Yörükler Eczanesi"
+    "name": "Yörükler Eczanesi",
+    "district": "19 Mayıs"
   }
 ]

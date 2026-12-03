@@ -11,7 +11,8 @@
     "aldigiKutu": 0,
     "toplamKutu": 0,
     "toplamIslem": 0,
-    "kayitTarihi": "2026-11-04"
+    "kayitTarihi": "2026-11-04",
+    "district": "19 Mayıs"
   },
   {
     "name": "Turgut Eczanesi",
@@ -25,7 +26,8 @@
     "aldigiKutu": 1189,
     "toplamKutu": 2180,
     "toplamIslem": 50,
-    "kayitTarihi": "2026-01-12"
+    "kayitTarihi": "2026-01-12",
+    "district": "Canik"
   },
   {
     "name": "Gökdelen Kule Eczanesi",
@@ -39,7 +41,8 @@
     "aldigiKutu": 1808,
     "toplamKutu": 3909,
     "toplamIslem": 123,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Atakum"
   },
   {
     "name": "Cankor Eczanesi",
@@ -53,7 +56,8 @@
     "aldigiKutu": 12025,
     "toplamKutu": 21927,
     "toplamIslem": 518,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Atakum"
   },
   {
     "name": "Hülya Eczanesi",
@@ -67,7 +71,8 @@
     "aldigiKutu": 9804,
     "toplamKutu": 16995,
     "toplamIslem": 479,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Terme"
   },
   {
     "name": "Terme Gümüş Eczanesi",
@@ -81,7 +86,8 @@
     "aldigiKutu": 10365,
     "toplamKutu": 20608,
     "toplamIslem": 702,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Terme"
   },
   {
     "name": "Akalın Eczanesi",
@@ -95,7 +101,8 @@
     "aldigiKutu": 14976,
     "toplamKutu": 28417,
     "toplamIslem": 660,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Terme"
   },
   {
     "name": "Dereköy Muşta",
@@ -109,7 +116,8 @@
     "aldigiKutu": 5765,
     "toplamKutu": 11308,
     "toplamIslem": 187,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "İlkadım"
   },
   {
     "name": "Annelerparkı eczanesi",
@@ -123,7 +131,8 @@
     "aldigiKutu": 18358,
     "toplamKutu": 35183,
     "toplamIslem": 820,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "İlkadım"
   },
   {
     "name": "Ağabali Eczanesi",
@@ -137,7 +146,8 @@
     "aldigiKutu": 1729,
     "toplamKutu": 2188,
     "toplamIslem": 93,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "İlkadım"
   },
   {
     "name": "Simge Eczanesi",
@@ -151,7 +161,8 @@
     "aldigiKutu": 6452,
     "toplamKutu": 13414,
     "toplamIslem": 363,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Atakum"
   },
   {
     "name": "Duruşehir Eczanesi",
@@ -165,7 +176,8 @@
     "aldigiKutu": 3239,
     "toplamKutu": 6437,
     "toplamIslem": 94,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "İlkadım"
   },
   {
     "name": "Uysal Eczanesi",
@@ -179,7 +191,8 @@
     "aldigiKutu": 5537,
     "toplamKutu": 9265,
     "toplamIslem": 288,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "İlkadım"
   },
   {
     "name": "Duygu Eczanesi",
@@ -193,7 +206,8 @@
     "aldigiKutu": 2103,
     "toplamKutu": 3854,
     "toplamIslem": 100,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "İlkadım"
   },
   {
     "name": "Sahil Eczanesi",
@@ -207,7 +221,8 @@
     "aldigiKutu": 5921,
     "toplamKutu": 11003,
     "toplamIslem": 332,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Atakum"
   },
   {
     "name": "Hasköy Malkoç Eczanesi",
@@ -221,7 +236,8 @@
     "aldigiKutu": 13519,
     "toplamKutu": 23413,
     "toplamIslem": 973,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Canik"
   },
   {
     "name": "Erturan Eczanesi",
@@ -235,7 +251,8 @@
     "aldigiKutu": 6824,
     "toplamKutu": 10416,
     "toplamIslem": 384,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "İlkadım"
   },
   {
     "name": "Çatalçam Eczanesi",
@@ -249,7 +266,8 @@
     "aldigiKutu": 17186,
     "toplamKutu": 36941,
     "toplamIslem": 1082,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Atakum"
   },
   {
     "name": "Malkoçoğlu Eczanesi",
@@ -263,7 +281,8 @@
     "aldigiKutu": 7314,
     "toplamKutu": 14999,
     "toplamIslem": 741,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Canik"
   },
   {
     "name": "Terme Eczanesi",
@@ -277,7 +296,8 @@
     "aldigiKutu": 11645,
     "toplamKutu": 22446,
     "toplamIslem": 589,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Terme"
   },
   {
     "name": "Araştırma Eczanesi",
@@ -291,7 +311,8 @@
     "aldigiKutu": 3443,
     "toplamKutu": 8161,
     "toplamIslem": 150,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "İlkadım"
   },
   {
     "name": "Güney Eczanesi",
@@ -305,7 +326,8 @@
     "aldigiKutu": 4348,
     "toplamKutu": 8178,
     "toplamIslem": 322,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Canik"
   },
   {
     "name": "Yeni Yaşam Eczanesi",
@@ -319,7 +341,8 @@
     "aldigiKutu": 9536,
     "toplamKutu": 18611,
     "toplamIslem": 554,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "İlkadım"
   },
   {
     "name": "Benek Eczanesi",
@@ -333,7 +356,8 @@
     "aldigiKutu": 3465,
     "toplamKutu": 5622,
     "toplamIslem": 112,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "İlkadım"
   },
   {
     "name": "Dokuz Eylül Eczanesi",
@@ -347,7 +371,8 @@
     "aldigiKutu": 14388,
     "toplamKutu": 28797,
     "toplamIslem": 646,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "İlkadım"
   },
   {
     "name": "Sevgi Eczanesi",
@@ -361,7 +386,8 @@
     "aldigiKutu": 12774,
     "toplamKutu": 23544,
     "toplamIslem": 641,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "İlkadım"
   },
   {
     "name": "Yeni Ayvacık Eczanesi",
@@ -375,7 +401,8 @@
     "aldigiKutu": 616,
     "toplamKutu": 1358,
     "toplamIslem": 17,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Ayvacık"
   },
   {
     "name": "Vural Eczanesi/Tekkeköy",
@@ -389,7 +416,8 @@
     "aldigiKutu": 12229,
     "toplamKutu": 21907,
     "toplamIslem": 461,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Tekkeköy"
   },
   {
     "name": "Kavak Eczanesi",
@@ -403,7 +431,8 @@
     "aldigiKutu": 8867,
     "toplamKutu": 15523,
     "toplamIslem": 499,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Kavak"
   },
   {
     "name": "Soğuksu Eczanesi",
@@ -417,6 +446,7 @@
     "aldigiKutu": 18824,
     "toplamKutu": 33955,
     "toplamIslem": 730,
-    "kayitTarihi": "2025-07-20"
+    "kayitTarihi": "2025-07-20",
+    "district": "Canik"
   }
 ]

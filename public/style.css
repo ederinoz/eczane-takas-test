@@ -2015,3 +2015,31 @@ tr.special-offer-row-me {
     padding: 5px 6px;
   }
 }
+
+.qty-input-locked {
+  background: #fffbeb !important;
+  border-color: #f59e0b !important;
+  color: #92400e !important;
+  cursor: not-allowed !important;
+  font-weight: 800 !important;
+}
+
+@media print {
+  body.printing-depot-dispatch > *:not(#modalDepotDispatchList) {
+    display: none !important;
+  }
+  body.printing-depot-dispatch #modalDepotDispatchList {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  body.printing-depot-dispatch #depotDispatchPrintableCard {
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  body.printing-depot-dispatch .no-print-btn {
+    display: none !important;
+  }
+}

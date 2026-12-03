@@ -321,7 +321,9 @@ function joinOffer({ offerId, buyerPharmacy, quantity }) {
     }
   }
 
-  // Özel Teklif ve Eczane Bazlı Kota Kontrolü
+  let isCommittedQuotaForBuyer = false;
+
+  // Özel Teklif ve Eczane Bazlı Sabit Taahhüt Kota Kontrolü
   if (Number(offer.hedef) === 1 && Array.isArray(offer.hedefEczaneler) && offer.hedefEczaneler.length > 0) {
     const isAllowedBuyer = offer.hedefEczaneler.some(h => {
       const hName = typeof h === 'object' && h ? h.name : String(h);
@@ -340,6 +342,7 @@ function joinOffer({ offerId, buyerPharmacy, quantity }) {
         }
       }
       if (allocatedQuota > 0) {
+        isCommittedQuotaForBuyer = true;
         const activeTakenInQueue = pendingQueue.reduce((sum, tx) => {
           if (String(tx.teklifId) !== String(offer.id)) return sum;
           if (tx.durum === 'İptal Edildi' || tx.status === 'İptal Edildi') return sum;
@@ -349,8 +352,8 @@ function joinOffer({ offerId, buyerPharmacy, quantity }) {
         if (remForBuyer <= 0) {
           throw new Error(`Bu özel teklifte eczaneniz için ayrılan kota (${allocatedQuota} kutu) tamamlanmıştır.`);
         }
-        if (qty > remForBuyer) {
-          throw new Error(`Bu özel teklifte eczaneniz için ayrılan miktar ${allocatedQuota} kutudur (Kalan hakkınız: ${remForBuyer} kutu). Fazla alım yapılamaz.`);
+        if (qty !== remForBuyer) {
+          throw new Error(`Bu özel teklifte eczaneniz için taahhüt edilen sabit miktar ${remForBuyer} kutudur. Eksik veya fazla (${qty} kutu) alım yapılamaz.`);
         }
         if (!offer.kullanilanKotalar || typeof offer.kullanilanKotalar !== 'object') {
           offer.kullanilanKotalar = {};
@@ -416,6 +419,7 @@ function joinOffer({ offerId, buyerPharmacy, quantity }) {
     expiry: offer.expiry || '',
     daysLeft: daysLeft || '400 Gün',
     amount: totalAmount,
+    ...(isCommittedQuotaForBuyer ? { isCommittedQuota: true } : {}),
     date: nowStr,
     createdAt: Date.now()
   };
@@ -632,6 +636,29 @@ function cancelPurchase({ transactionKey, requestingPharmacy, isAdmin }) {
 
   if (tx.durum !== 'Rezerve' && tx.status !== 'Rezerve') {
     throw new Error('Bu alım kargoya verildiği veya tamamlandığı için iptal edilemez.');
+  }
+
+  // Taahhütlü özel kota alımları alıcı tarafından tek taraflı iptal edilemez (sadece satıcı veya admin iptal edebilir)
+  if (!isAdmin) {
+    let lockedByQuota = Boolean(tx.isCommittedQuota);
+    if (!lockedByQuota && tx.teklifId && fs.existsSync(activeOffersPath)) {
+      try {
+        const offersCheck = JSON.parse(fs.readFileSync(activeOffersPath, 'utf-8'));
+        const linkedOffer = offersCheck.find(o => String(o.id) === String(tx.teklifId));
+        if (linkedOffer && Number(linkedOffer.hedef) === 1 && linkedOffer.hedefKotalar && typeof linkedOffer.hedefKotalar === 'object') {
+          const bNorm = normName(tx.buyer);
+          for (const [k, v] of Object.entries(linkedOffer.hedefKotalar)) {
+            if (normName(k) === bNorm && (parseInt(v, 10) || 0) > 0) {
+              lockedByQuota = true;
+              break;
+            }
+          }
+        }
+      } catch (e) {}
+    }
+    if (lockedByQuota) {
+      throw new Error('Bu alım taahhütlü özel teklif kapsamında yapıldığı için alıcı tarafından iptal edilemez. Zorunlu durumlarda yalnızca teklifi açan eczane veya yönetici iptal edebilir.');
+    }
   }
 
   tx.durum = 'İptal Edildi';
@@ -1442,6 +1469,165 @@ function settleOfferBaremDifference({ offerId, unitDifference, actualBarem, requ
   };
 }
 
+const DEFAULT_SAMSUN_DISTRICTS = {
+  'soğuksu eczanesi': 'Canik',
+  'yörükler eczanesi': '19 Mayıs',
+  'turgut eczanesi': 'Canik',
+  'gökdelen kule eczanesi': 'Atakum',
+  'cankor eczanesi': 'Atakum',
+  'hülya eczanesi': 'Terme',
+  'terme gümüş eczanesi': 'Terme',
+  'akalın eczanesi': 'Terme',
+  'dereköy muşta': 'İlkadım',
+  'annelerparkı eczanesi': 'İlkadım',
+  'ağabali eczanesi': 'İlkadım',
+  'simge eczanesi': 'Atakum',
+  'duruşehir eczanesi': 'İlkadım',
+  'uysal eczanesi': 'İlkadım',
+  'duygu eczanesi': 'İlkadım',
+  'sahil eczanesi': 'Atakum',
+  'hasköy malkoç eczanesi': 'Canik',
+  'erturan eczanesi': 'İlkadım',
+  'çatalçam eczanesi': 'Atakum',
+  'malkoçoğlu eczanesi': 'Canik',
+  'terme eczanesi': 'Terme',
+  'araştırma eczanesi': 'İlkadım',
+  'güney eczanesi': 'Canik',
+  'yeni yaşam eczanesi': 'İlkadım',
+  'benek eczanesi': 'İlkadım',
+  'dokuz eylül eczanesi': 'İlkadım',
+  'sevgi eczanesi': 'İlkadım',
+  'yeni ayvacık eczanesi': 'Ayvacık',
+  'vural eczanesi/tekkeköy': 'Tekkeköy',
+  'kavak eczanesi': 'Kavak'
+};
+
+function buildPharmacyDistrictMap() {
+  const map = { ...DEFAULT_SAMSUN_DISTRICTS };
+  for (const fname of ['official_members.json', 'eczanetakas_pharmacies.json', 'users.json']) {
+    const fpath = path.join(config.dataDir, fname);
+    if (!fs.existsSync(fpath)) continue;
+    try {
+      const raw = JSON.parse(fs.readFileSync(fpath, 'utf-8'));
+      const arr = Array.isArray(raw) ? raw : (raw.members || raw.pharmacies || []);
+      arr.forEach(item => {
+        if (!item) return;
+        const nm = normName(item.name || item.pharmacyName || '');
+        const dist = String(item.district || item.ilce || item.bolge || '').trim();
+        if (nm && dist) map[nm] = dist;
+      });
+    } catch (e) {}
+  }
+  return map;
+}
+
+/**
+ * 🚚 Ticari Sır Korumalı Depo Sevk / Taşıma Listesi
+ * Yalnızca Eczane Adı, Bölgesi (İlçesi) ve Sevk Edilecek Kutu Adedini döner.
+ * Fiyat, MF (barem), iskonto ve TL tutarları KESİNLİKLE yer almaz.
+ */
+function getOfferDepotDispatchList({ offerId, requestingPharmacy, isAdmin }) {
+  if (!offerId) throw new Error('Teklif No (offerId) zorunludur.');
+
+  const allOffers = getActiveOffers();
+  let offer = allOffers.find(o => String(o.id) === String(offerId));
+
+  if (!offer) {
+    const myOffersFile = path.join(config.dataDir, 'my_offers.json');
+    if (fs.existsSync(myOffersFile)) {
+      try {
+        const legacy = JSON.parse(fs.readFileSync(myOffersFile, 'utf-8'));
+        offer = legacy.find(o => String(o.id) === String(offerId));
+      } catch (e) {}
+    }
+  }
+
+  if (!offer) throw new Error('Teklif bulunamadı.');
+
+  const sellerClean = String(offer.creatorPharmacy || '').replace(/\s*\(Admin\)\s*/i, '').trim();
+  if (!isAdmin && normName(sellerClean) !== normName(requestingPharmacy)) {
+    throw new Error('Yalnızca teklifi açan eczane veya yönetici depo sevk listesini görüntüleyebilir.');
+  }
+
+  const districtMap = buildPharmacyDistrictMap();
+  const groupedByBuyer = new Map();
+
+  const addRecipientQty = (buyerRaw, qtyRaw) => {
+    const cleanBuyer = String(buyerRaw || '').replace(/\s*\(Admin\)\s*/i, '').trim();
+    const q = parseInt(qtyRaw, 10) || 0;
+    if (!cleanBuyer || q <= 0) return;
+    const bNorm = normName(cleanBuyer);
+    const existing = groupedByBuyer.get(bNorm);
+    if (existing) {
+      existing.quantity += q;
+    } else {
+      groupedByBuyer.set(bNorm, {
+        pharmacyName: cleanBuyer,
+        district: districtMap[bNorm] || 'Merkez',
+        quantity: q
+      });
+    }
+  };
+
+  let foundInPending = false;
+  if (fs.existsSync(pendingQueuePath)) {
+    try {
+      const pq = JSON.parse(fs.readFileSync(pendingQueuePath, 'utf-8'));
+      pq.forEach(tx => {
+        if (String(tx.teklifId) !== String(offerId)) return;
+        if (tx.isBaremAdjustment) return;
+        const st = tx.durum || tx.status || '';
+        if (st === 'İptal Edildi') return;
+        foundInPending = true;
+        addRecipientQty(tx.buyer, tx.quantity);
+      });
+    } catch (e) {}
+  }
+
+  if (!foundInPending) {
+    const liveShipPath = path.join(config.dataDir, 'live_true_shipments.json');
+    if (fs.existsSync(liveShipPath)) {
+      try {
+        const ls = JSON.parse(fs.readFileSync(liveShipPath, 'utf-8'));
+        ls.forEach(s => {
+          if (String(s.teklifId) !== String(offerId)) return;
+          if (String(s.durum || '').includes('İptal')) return;
+          addRecipientQty(s.katilan || s.buyer, s.adet || s.quantity);
+        });
+      } catch (e) {}
+    }
+    if (groupedByBuyer.size === 0 && fs.existsSync(historyPath)) {
+      try {
+        const ht = JSON.parse(fs.readFileSync(historyPath, 'utf-8'));
+        ht.forEach(t => {
+          if (String(t.offerId || t.teklifId) !== String(offerId)) return;
+          addRecipientQty(t.buyer, t.quantity);
+        });
+      } catch (e) {}
+    }
+  }
+
+  const items = Array.from(groupedByBuyer.values()).sort((a, b) => {
+    const dCmp = String(a.district).localeCompare(String(b.district), 'tr-TR');
+    if (dCmp !== 0) return dCmp;
+    return String(a.pharmacyName).localeCompare(String(b.pharmacyName), 'tr-TR');
+  });
+
+  const totalBoxes = items.reduce((sum, it) => sum + it.quantity, 0);
+
+  return {
+    success: true,
+    offerId: String(offer.id),
+    product: String(offer.product || '').trim(),
+    sellerPharmacy: sellerClean,
+    sellerDistrict: districtMap[normName(sellerClean)] || '',
+    date: offer.date || new Date().toISOString().split('T')[0],
+    pharmacyCount: items.length,
+    totalBoxes,
+    items
+  };
+}
+
 module.exports = {
   getActiveOffers,
   createOffer,
@@ -1457,5 +1643,6 @@ module.exports = {
   terminateOffer,
   saveShipmentItsBarcodes,
   scaleOfferProportionally,
-  settleOfferBaremDifference
+  settleOfferBaremDifference,
+  getOfferDepotDispatchList
 };

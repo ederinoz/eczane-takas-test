@@ -689,18 +689,25 @@ window.openJoinOfferScreen = function(offerId) {
 
   const hasMyQuota = qInfo.isTargetedToMe && qInfo.allocatedQuota > 0;
   const effectiveMax = hasMyQuota ? qInfo.myRemainingQuota : (Number(offer.kalan) || 0);
-  const effectiveMin = Math.min(offer.minAlim || 1, Math.max(1, effectiveMax));
+  const effectiveMin = hasMyQuota
+    ? effectiveMax
+    : Math.min(offer.minAlim || 1, Math.max(1, effectiveMax));
   const defaultQty = hasMyQuota ? effectiveMax : effectiveMin;
+  const lockNoticeEl = document.getElementById(`${prefix}JoinQuotaLockNotice`);
 
   if (offerIdEl) offerIdEl.value = offer.id;
   if (noteEl) noteEl.value = offer.note || '';
   if (prodEl) prodEl.value = offer.product || '';
   if (sellerEl) sellerEl.value = offer.creatorPharmacy || '';
   if (priceEl) priceEl.value = `${Number(offer.salePrice || 0).toFixed(2)} TL`;
-  if (minQtyEl) minQtyEl.value = `${effectiveMin} Adet`;
+  if (minQtyEl) {
+    minQtyEl.value = hasMyQuota
+      ? `${effectiveMin} Adet (🔒 Sabit Taahhüt)`
+      : `${effectiveMin} Adet`;
+  }
   if (maxQtyEl) {
     maxQtyEl.value = hasMyQuota
-      ? `${effectiveMax} Adet (👋 Size Ayrılan Kota)`
+      ? `${effectiveMax} Adet (🔒 Sabit Taahhüt)`
       : `${effectiveMax}`;
   }
 
@@ -708,6 +715,18 @@ window.openJoinOfferScreen = function(offerId) {
     qtyInputEl.value = defaultQty;
     qtyInputEl.min = effectiveMin;
     qtyInputEl.max = effectiveMax;
+    qtyInputEl.readOnly = hasMyQuota;
+    qtyInputEl.classList.toggle('qty-input-locked', hasMyQuota);
+  }
+
+  if (lockNoticeEl) {
+    if (hasMyQuota) {
+      lockNoticeEl.innerHTML = `🔒 <strong>Taahhütlü Özel Sipariş:</strong> Bu teklifte adınıza ayrılan sabit miktar <strong>${effectiveMax} kutudur</strong>. Adet düşürülemez ve onay sonrası tek taraflı iptal yapılamaz.`;
+      lockNoticeEl.style.display = 'block';
+    } else {
+      lockNoticeEl.innerHTML = '';
+      lockNoticeEl.style.display = 'none';
+    }
   }
 
   updateJoinScreenTotalCalc(prefix, offer);
@@ -760,12 +779,12 @@ window.handleJoinOfferSubmit = async function(event, prefix) {
     const effectiveMax = hasMyQuota ? qInfo.myRemainingQuota : (Number(offer.kalan) || 0);
     const effectiveMin = Math.min(offer.minAlim || 1, Math.max(1, effectiveMax));
 
-    if (quantity < effectiveMin) {
-      alert(`En az ${effectiveMin} adet alım yapabilirsiniz.`);
+    if (hasMyQuota && quantity !== effectiveMax) {
+      alert(`Bu özel teklifte eczaneniz için taahhüt edilen sabit miktar ${effectiveMax} kutudur. Eksik veya fazla alım yapılamaz.`);
       return;
     }
-    if (hasMyQuota && quantity > effectiveMax) {
-      alert(`Bu özel teklifte eczaneniz için ayrılan kota en fazla ${effectiveMax} adettir.`);
+    if (quantity < effectiveMin) {
+      alert(`En az ${effectiveMin} adet alım yapabilirsiniz.`);
       return;
     }
     if (quantity > offer.kalan) {
@@ -1209,10 +1228,25 @@ function renderPurchases(list, filterQuery = '') {
           : 'Süre doldu';
         const isAutoApproved = item.approvalType === 'Sistem Tarafından Onaylandı' || item.autoApproved;
         
+        const isCommittedQuotaTx = Boolean(
+          item.isCommittedQuota ||
+          (() => {
+            const refId = String(item.teklifId || item.offerId || '');
+            if (!refId || !Array.isArray(currentMarketOffers)) return false;
+            const linkedOffer = currentMarketOffers.find(o => String(o.id) === refId);
+            return Boolean(linkedOffer && Number(linkedOffer.hedef) === 1 && linkedOffer.hedefKotalar && Object.keys(linkedOffer.hedefKotalar).length > 0);
+          })()
+        );
+        const isAdminViewer = Boolean(currentUser && currentUser.role === 'admin');
+
         // İşlem butonu mantığı:
         let islemBtn = '';
         if (durum === 'Rezerve') {
-          islemBtn = `<button type="button" onclick="handleCancelPurchase('${key}')" class="btn btn-sm" style="background: #1e1e2d; color: #ffffff; font-weight: 600; font-size: 11px; padding: 4px 10px; border-radius: 5px; border: none; cursor: pointer; transition: all 0.2s;">İptal Et</button>`;
+          if (isCommittedQuotaTx && !isAdminViewer) {
+            islemBtn = `<span style="background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 5px; display: inline-block;" title="Taahhütlü özel sipariş alımları alıcı tarafından iptal edilemez">🔒 Taahhütlü</span>`;
+          } else {
+            islemBtn = `<button type="button" onclick="handleCancelPurchase('${key}')" class="btn btn-sm" style="background: #1e1e2d; color: #ffffff; font-weight: 600; font-size: 11px; padding: 4px 10px; border-radius: 5px; border: none; cursor: pointer; transition: all 0.2s;">İptal Et</button>`;
+          }
         } else if (durum === 'Gönderildi') {
           islemBtn = `
             <div style="display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;">
@@ -4362,6 +4396,10 @@ function renderMyOffers(filterQuery = '') {
       const scaleBadge = o.isProportionallyScaled ? '<span class="badge" style="background: #e0f2fe; color: #0284c7; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 4px;">⚡ Orantılandı</span>' : '';
       const diffBadge = o.baremDiffSettled ? '<span class="badge" style="background: #ede9fe; color: #7c3aed; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 4px;">⚖️ Fark Yansıtıldı</span>' : '';
 
+      const dispatchBtnHtml = hasParticipants
+        ? `<button type="button" onclick="openDepotDispatchModal('${o.id}')" class="btn btn-sm" style="background: #ccfbf1; color: #0f766e; border: 1px solid #5eead4; font-weight: 800; font-size: 11px; padding: 4px 8px; border-radius: 5px; cursor: pointer;" title="Fiyat ve MF bilgileri gizlenmiş sade Depo Sevk / Taşıma Listesini aç">🚚 Depo Sevk</button>`
+        : '';
+
       let islemColHtml = '';
       if (isOpenSection) {
         const canScale = rezVal > 0 && kalanVal > 0;
@@ -4369,6 +4407,7 @@ function renderMyOffers(filterQuery = '') {
 
         islemColHtml = `
           <div style="display: inline-flex; gap: 4px; align-items: center; justify-content: center; flex-wrap: wrap;">
+            ${dispatchBtnHtml}
             ${canScale ? `<button type="button" onclick="openScaleProportionallyModal('${o.id}', '${escapeHtml(o.product)}', ${rezVal}, ${kalanVal}, ${o.targetQuantity || acilanVal || (rezVal + kalanVal)})" class="btn btn-sm" style="background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; font-weight: 700; font-size: 11px; padding: 4px 6px; border-radius: 5px; cursor: pointer;" title="Talepleri hedeflenen kutu adedine orantısal olarak tamamla">⚡ Orantıla</button>` : ''}
             ${canSettleDiff ? `<button type="button" onclick="openSettleBaremDiffModal('${o.id}', '${escapeHtml(o.product)}', ${rezVal + gondVal})" class="btn btn-sm" style="background: #ede9fe; color: #7c3aed; border: 1px solid #ddd6fe; font-weight: 700; font-size: 11px; padding: 4px 6px; border-radius: 5px; cursor: pointer;" title="Kota dolmadıysa kutu başı MF barem farkını alıcılara resmi olarak yansıt">⚖️ Barem Farkı</button>` : ''}
             <button type="button" onclick="handleTerminateOffer('${o.id}')" class="btn btn-sm" style="background: #fff5f8; color: #f1416c; border: 1px solid #fecdd3; font-weight: 600; font-size: 11px; padding: 4px 6px; border-radius: 5px; cursor: pointer;" title="Teklifi Sonlandır">Sonlandır</button>
@@ -4376,7 +4415,12 @@ function renderMyOffers(filterQuery = '') {
           </div>
         `;
       } else {
-        islemColHtml = `<span style="color: #a1a5b7; font-size: 11px; font-weight: 600;">Sonlandırıldı</span>`;
+        islemColHtml = `
+          <div style="display: inline-flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap;">
+            ${dispatchBtnHtml}
+            <span style="color: #a1a5b7; font-size: 11px; font-weight: 600;">Sonlandırıldı</span>
+          </div>
+        `;
       }
 
       return `
@@ -7426,3 +7470,146 @@ window.addEventListener('pageshow', (e) => {
     window.resetNewOfferForm('ph', false);
   }
 });
+
+// ==================== DEPO SEVK / TAŞIMA LİSTESİ POPUP (TİCARİ SIR KORUMALI) ====================
+window.currentDepotDispatchData = null;
+
+window.openDepotDispatchModal = async function(offerId) {
+  const modal = document.getElementById('modalDepotDispatchList');
+  if (!modal) return;
+
+  const prodEl = document.getElementById('depotDispatchProductName');
+  const sellerEl = document.getElementById('depotDispatchSellerInfo');
+  const totalEl = document.getElementById('depotDispatchTotalBoxes');
+  const countEl = document.getElementById('depotDispatchPharmacyCount');
+  const tbody = document.getElementById('depotDispatchTableBody');
+  const tfoot = document.getElementById('depotDispatchTableFoot');
+  const footTotal = document.getElementById('depotDispatchFootTotal');
+
+  window.currentDepotDispatchData = null;
+  if (prodEl) prodEl.innerText = 'Yükleniyor...';
+  if (sellerEl) sellerEl.innerText = 'Gönderen Eczane: -';
+  if (totalEl) totalEl.innerText = '0 Kutu';
+  if (countEl) countEl.innerText = '0 Eczane';
+  if (tfoot) tfoot.style.display = 'none';
+  if (tbody) {
+    tbody.innerHTML = '<tr><td colspan="4" style="padding: 20px; text-align: center; color: #64748b; font-weight: 600;">⏳ Sevk listesi hazırlanıyor...</td></tr>';
+  }
+  modal.style.display = 'flex';
+
+  try {
+    const res = await fetch(`/api/market/offers/depot-dispatch?offerId=${encodeURIComponent(offerId)}`, {
+      headers: authHeaders()
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || 'Depo sevk listesi alınamadı');
+    }
+
+    window.currentDepotDispatchData = data;
+    if (prodEl) prodEl.innerText = data.product || '-';
+    if (sellerEl) {
+      const distPart = data.sellerDistrict ? ` (${data.sellerDistrict})` : '';
+      sellerEl.innerText = `Gönderen Eczane: ${data.sellerPharmacy || '-'}${distPart}`;
+    }
+    if (totalEl) totalEl.innerText = `${data.totalBoxes || 0} Kutu`;
+    if (countEl) countEl.innerText = `${data.pharmacyCount || 0} Eczane`;
+
+    const items = Array.isArray(data.items) ? data.items : [];
+    if (items.length === 0) {
+      if (tbody) {
+        tbody.innerHTML = '<tr><td colspan="4" style="padding: 22px; text-align: center; color: #94a3b8;">Bu teklif için henüz aktif katılım / sevk kaydı bulunmuyor.</td></tr>';
+      }
+      if (tfoot) tfoot.style.display = 'none';
+    } else {
+      if (tbody) {
+        tbody.innerHTML = items.map((it, idx) => `
+          <tr style="border-bottom: 1px solid #f1f5f9;">
+            <td style="padding: 10px 12px; text-align: center; color: #64748b; font-weight: 700;">${idx + 1}</td>
+            <td style="padding: 10px 12px; font-weight: 700; color: #0f172a;">${escapeHtml(it.pharmacyName || '-')}</td>
+            <td style="padding: 10px 12px;">
+              <span style="background: #f1f5f9; color: #334155; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;">📍 ${escapeHtml(it.district || 'Belirtilmemiş')}</span>
+            </td>
+            <td style="padding: 10px 14px; text-align: right; font-weight: 900; font-size: 14px; color: #0f766e;">${Number(it.quantity) || 0} Kutu</td>
+          </tr>
+        `).join('');
+      }
+      if (footTotal) footTotal.innerText = `${data.totalBoxes || 0} Kutu`;
+      if (tfoot) tfoot.style.display = 'table-footer-group';
+    }
+  } catch (err) {
+    if (tbody) {
+      tbody.innerHTML = `<tr><td colspan="4" style="padding: 20px; text-align: center; color: #dc2626; font-weight: 600;">Hata: ${escapeHtml(err.message)}</td></tr>`;
+    }
+  }
+};
+
+window.closeDepotDispatchModal = function() {
+  const modal = document.getElementById('modalDepotDispatchList');
+  if (modal) modal.style.display = 'none';
+};
+
+function buildCleanDepotDispatchMessage(data) {
+  if (!data || !Array.isArray(data.items) || data.items.length === 0) return '';
+  const sellerDist = data.sellerDistrict ? ` (${data.sellerDistrict})` : '';
+  let lines = [
+    `🚚 *DEPO SEVK / DAĞITIM LİSTESİ*`,
+    `💊 *Ürün:* ${data.product || '-'}`,
+    `🏥 *Gönderen Eczane:* ${data.sellerPharmacy || '-'}${sellerDist}`,
+    `📦 *Toplam Sevk:* ${data.totalBoxes || 0} Kutu (${data.pharmacyCount || data.items.length} Eczane)`,
+    `─────────────────────`
+  ];
+  data.items.forEach((it, i) => {
+    const dStr = it.district ? ` (${it.district})` : '';
+    lines.push(`${i + 1}. *${it.pharmacyName}*${dStr} ➔ *${it.quantity} Kutu*`);
+  });
+  lines.push(`─────────────────────`);
+  lines.push(`📌 Yukarıdaki eczanelere belirtilen adetlerde sevk edilmesini rica ederiz.`);
+  return lines.join('\n');
+}
+
+window.copyDepotDispatchText = function() {
+  const msg = buildCleanDepotDispatchMessage(window.currentDepotDispatchData);
+  if (!msg) {
+    alert('Kopyalanacak sevk listesi bulunamadı.');
+    return;
+  }
+  const btn = document.getElementById('btnCopyDepotDispatch');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg).then(() => {
+      if (btn) {
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<span>✅ Kopyalandı!</span>';
+        setTimeout(() => { btn.innerHTML = orig; }, 2000);
+      } else {
+        alert('Depo sevk listesi panoya kopyalandı!');
+      }
+    }).catch(() => {
+      prompt('Sevk listesini aşağıdan kopyalayabilirsiniz:', msg);
+    });
+  } else {
+    prompt('Sevk listesini aşağıdan kopyalayabilirsiniz:', msg);
+  }
+};
+
+window.shareDepotDispatchOnWhatsApp = function() {
+  const msg = buildCleanDepotDispatchMessage(window.currentDepotDispatchData);
+  if (!msg) {
+    alert('Gönderilecek sevk listesi bulunamadı.');
+    return;
+  }
+  const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
+};
+
+window.printDepotDispatchModal = function() {
+  if (!window.currentDepotDispatchData || !Array.isArray(window.currentDepotDispatchData.items) || window.currentDepotDispatchData.items.length === 0) {
+    alert('Yazdırılacak sevk listesi bulunamadı.');
+    return;
+  }
+  document.body.classList.add('printing-depot-dispatch');
+  window.print();
+  setTimeout(() => {
+    document.body.classList.remove('printing-depot-dispatch');
+  }, 500);
+};
