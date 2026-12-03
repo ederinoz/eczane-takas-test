@@ -150,19 +150,20 @@ function getActiveOffers(user = null) {
 
   // Kullanıcı filtresi (Hedef: Özel Teklifler)
   if (user && user.role !== 'admin') {
+    const myNorm = normName(user.pharmacyName || '');
     return list.filter(o => {
       // Genel teklif ise herkes görür
       if (!o.hedef || o.hedef === 0 || !o.hedefEczaneler || o.hedefEczaneler.length === 0) {
         return true;
       }
       // Teklifi açan eczane kendi özel teklifini her zaman görür
-      if (o.creatorPharmacy && o.creatorPharmacy.trim().toLowerCase() === (user.pharmacyName || '').trim().toLowerCase()) {
+      if (o.creatorPharmacy && normName(o.creatorPharmacy) === myNorm) {
         return true;
       }
       // Hedef eczaneler arasında kullanıcının eczanesi var mı?
       return o.hedefEczaneler.some(h => {
-        const hName = typeof h === 'object' ? h.name : String(h);
-        return hName.trim().toLowerCase() === (user.pharmacyName || '').trim().toLowerCase();
+        const hName = typeof h === 'object' && h ? h.name : String(h);
+        return normName(hName) === myNorm;
       });
     });
   }
@@ -173,7 +174,7 @@ function getActiveOffers(user = null) {
 /**
  * Yeni Teklif Oluştur (Eczanenin Pazar Yerine Teklif Açması)
  */
-function createOffer({ pharmacyName, product, quantity, minAlim, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, hedef, hedefEczaneler, note, targetQuantity, baremler, sourceType }) {
+function createOffer({ pharmacyName, createdByAdmin, createdByAdminPharmacy, product, quantity, minAlim, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, hedef, hedefEczaneler, hedefKotalar, note, targetQuantity, baremler, sourceType }) {
   if (!pharmacyName || !product || !quantity || !salePrice) {
     throw new Error('Eczane adı, ürün, adet ve satış fiyatı zorunludur');
   }
@@ -199,23 +200,61 @@ function createOffer({ pharmacyName, product, quantity, minAlim, expiry, depoPri
   }
 
   const isOzel = parseInt(hedef, 10) === 1;
-  const eczanelerList = Array.isArray(hedefEczaneler) ? hedefEczaneler : [];
-  const parsedTargetQty = parseInt(targetQuantity, 10) || parseInt(quantity, 10);
+  const cleanCreator = String(pharmacyName).replace(/\s*\(Admin\)\s*/i, '').trim();
+  const creatorNorm = normName(cleanCreator);
+
+  const rawTargets = Array.isArray(hedefEczaneler) ? hedefEczaneler : [];
+  const eczanelerList = [];
+  const seenTargets = new Set();
+  for (const item of rawTargets) {
+    const nm = String(typeof item === 'object' && item ? item.name : item).trim();
+    const nNorm = normName(nm);
+    if (nm && nNorm !== creatorNorm && !seenTargets.has(nNorm)) {
+      seenTargets.add(nNorm);
+      eczanelerList.push(nm);
+    }
+  }
+
+  const cleanKotalar = {};
+  let quotaSum = 0;
+  if (isOzel && hedefKotalar && typeof hedefKotalar === 'object') {
+    for (const [k, v] of Object.entries(hedefKotalar)) {
+      const kTrim = String(k || '').trim();
+      const kNorm = normName(kTrim);
+      const qInt = parseInt(v, 10) || 0;
+      if (kTrim && kNorm !== creatorNorm && qInt > 0) {
+        cleanKotalar[kTrim] = qInt;
+        quotaSum += qInt;
+        if (!seenTargets.has(kNorm)) {
+          seenTargets.add(kNorm);
+          eczanelerList.push(kTrim);
+        }
+      }
+    }
+  }
+
+  if (isOzel && eczanelerList.length === 0) {
+    throw new Error('Özel teklif için en az bir hedef eczane seçilmelidir.');
+  }
+
+  const finalQty = (isOzel && quotaSum > 0) ? quotaSum : parseInt(quantity, 10);
+  const parsedTargetQty = (isOzel && quotaSum > 0) ? quotaSum : (parseInt(targetQuantity, 10) || finalQty);
   const effectiveSource = sourceType === 'stok' ? 'stok' : (expiry && expiry !== 'DEPODAN_YENI' && !sourceType ? 'stok' : 'depo');
   const effectiveExpiry = effectiveSource === 'depo' ? (expiry || 'DEPODAN_YENI') : (expiry || '2027-12-31');
 
   const newOffer = {
     id: newId,
     product: String(product).toUpperCase().trim(),
-    kalan: parseInt(quantity, 10),
+    kalan: finalQty,
     targetQuantity: parsedTargetQty,
-    acilan: parseInt(quantity, 10),
+    acilan: finalQty,
     rez: 0,
     gond: 0,
     tam: 0,
     durum: 'AKTİF',
     minAlim: parseInt(minAlim, 10) || 1,
-    creatorPharmacy: pharmacyName.trim(),
+    creatorPharmacy: cleanCreator,
+    ...(createdByAdmin ? { createdByAdmin: true, createdByAdminPharmacy: String(createdByAdminPharmacy || '').trim() } : {}),
     sourceType: effectiveSource,
     expiry: effectiveExpiry,
     depoPrice: parseFloat(depoPrice) || (parseFloat(salePrice) * 1.2),
@@ -225,6 +264,8 @@ function createOffer({ pharmacyName, product, quantity, minAlim, expiry, depoPri
     baremler: Array.isArray(baremler) ? baremler : [],
     hedef: isOzel ? 1 : 0,
     hedefEczaneler: isOzel ? eczanelerList : [],
+    hedefKotalar: (isOzel && quotaSum > 0) ? cleanKotalar : {},
+    kullanilanKotalar: {},
     note: (note || '').trim(),
     discountRule: ruleText ? (ruleText.startsWith('(') ? ruleText : `(${ruleText})`) : '',
     createdInNewPortal: true,
@@ -264,21 +305,13 @@ function joinOffer({ offerId, buyerPharmacy, quantity }) {
 
   const offer = offers[offerIndex];
   const qty = parseInt(quantity, 10);
+  const buyerNorm = normName(buyerPharmacy);
 
   if (qty <= 0) throw new Error('Geçersiz alım adedi');
-  if (qty > offer.kalan) throw new Error(`Yetersiz stok! Bu teklifte en fazla ${offer.kalan} kutu alabilirsiniz.`);
-  if (offer.creatorPharmacy.toLowerCase() === buyerPharmacy.toLowerCase()) {
+  if (normName(offer.creatorPharmacy) === buyerNorm) {
     throw new Error('Kendi açtığınız tekliften alım yapamazsınız.');
   }
 
-  // 1. Teklifteki kalanı düşür, rez'i artır
-  offer.kalan = Math.max(0, (offer.kalan || 0) - qty);
-  offer.rez = (offer.rez || 0) + qty;
-  offers[offerIndex] = offer;
-  fs.writeFileSync(activeOffersPath, JSON.stringify(offers, null, 2), 'utf-8');
-
-  // 2. Bekleyen Kuyruğa (pending_queue.json) Kargo Teslimat Kaydı Ekle
-  const totalAmount = Math.round(qty * offer.salePrice * 100) / 100;
   let pendingQueue = [];
   if (fs.existsSync(pendingQueuePath)) {
     try {
@@ -287,6 +320,69 @@ function joinOffer({ offerId, buyerPharmacy, quantity }) {
       pendingQueue = [];
     }
   }
+
+  // Özel Teklif ve Eczane Bazlı Kota Kontrolü
+  if (Number(offer.hedef) === 1 && Array.isArray(offer.hedefEczaneler) && offer.hedefEczaneler.length > 0) {
+    const isAllowedBuyer = offer.hedefEczaneler.some(h => {
+      const hName = typeof h === 'object' && h ? h.name : String(h);
+      return normName(hName) === buyerNorm;
+    });
+    if (!isAllowedBuyer) {
+      throw new Error('Bu teklif yalnızca belirlenen özel eczanelere açıktır.');
+    }
+
+    if (offer.hedefKotalar && typeof offer.hedefKotalar === 'object') {
+      let allocatedQuota = 0;
+      for (const [phKey, qVal] of Object.entries(offer.hedefKotalar)) {
+        if (normName(phKey) === buyerNorm) {
+          allocatedQuota = Math.max(0, parseInt(qVal, 10) || 0);
+          break;
+        }
+      }
+      if (allocatedQuota > 0) {
+        const activeTakenInQueue = pendingQueue.reduce((sum, tx) => {
+          if (String(tx.teklifId) !== String(offer.id)) return sum;
+          if (tx.durum === 'İptal Edildi' || tx.status === 'İptal Edildi') return sum;
+          return normName(tx.buyer) === buyerNorm ? sum + (parseInt(tx.quantity, 10) || 0) : sum;
+        }, 0);
+        const remForBuyer = Math.max(0, allocatedQuota - activeTakenInQueue);
+        if (remForBuyer <= 0) {
+          throw new Error(`Bu özel teklifte eczaneniz için ayrılan kota (${allocatedQuota} kutu) tamamlanmıştır.`);
+        }
+        if (qty > remForBuyer) {
+          throw new Error(`Bu özel teklifte eczaneniz için ayrılan miktar ${allocatedQuota} kutudur (Kalan hakkınız: ${remForBuyer} kutu). Fazla alım yapılamaz.`);
+        }
+        if (!offer.kullanilanKotalar || typeof offer.kullanilanKotalar !== 'object') {
+          offer.kullanilanKotalar = {};
+        }
+        offer.kullanilanKotalar[buyerNorm] = activeTakenInQueue + qty;
+      }
+    }
+  }
+
+  if (qty > offer.kalan) throw new Error(`Yetersiz stok! Bu teklifte en fazla ${offer.kalan} kutu alabilirsiniz.`);
+
+  // 1. Teklifteki kalanı düşür, rez'i artır
+  offer.kalan = Math.max(0, (offer.kalan || 0) - qty);
+  offer.rez = (offer.rez || 0) + qty;
+  offers[offerIndex] = offer;
+  fs.writeFileSync(activeOffersPath, JSON.stringify(offers, null, 2), 'utf-8');
+
+  // my_offers.json senkronizasyonu
+  const myOffersPath = path.join(config.dataDir, 'my_offers.json');
+  if (fs.existsSync(myOffersPath)) {
+    try {
+      const myOffers = JSON.parse(fs.readFileSync(myOffersPath, 'utf-8'));
+      const mIdx = myOffers.findIndex(m => String(m.id) === String(offer.id));
+      if (mIdx !== -1) {
+        myOffers[mIdx] = { ...myOffers[mIdx], ...offer };
+        fs.writeFileSync(myOffersPath, JSON.stringify(myOffers, null, 2), 'utf-8');
+      }
+    } catch (e) {}
+  }
+
+  // 2. Bekleyen Kuyruğa (pending_queue.json) Kargo Teslimat Kaydı Ekle
+  const totalAmount = Math.round(qty * offer.salePrice * 100) / 100;
 
   const txKey = `${offer.id}_${buyerPharmacy}_${Date.now()}`;
   const nowStr = new Date().toISOString().split('T')[0];
@@ -339,7 +435,7 @@ function joinOffer({ offerId, buyerPharmacy, quantity }) {
 }
 
 function normName(name) {
-  return (name || '').replace(/\s*\(Admin\)\s*/i, '').trim().toLowerCase();
+  return String(name || '').replace(/\s*\(Admin\)\s*/i, '').trim().toLocaleLowerCase('tr-TR');
 }
 
 /**
@@ -550,6 +646,12 @@ function cancelPurchase({ transactionKey, requestingPharmacy, isAdmin }) {
         offer.kalan = (offer.kalan || 0) + tx.quantity;
         offer.rez = Math.max(0, (offer.rez || 0) - tx.quantity);
         offer.iptal = (offer.iptal || 0) + tx.quantity;
+        if (offer.kullanilanKotalar && typeof offer.kullanilanKotalar === 'object') {
+          const bNorm = normName(tx.buyer);
+          if (offer.kullanilanKotalar[bNorm] !== undefined) {
+            offer.kullanilanKotalar[bNorm] = Math.max(0, (parseInt(offer.kullanilanKotalar[bNorm], 10) || 0) - tx.quantity);
+          }
+        }
         fs.writeFileSync(activeOffersPath, JSON.stringify(offers, null, 2), 'utf-8');
       }
     } catch (e) {}
@@ -595,6 +697,12 @@ function cancelShipment({ transactionKey, requestingPharmacy, isAdmin }) {
         offer.kalan = (offer.kalan || 0) + tx.quantity;
         offer.rez = Math.max(0, (offer.rez || 0) - tx.quantity);
         offer.iptal = (offer.iptal || 0) + tx.quantity;
+        if (offer.kullanilanKotalar && typeof offer.kullanilanKotalar === 'object') {
+          const bNorm = normName(tx.buyer);
+          if (offer.kullanilanKotalar[bNorm] !== undefined) {
+            offer.kullanilanKotalar[bNorm] = Math.max(0, (parseInt(offer.kullanilanKotalar[bNorm], 10) || 0) - tx.quantity);
+          }
+        }
         fs.writeFileSync(activeOffersPath, JSON.stringify(offers, null, 2), 'utf-8');
       }
     } catch (e) {}

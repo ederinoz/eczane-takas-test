@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Eczane Takas BI & Üye Portalı</title>
-  <link rel="stylesheet" href="style.css?v=20261201_3">
+  <link rel="stylesheet" href="style.css?v=20261203_1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1899,8 +1899,22 @@
               </div>
             </div>
 
-            <!-- SAĞ KART: Miad Tarihi, Hedef, Teklif Notu, Bitiş Tarihi Toggle -->
+            <!-- SAĞ KART: Teklifi Açan Eczane (Admin), Miad Tarihi, Hedef, Teklif Notu, Bitiş Tarihi Toggle -->
             <div class="card p-4" style="background: #ffffff; border: 1px solid #eff2f5; border-radius: 10px; box-shadow: 0 0 20px 0 rgba(76,87,125,0.02);">
+
+              <!-- ADMİN ÖZEL: Başka Eczane Adına Doğrudan Teklif Açma -->
+              <div class="form-group admin-creator-override-box" style="margin-bottom: 18px; padding: 12px 14px; background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%); border: 1px solid #c7d2fe; border-radius: 8px;">
+                <label for="adminOfferCreatorSelect" style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; color: #3730a3; margin-bottom: 8px;">
+                  <span>🏥 Teklifi Açan Eczane</span>
+                  <span style="font-size: 10px; font-weight: 800; background: #4f46e5; color: #ffffff; padding: 2px 7px; border-radius: 999px;">ADMİN YETKİSİ</span>
+                </label>
+                <select id="adminOfferCreatorSelect" class="form-control et-input" style="width: 100%; padding: 9px 12px; border-radius: 6px; border: 1px solid #a5b4fc; background: #ffffff; font-size: 13px; font-weight: 600; color: #1e1b4b;">
+                  <option value="">Soğuksu Eczanesi (Kendi Adıma Aç)</option>
+                </select>
+                <div style="margin-top: 6px; font-size: 11px; color: #4338ca; font-weight: 500;">
+                  💡 Başka bir eczane seçerseniz, sonradan yönlendirmeye gerek kalmadan doğrudan o eczanenin teklifi olarak yayımlanır.
+                </div>
+              </div>
               
               <!-- Miad Tarihi * -->
               <!-- Teklif Kaynağı (Madde 14: Depodan Çekilecek vs Elimdeki Stok) -->
@@ -1942,16 +1956,23 @@
                 </select>
               </div>
 
-              <!-- Özel Eczane Seçim Kutusu -->
-              <div id="adminOfferOzelEczanelerBox" style="display: none; margin-bottom: 18px; padding: 12px; background: #f8fafc; border: 1px solid #e4e6ef; border-radius: 6px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                  <span style="font-weight: 700; font-size: 12px; color: #009ef7;">🎯 Özel Gönderilecek Eczaneleri Seçin:</span>
-                  <div>
-                    <button type="button" class="btn-check-all-admin" style="font-size: 11px; padding: 2px 6px; border: 1px solid #e4e6ef; background: #fff; border-radius: 4px; cursor: pointer;">Tümü</button>
-                    <button type="button" class="btn-clear-all-admin" style="font-size: 11px; padding: 2px 6px; border: 1px solid #e4e6ef; background: #fff; border-radius: 4px; cursor: pointer;">Temizle</button>
+              <!-- Özel Eczane Seçim & Kota Tahsis Kutusu -->
+              <div id="adminOfferOzelEczanelerBox" style="display: none; margin-bottom: 18px; padding: 12px; background: #f8fafc; border: 1px solid #e4e6ef; border-radius: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+                  <span style="font-weight: 700; font-size: 12px; color: #009ef7;">🎯 Özel Gönderilecek Eczaneler & Kota Adetleri:</span>
+                  <div style="display: flex; gap: 4px;">
+                    <button type="button" class="btn-check-all-admin" style="font-size: 11px; padding: 3px 8px; border: 1px solid #cbd5e1; background: #fff; border-radius: 5px; font-weight: 600; cursor: pointer;">Tümü</button>
+                    <button type="button" class="btn-clear-all-admin" style="font-size: 11px; padding: 3px 8px; border: 1px solid #cbd5e1; background: #fff; border-radius: 5px; font-weight: 600; cursor: pointer;">Temizle</button>
                   </div>
                 </div>
-                <div class="admin-pharmacy-checklist" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 150px; overflow-y: auto; padding: 6px; border: 1px solid #e4e6ef; border-radius: 6px; background: #ffffff; font-size: 12px;"></div>
+                <div style="margin-bottom: 8px; font-size: 11px; color: #475569; background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 6px 10px;">
+                  👋 Eczane yanına <strong>Adet</strong> yazarsanız kutu otomatik işaretlenir, ilgili eczanenin ekranına <strong>el işaretli</strong> ve tam o adetle düşer (fazla alım engellenir).
+                </div>
+                <input type="text" id="adminOzelPhSearch" placeholder="🔍 Eczane adı ile hızlı filtrele..." class="form-control et-input" style="width: 100%; padding: 7px 10px; margin-bottom: 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; background: #ffffff;">
+                <div id="adminQuotaSummaryBar" class="ph-quota-summary-bar">
+                  📊 Seçilen: <strong>0</strong> Eczane • Dağıtılan Kota: <strong>0</strong> Kutu
+                </div>
+                <div class="admin-pharmacy-checklist ph-quota-checklist"></div>
               </div>
 
               <!-- Teklif Notu -->
@@ -2867,16 +2888,23 @@
                 </select>
               </div>
 
-              <!-- Özel Eczane Seçim Kutusu -->
-              <div id="offerOzelEczanelerBox" style="display: none; margin-bottom: 18px; padding: 12px; background: #f8fafc; border: 1px solid #e4e6ef; border-radius: 6px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                  <span style="font-weight: 700; font-size: 12px; color: #009ef7;">🎯 Özel Gönderilecek Eczaneleri Seçin:</span>
-                  <div>
-                    <button type="button" class="btn-check-all-ph" style="font-size: 11px; padding: 2px 6px; border: 1px solid #e4e6ef; background: #fff; border-radius: 4px; cursor: pointer;">Tümü</button>
-                    <button type="button" class="btn-clear-all-ph" style="font-size: 11px; padding: 2px 6px; border: 1px solid #e4e6ef; background: #fff; border-radius: 4px; cursor: pointer;">Temizle</button>
+              <!-- Özel Eczane Seçim & Kota Tahsis Kutusu -->
+              <div id="offerOzelEczanelerBox" style="display: none; margin-bottom: 18px; padding: 12px; background: #f8fafc; border: 1px solid #e4e6ef; border-radius: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+                  <span style="font-weight: 700; font-size: 12px; color: #009ef7;">🎯 Özel Gönderilecek Eczaneler & Kota Adetleri:</span>
+                  <div style="display: flex; gap: 4px;">
+                    <button type="button" class="btn-check-all-ph" style="font-size: 11px; padding: 3px 8px; border: 1px solid #cbd5e1; background: #fff; border-radius: 5px; font-weight: 600; cursor: pointer;">Tümü</button>
+                    <button type="button" class="btn-clear-all-ph" style="font-size: 11px; padding: 3px 8px; border: 1px solid #cbd5e1; background: #fff; border-radius: 5px; font-weight: 600; cursor: pointer;">Temizle</button>
                   </div>
                 </div>
-                <div class="ph-pharmacy-checklist" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 150px; overflow-y: auto; padding: 6px; border: 1px solid #e4e6ef; border-radius: 6px; background: #ffffff; font-size: 12px;"></div>
+                <div style="margin-bottom: 8px; font-size: 11px; color: #475569; background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 6px 10px;">
+                  👋 Eczane yanına <strong>Adet</strong> yazarsanız kutu otomatik işaretlenir, ilgili eczanenin ekranına <strong>el işaretli</strong> ve tam o adetle düşer (fazla alım engellenir).
+                </div>
+                <input type="text" id="phOzelPhSearch" placeholder="🔍 Eczane adı ile hızlı filtrele..." class="form-control et-input" style="width: 100%; padding: 7px 10px; margin-bottom: 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; background: #ffffff;">
+                <div id="phQuotaSummaryBar" class="ph-quota-summary-bar">
+                  📊 Seçilen: <strong>0</strong> Eczane • Dağıtılan Kota: <strong>0</strong> Kutu
+                </div>
+                <div class="ph-pharmacy-checklist ph-quota-checklist"></div>
               </div>
 
               <!-- Teklif Notu -->
@@ -4274,6 +4302,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261202_1"></script>
+  <script src="app.js?v=20261203_1"></script>
 </body>
 </html>

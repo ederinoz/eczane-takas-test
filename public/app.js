@@ -409,8 +409,64 @@ async function fetchMarketOffers(query = '', live = false) {
   }
 }
 
+function normPhNameClient(name) {
+  return String(name || '')
+    .replace(/\s*\(Admin\)\s*/gi, '')
+    .trim()
+    .toLocaleLowerCase('tr-TR');
+}
+
+function getOfferQuotaInfoForUser(offer, userObj) {
+  const myNorm = normPhNameClient(userObj && userObj.pharmacyName ? userObj.pharmacyName : '');
+  const creatorNorm = normPhNameClient(offer && offer.creatorPharmacy ? offer.creatorPharmacy : '');
+  const isMine = Boolean(myNorm && creatorNorm === myNorm);
+  const isOzel = Boolean(offer && Number(offer.hedef) === 1);
+  const rawTargets = (offer && Array.isArray(offer.hedefEczaneler)) ? offer.hedefEczaneler : [];
+  const isTargetedToMe = Boolean(
+    !isMine &&
+    myNorm &&
+    isOzel &&
+    rawTargets.some(h => normPhNameClient(typeof h === 'object' && h ? h.name : h) === myNorm)
+  );
+
+  let allocatedQuota = 0;
+  if (isOzel && offer && offer.hedefKotalar && typeof offer.hedefKotalar === 'object' && myNorm) {
+    for (const [phKey, qVal] of Object.entries(offer.hedefKotalar)) {
+      if (normPhNameClient(phKey) === myNorm) {
+        allocatedQuota = Math.max(0, parseInt(qVal, 10) || 0);
+        break;
+      }
+    }
+  }
+
+  let usedQuota = 0;
+  if (allocatedQuota > 0 && offer && offer.kullanilanKotalar && typeof offer.kullanilanKotalar === 'object' && myNorm) {
+    for (const [phKey, uVal] of Object.entries(offer.kullanilanKotalar)) {
+      if (normPhNameClient(phKey) === myNorm) {
+        usedQuota = Math.max(0, parseInt(uVal, 10) || 0);
+        break;
+      }
+    }
+  }
+
+  const rawRemainingQuota = allocatedQuota > 0 ? Math.max(0, allocatedQuota - usedQuota) : (Number(offer?.kalan) || 0);
+  const myRemainingQuota = allocatedQuota > 0
+    ? Math.min(Number(offer?.kalan) || 0, rawRemainingQuota)
+    : (Number(offer?.kalan) || 0);
+  const quotaExhausted = allocatedQuota > 0 && rawRemainingQuota <= 0;
+
+  return {
+    isMine,
+    isOzel,
+    isTargetedToMe,
+    allocatedQuota,
+    usedQuota,
+    myRemainingQuota,
+    quotaExhausted
+  };
+}
+
 function renderMarketTables(offers) {
-  const myName = (currentUser && currentUser.pharmacyName ? currentUser.pharmacyName.toLowerCase() : '');
   const isAdmin = currentUser && currentUser.role === 'admin';
 
   // Alınan teklifleri kontrol et (Katıldınız ibaresi için)
@@ -423,14 +479,40 @@ function renderMarketTables(offers) {
     });
   }
 
+  // Giriş yapan eczaneye özel açılmış aktif teklifleri listenin en üstüne sabitle
+  const sortedOffers = Array.isArray(offers) ? [...offers].sort((a, b) => {
+    const qa = getOfferQuotaInfoForUser(a, currentUser);
+    const qb = getOfferQuotaInfoForUser(b, currentUser);
+    const prioA = (qa.isTargetedToMe && !qa.quotaExhausted && (Number(a.kalan) || 0) > 0) ? 1 : 0;
+    const prioB = (qb.isTargetedToMe && !qb.quotaExhausted && (Number(b.kalan) || 0) > 0) ? 1 : 0;
+    return prioB - prioA;
+  }) : [];
+
   const generateRowHtml = (o) => {
-    const isMine = (o.creatorPharmacy || '').toLowerCase() === myName;
-    const joinedQty = myPurchasedMap[o.id] || 0;
+    const qInfo = getOfferQuotaInfoForUser(o, currentUser);
+    const isMine = qInfo.isMine;
+    const joinedQty = myPurchasedMap[o.id] || qInfo.usedQuota || 0;
     const joinedHtml = joinedQty > 0 ? `<div style="font-size: 11px; color: #7e8299; font-weight: 500; margin-top: 2px;">Katıldınız (${joinedQty})</div>` : '';
 
-    const ozelBadge = (o.hedef === 1 && o.hedefEczaneler && o.hedefEczaneler.length > 0)
-      ? `<span style="background: #fef3c7; color: #b45309; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 2px;" title="Özel: ${o.hedefEczaneler.join(', ')}">🎯 Özel</span>`
-      : '';
+    let ozelBadge = '';
+    if (qInfo.isTargetedToMe) {
+      if (qInfo.allocatedQuota > 0 && !qInfo.quotaExhausted) {
+        ozelBadge = `<div style="margin-top: 4px;"><span style="background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">👋 Size Özel • Ayrılan: ${qInfo.myRemainingQuota} Kutu</span></div>`;
+      } else if (qInfo.allocatedQuota > 0 && qInfo.quotaExhausted) {
+        ozelBadge = `<div style="margin-top: 4px;"><span style="background: #dcfce7; color: #166534; border: 1px solid #86efac; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">✅ Size Ayrılan Kota Alındı (${qInfo.allocatedQuota} Kutu)</span></div>`;
+      } else {
+        ozelBadge = `<div style="margin-top: 4px;"><span style="background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">👋 Size Özel Teklif</span></div>`;
+      }
+    } else if (o.hedef === 1 && o.hedefEczaneler && o.hedefEczaneler.length > 0) {
+      const hasQuotas = o.hedefKotalar && Object.keys(o.hedefKotalar).length > 0;
+      const quotaTooltip = hasQuotas
+        ? Object.entries(o.hedefKotalar).map(([k, v]) => `${k}: ${v} Kutu`).join(', ')
+        : o.hedefEczaneler.join(', ');
+      const badgeLabel = hasQuotas
+        ? `🎯 Özel Kota (${Object.keys(o.hedefKotalar).length} Eczane)`
+        : '🎯 Özel';
+      ozelBadge = `<span style="background: #fef3c7; color: #b45309; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 3px;" title="Özel: ${escapeHtml(quotaTooltip)}">${badgeLabel}</span>`;
+    }
 
     // Miad gün hesabı & Depo Yeni Sevk / Yakın Miad rozeti
     let expiryCellHtml = '';
@@ -463,6 +545,11 @@ function renderMarketTables(offers) {
           <button type="button" onclick="shareOfferOnWhatsApp('${o.id}')" title="WhatsApp Grubunda Duyur" style="background: #dcfce7; color: #15803d; border: 1px solid #86efac; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 5px; cursor: pointer;">🟢 Paylaş</button>
         </div>
       `;
+    } else if (qInfo.isTargetedToMe && qInfo.quotaExhausted) {
+      actionBtn = `<span class="badge" style="background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 5px;">✅ Kotanız Alındı</span>`;
+    } else if (qInfo.isTargetedToMe) {
+      const btnQtyTxt = qInfo.allocatedQuota > 0 ? ` (${qInfo.myRemainingQuota})` : '';
+      actionBtn = `<button type="button" class="btn btn-sm btn-teklif-katil" onclick="openJoinOfferScreen('${o.id}')" style="background: #d97706; color: #ffffff; font-weight: 800; font-size: 12px; padding: 5px 12px; border-radius: 6px; border: none; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 6px rgba(217,119,6,0.3);">👋 Katıl${btnQtyTxt}</button>`;
     } else {
       actionBtn = `<button type="button" class="btn btn-sm btn-teklif-katil" onclick="openJoinOfferScreen('${o.id}')" style="background: #009ef7; color: #ffffff; font-weight: 700; font-size: 12px; padding: 5px 14px; border-radius: 6px; border: none; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,158,247,0.2);">Katıl</button>`;
     }
@@ -494,8 +581,13 @@ function renderMarketTables(offers) {
       }
     }
 
+    const rowSpecialClass = (qInfo.isTargetedToMe && !qInfo.quotaExhausted) ? ' class="special-offer-row-me"' : '';
+    const kalanCellHtml = (qInfo.isTargetedToMe && qInfo.allocatedQuota > 0)
+      ? `<div style="font-weight: 800; color: #b45309; font-size: 14px;">${qInfo.myRemainingQuota}</div><div style="font-size: 10px; color: #64748b; font-weight: 500;">Size ayrılan</div>`
+      : `${o.kalan}`;
+
     return `
-      <tr style="border-bottom: 1px solid #eff2f5;">
+      <tr${rowSpecialClass} style="border-bottom: 1px solid #eff2f5;">
         <td style="white-space: nowrap; vertical-align: middle; padding: 12px 14px;">
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="color: #009ef7; font-weight: 700; font-size: 13px; min-width: 44px;">#${o.id}</span>
@@ -508,7 +600,7 @@ function renderMarketTables(offers) {
           ${ozelBadge}
         </td>
         <td style="text-align: center; font-weight: 600; color: #3f4254; font-size: 13px; vertical-align: middle; padding: 12px 14px;">
-          ${o.kalan}
+          ${kalanCellHtml}
         </td>
         <td style="color: #5e6278; font-size: 13px; vertical-align: middle; padding: 12px 14px;">
           ${escapeHtml(o.creatorPharmacy)}
@@ -537,20 +629,20 @@ function renderMarketTables(offers) {
   // 1. Eczane Görünümü
   const phTbody = document.getElementById('phMarketTableBody');
   if (phTbody) {
-    if (!offers || offers.length === 0) {
+    if (!sortedOffers || sortedOffers.length === 0) {
       phTbody.innerHTML = '<tr><td colspan="9" class="text-center py-4" style="color: #7e8299;">Aranan kriterde açık teklif bulunamadı.</td></tr>';
     } else {
-      phTbody.innerHTML = offers.map(generateRowHtml).join('');
+      phTbody.innerHTML = sortedOffers.map(generateRowHtml).join('');
     }
   }
 
   // 2. Admin Görünümü
   const adminTbody = document.getElementById('adminMarketTableBody');
   if (adminTbody) {
-    if (!offers || offers.length === 0) {
+    if (!sortedOffers || sortedOffers.length === 0) {
       adminTbody.innerHTML = '<tr><td colspan="9" class="text-center py-4" style="color: #7e8299;">Açık teklif bulunamadı.</td></tr>';
     } else {
-      adminTbody.innerHTML = offers.map(generateRowHtml).join('');
+      adminTbody.innerHTML = sortedOffers.map(generateRowHtml).join('');
     }
   }
 }
@@ -577,6 +669,12 @@ window.openJoinOfferScreen = function(offerId) {
     return;
   }
 
+  const qInfo = getOfferQuotaInfoForUser(offer, currentUser);
+  if (qInfo.isTargetedToMe && qInfo.quotaExhausted) {
+    alert(`Bu özel teklifte eczaneniz için ayrılan kota (${qInfo.allocatedQuota} kutu) tamamlanmıştır.`);
+    return;
+  }
+
   const isAdmin = currentUser && currentUser.role === 'admin';
   const prefix = isAdmin ? 'admin' : 'ph';
 
@@ -589,19 +687,27 @@ window.openJoinOfferScreen = function(offerId) {
   const maxQtyEl = document.getElementById(`${prefix}JoinScreenMaxQty`);
   const qtyInputEl = document.getElementById(`${prefix}JoinScreenQtyInput`);
 
+  const hasMyQuota = qInfo.isTargetedToMe && qInfo.allocatedQuota > 0;
+  const effectiveMax = hasMyQuota ? qInfo.myRemainingQuota : (Number(offer.kalan) || 0);
+  const effectiveMin = Math.min(offer.minAlim || 1, Math.max(1, effectiveMax));
+  const defaultQty = hasMyQuota ? effectiveMax : effectiveMin;
+
   if (offerIdEl) offerIdEl.value = offer.id;
   if (noteEl) noteEl.value = offer.note || '';
   if (prodEl) prodEl.value = offer.product || '';
   if (sellerEl) sellerEl.value = offer.creatorPharmacy || '';
   if (priceEl) priceEl.value = `${Number(offer.salePrice || 0).toFixed(2)} TL`;
-  if (minQtyEl) minQtyEl.value = `${offer.minAlim || 1} Adet`;
-  if (maxQtyEl) maxQtyEl.value = `${offer.kalan}`;
+  if (minQtyEl) minQtyEl.value = `${effectiveMin} Adet`;
+  if (maxQtyEl) {
+    maxQtyEl.value = hasMyQuota
+      ? `${effectiveMax} Adet (👋 Size Ayrılan Kota)`
+      : `${effectiveMax}`;
+  }
 
-  const minVal = Math.min(offer.minAlim || 1, offer.kalan || 1);
   if (qtyInputEl) {
-    qtyInputEl.value = minVal;
-    qtyInputEl.min = minVal;
-    qtyInputEl.max = offer.kalan;
+    qtyInputEl.value = defaultQty;
+    qtyInputEl.min = effectiveMin;
+    qtyInputEl.max = effectiveMax;
   }
 
   updateJoinScreenTotalCalc(prefix, offer);
@@ -649,9 +755,17 @@ window.handleJoinOfferSubmit = async function(event, prefix) {
 
   const offer = currentMarketOffers.find(o => String(o.id) === String(offerId));
   if (offer) {
-    const minAlim = offer.minAlim || 1;
-    if (quantity < minAlim) {
-      alert(`En az ${minAlim} adet alım yapabilirsiniz.`);
+    const qInfo = getOfferQuotaInfoForUser(offer, currentUser);
+    const hasMyQuota = qInfo.isTargetedToMe && qInfo.allocatedQuota > 0;
+    const effectiveMax = hasMyQuota ? qInfo.myRemainingQuota : (Number(offer.kalan) || 0);
+    const effectiveMin = Math.min(offer.minAlim || 1, Math.max(1, effectiveMax));
+
+    if (quantity < effectiveMin) {
+      alert(`En az ${effectiveMin} adet alım yapabilirsiniz.`);
+      return;
+    }
+    if (hasMyQuota && quantity > effectiveMax) {
+      alert(`Bu özel teklifte eczaneniz için ayrılan kota en fazla ${effectiveMax} adettir.`);
       return;
     }
     if (quantity > offer.kalan) {
@@ -681,7 +795,7 @@ window.handleJoinOfferSubmit = async function(event, prefix) {
 
     myPurchasesCache = null;
     myDeliveriesCache = null;
-    await fetchMarketOffers('', true);
+    await fetchMarketOffers('', false);
     navigateToTab('market');
   } catch (err) {
     alert('Hata: ' + err.message);
@@ -714,13 +828,46 @@ window.closeNoteModal = function() {
 
 // ==================== YENİ TEKLİF FORMU (ECZANE & ADMİN SOL MENÜ) ====================
 
+function collectSpecialOfferTargets(prefix) {
+  const checklistSel = prefix === 'admin' ? '.admin-pharmacy-checklist' : '.ph-pharmacy-checklist';
+  const rows = Array.from(document.querySelectorAll(`${checklistSel} .ph-quota-row`));
+  const hedefEczaneler = [];
+  const hedefKotalar = {};
+  const missingQuotaPharmacies = [];
+  let quotaSum = 0;
+
+  rows.forEach(row => {
+    const cb = row.querySelector('input[type="checkbox"]');
+    const qInp = row.querySelector('.ph-quota-input');
+    if (!cb || !cb.checked) return;
+    const phName = cb.value.trim();
+    if (!phName) return;
+    hedefEczaneler.push(phName);
+    const qVal = parseInt(qInp?.value, 10) || 0;
+    if (qVal > 0) {
+      hedefKotalar[phName] = qVal;
+      quotaSum += qVal;
+    } else {
+      missingQuotaPharmacies.push(phName);
+    }
+  });
+
+  return {
+    hedefEczaneler,
+    hedefKotalar,
+    hasAnyQuota: Object.keys(hedefKotalar).length > 0,
+    missingQuotaPharmacies,
+    quotaSum
+  };
+}
+
 // 1. Admin Sekmesindeki Form Submit
 const formAdminNewOffer = document.getElementById('formAdminNewOffer');
 if (formAdminNewOffer) {
   formAdminNewOffer.addEventListener('submit', async (e) => {
     e.preventDefault();
     const product = document.getElementById('adminOfferProduct').value.trim();
-    const quantity = parseInt(document.getElementById('adminOfferQuantity').value, 10);
+    let quantity = parseInt(document.getElementById('adminOfferQuantity').value, 10);
     const minAlim = parseInt(document.getElementById('adminOfferMinAlim')?.value, 10) || 1;
     const sourceType = document.querySelector('input[name="adminOfferSourceType"]:checked')?.value || 'depo';
     const rawExpiry = document.getElementById('adminOfferExpiry').value;
@@ -736,7 +883,28 @@ if (formAdminNewOffer) {
     const alimSarti = adminMf > 0 ? `${adminAna}+${adminMf}` : (adminAna > 1 ? `${adminAna}+0` : '');
     const komisyonOrani = parseFloat(document.getElementById('adminOfferKomisyonOrani')?.value) || 0;
     const hedef = parseInt(document.getElementById('adminOfferHedef')?.value, 10) || 0;
-    const hedefEczaneler = Array.from(document.querySelectorAll('.admin-pharmacy-checklist input:checked')).map(i => i.value);
+    const creatorPharmacyOverride = (document.getElementById('adminOfferCreatorSelect')?.value || '').trim();
+    const specialData = collectSpecialOfferTargets('admin');
+    const hedefEczaneler = hedef === 1 ? specialData.hedefEczaneler : [];
+    const hedefKotalar = hedef === 1 ? specialData.hedefKotalar : {};
+
+    if (hedef === 1) {
+      if (hedefEczaneler.length === 0) {
+        alert('Özel teklif seçtiğinizde lütfen listeden en az bir eczane seçin veya alacağı adedi girin.');
+        return;
+      }
+      if (specialData.hasAnyQuota) {
+        if (specialData.missingQuotaPharmacies.length > 0) {
+          alert(`Kota dağılımı yaptığınızda seçili tüm eczanelerin alacağı adedi yazmalısınız.\nAdet girilmeyen: ${specialData.missingQuotaPharmacies.join(', ')}`);
+          return;
+        }
+        if (!quantity || quantity !== specialData.quotaSum) {
+          quantity = specialData.quotaSum;
+          document.getElementById('adminOfferQuantity').value = String(quantity);
+        }
+      }
+    }
+
     const note = (document.getElementById('adminOfferNote')?.value || '').trim();
     const discountRule = alimSarti ? `(${alimSarti})${komisyonOrani > 0 ? ' - %' + komisyonOrani + ' İsk.' : ''}` : (komisyonOrani > 0 ? `%${komisyonOrani} İskonto` : '');
     const msgEl = document.getElementById('adminNewOfferMsg');
@@ -745,29 +913,39 @@ if (formAdminNewOffer) {
       const res = await fetch('/api/market/offers/create', {
         method: 'POST',
         headers: authHeaders(),
-        body: JSON.stringify({ product, quantity, minAlim, sourceType, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, hedef, hedefEczaneler, note })
+        body: JSON.stringify({
+          product,
+          quantity,
+          minAlim,
+          sourceType,
+          expiry,
+          depoPrice,
+          salePrice,
+          discountRule,
+          alimSarti,
+          komisyonOrani,
+          hedef,
+          hedefEczaneler,
+          hedefKotalar,
+          creatorPharmacyOverride,
+          note
+        })
       });
       const result = await res.json();
       if (!res.ok) throw new Error(result.error || 'Teklif açılamadı');
 
-      msgEl.style.background = '#d1fae5';
-      msgEl.style.color = '#065f46';
-      msgEl.innerHTML = `✅ Teklifiniz başarıyla gruba açıldı! <button type="button" onclick="shareOfferOnWhatsApp('${result.offer?.id}')" style="margin-left:10px;background:#16a34a;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-weight:700;cursor:pointer;">🟢 WhatsApp Grubunda Duyur</button>`;
-      msgEl.style.display = 'block';
+      const openedForLabel = creatorPharmacyOverride
+        ? `✅ Teklif doğrudan <strong>${escapeHtml(creatorPharmacyOverride)}</strong> adına başarıyla açıldı!`
+        : `✅ Teklifiniz başarıyla gruba açıldı!`;
+      const savedHtml = `${openedForLabel} <button type="button" onclick="shareOfferOnWhatsApp('${result.offer?.id}')" style="margin-left:10px;background:#16a34a;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-weight:700;cursor:pointer;">🟢 WhatsApp Grubunda Duyur</button>`;
 
-      formAdminNewOffer.reset();
-      toggleOfferSourceType('admin');
-      const adminCalcBox = document.getElementById('adminOfferCalcBox');
-      if (adminCalcBox) adminCalcBox.style.display = 'none';
-      const adminBadge = document.getElementById('adminOfferProductBadge');
-      if (adminBadge) adminBadge.style.display = 'none';
-      const conflictBox = document.getElementById('adminOfferConflictBox');
-      if (conflictBox) conflictBox.style.display = 'none';
-      const histBox = document.getElementById('adminOfferHistoryBox');
-      if (histBox) histBox.style.display = 'none';
-      const ozelBox = document.getElementById('adminOfferOzelEczanelerBox');
-      if (ozelBox) ozelBox.style.display = 'none';
-      document.querySelectorAll('.admin-pharmacy-checklist input:checked').forEach(cb => cb.checked = false);
+      window.resetNewOfferForm('admin', false);
+      if (msgEl) {
+        msgEl.style.background = '#d1fae5';
+        msgEl.style.color = '#065f46';
+        msgEl.innerHTML = savedHtml;
+        msgEl.style.display = 'block';
+      }
 
       myOffersCache = null;
       fetchMyOffers(true);
@@ -788,7 +966,7 @@ if (formNewOffer) {
   formNewOffer.addEventListener('submit', async (e) => {
     e.preventDefault();
     const product = document.getElementById('offerProduct').value.trim();
-    const quantity = parseInt(document.getElementById('offerQuantity').value, 10);
+    let quantity = parseInt(document.getElementById('offerQuantity').value, 10);
     const minAlim = parseInt(document.getElementById('offerMinAlim')?.value, 10) || 1;
     const sourceType = document.querySelector('input[name="phOfferSourceType"]:checked')?.value || 'depo';
     const rawExpiry = document.getElementById('offerExpiry').value;
@@ -804,7 +982,27 @@ if (formNewOffer) {
     const alimSarti = phMf > 0 ? `${phAna}+${phMf}` : (phAna > 1 ? `${phAna}+0` : '');
     const komisyonOrani = parseFloat(document.getElementById('offerKomisyonOrani')?.value) || 0;
     const hedef = parseInt(document.getElementById('offerHedef')?.value, 10) || 0;
-    const hedefEczaneler = Array.from(document.querySelectorAll('.ph-pharmacy-checklist input:checked')).map(i => i.value);
+    const specialData = collectSpecialOfferTargets('ph');
+    const hedefEczaneler = hedef === 1 ? specialData.hedefEczaneler : [];
+    const hedefKotalar = hedef === 1 ? specialData.hedefKotalar : {};
+
+    if (hedef === 1) {
+      if (hedefEczaneler.length === 0) {
+        alert('Özel teklif seçtiğinizde lütfen listeden en az bir eczane seçin veya alacağı adedi girin.');
+        return;
+      }
+      if (specialData.hasAnyQuota) {
+        if (specialData.missingQuotaPharmacies.length > 0) {
+          alert(`Kota dağılımı yaptığınızda seçili tüm eczanelerin alacağı adedi yazmalısınız.\nAdet girilmeyen: ${specialData.missingQuotaPharmacies.join(', ')}`);
+          return;
+        }
+        if (!quantity || quantity !== specialData.quotaSum) {
+          quantity = specialData.quotaSum;
+          document.getElementById('offerQuantity').value = String(quantity);
+        }
+      }
+    }
+
     const note = (document.getElementById('offerNote')?.value || '').trim();
     const discountRule = alimSarti ? `(${alimSarti})${komisyonOrani > 0 ? ' - %' + komisyonOrani + ' İsk.' : ''}` : (komisyonOrani > 0 ? `%${komisyonOrani} İskonto` : '');
     const msgEl = document.getElementById('newOfferMsg');
@@ -813,29 +1011,35 @@ if (formNewOffer) {
       const res = await fetch('/api/market/offers/create', {
         method: 'POST',
         headers: authHeaders(),
-        body: JSON.stringify({ product, quantity, minAlim, sourceType, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, hedef, hedefEczaneler, note })
+        body: JSON.stringify({
+          product,
+          quantity,
+          minAlim,
+          sourceType,
+          expiry,
+          depoPrice,
+          salePrice,
+          discountRule,
+          alimSarti,
+          komisyonOrani,
+          hedef,
+          hedefEczaneler,
+          hedefKotalar,
+          note
+        })
       });
       const result = await res.json();
       if (!res.ok) throw new Error(result.error || 'Teklif açılamadı');
 
-      msgEl.style.background = '#d1fae5';
-      msgEl.style.color = '#065f46';
-      msgEl.innerHTML = `✅ Teklifiniz başarıyla gruba açıldı! <button type="button" onclick="shareOfferOnWhatsApp('${result.offer?.id}')" style="margin-left:10px;background:#16a34a;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-weight:700;cursor:pointer;">🟢 WhatsApp Grubunda Duyur</button>`;
-      msgEl.style.display = 'block';
+      const savedHtml = `✅ Teklifiniz başarıyla gruba açıldı! <button type="button" onclick="shareOfferOnWhatsApp('${result.offer?.id}')" style="margin-left:10px;background:#16a34a;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-weight:700;cursor:pointer;">🟢 WhatsApp Grubunda Duyur</button>`;
 
-      formNewOffer.reset();
-      toggleOfferSourceType('ph');
-      const calcBox = document.getElementById('offerCalcBox');
-      if (calcBox) calcBox.style.display = 'none';
-      const badge = document.getElementById('offerProductBadge');
-      if (badge) badge.style.display = 'none';
-      const conflictBox = document.getElementById('phOfferConflictBox');
-      if (conflictBox) conflictBox.style.display = 'none';
-      const histBox = document.getElementById('phOfferHistoryBox');
-      if (histBox) histBox.style.display = 'none';
-      const ozelBox = document.getElementById('offerOzelEczanelerBox');
-      if (ozelBox) ozelBox.style.display = 'none';
-      document.querySelectorAll('.ph-pharmacy-checklist input:checked').forEach(cb => cb.checked = false);
+      window.resetNewOfferForm('ph', false);
+      if (msgEl) {
+        msgEl.style.background = '#d1fae5';
+        msgEl.style.color = '#065f46';
+        msgEl.innerHTML = savedHtml;
+        msgEl.style.display = 'block';
+      }
 
       myOffersCache = null;
       fetchMyOffers(true);
@@ -3004,13 +3208,32 @@ window.resetNewOfferForm = function(prefix = 'ph', shouldFocus = false) {
     window.toggleOfferSourceType(prefix);
   }
 
-  // Hedef (Tüm Grup) ve Özel Eczane seçimlerini sıfırla
+  // Admin başka eczane adına açma seçicisini ve Özel Eczane kota alanlarını sıfırla
+  if (isAdminPrefix) {
+    const creatorSel = document.getElementById('adminOfferCreatorSelect');
+    if (creatorSel) creatorSel.value = '';
+    if (typeof renderPharmacyChecklist === 'function' && Array.isArray(globalPharmaciesList) && globalPharmaciesList.length > 0) {
+      renderPharmacyChecklist('.admin-pharmacy-checklist', 'admin-ph-cb', 'admin');
+    }
+  }
   const hedefEl = document.getElementById(isAdminPrefix ? 'adminOfferHedef' : 'offerHedef');
   if (hedefEl) hedefEl.value = '0';
   const ozelBox = document.getElementById(isAdminPrefix ? 'adminOfferOzelEczanelerBox' : 'offerOzelEczanelerBox');
   if (ozelBox) ozelBox.style.display = 'none';
-  const checklistSel = isAdminPrefix ? '.admin-pharmacy-checklist input[type="checkbox"]' : '.ph-pharmacy-checklist input[type="checkbox"]';
-  document.querySelectorAll(checklistSel).forEach(cb => { cb.checked = false; });
+  const searchPhEl = document.getElementById(isAdminPrefix ? 'adminOzelPhSearch' : 'phOzelPhSearch');
+  if (searchPhEl) searchPhEl.value = '';
+  const checklistRoot = isAdminPrefix ? '.admin-pharmacy-checklist' : '.ph-pharmacy-checklist';
+  document.querySelectorAll(`${checklistRoot} .ph-quota-row`).forEach(row => {
+    row.style.display = 'flex';
+    row.classList.remove('is-selected');
+    const cb = row.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = false;
+    const qInp = row.querySelector('.ph-quota-input');
+    if (qInp) qInp.value = '';
+  });
+  if (typeof updateOfferQuotaSummary === 'function') {
+    updateOfferQuotaSummary(isAdminPrefix ? 'admin' : 'ph', false);
+  }
 
   // Teklif Notu, Bitiş Tarihi Switch ve Mesaj Kutusunu sıfırla
   const noteEl = document.getElementById(isAdminPrefix ? 'adminOfferNote' : 'offerNote');
@@ -3189,12 +3412,40 @@ window.toggleProductDropdown = async function(prefix = 'ph', event) {
   }
 };
 
-// ==================== ÖZEL ECZANE SEÇİCİ & HEDEF KONTROLÜ ====================
+// ==================== ÖZEL ECZANE SEÇİCİ, KOTA & ADMİN ADINA AÇMA KONTROLÜ ====================
 let globalPharmaciesList = [];
+
+function populateAdminCreatorSelect() {
+  const selectEl = document.getElementById('adminOfferCreatorSelect');
+  if (!selectEl) return;
+  const prevVal = selectEl.value || '';
+  const rawMyPh = (currentUser && currentUser.pharmacyName)
+    ? String(currentUser.pharmacyName).replace(/\s*\(Admin\)\s*/gi, '').trim()
+    : 'Soğuksu Eczanesi';
+  const myNorm = normPhNameClient(rawMyPh);
+
+  const sortedPhs = [...(globalPharmaciesList || [])]
+    .filter(p => p && p.name && normPhNameClient(p.name) !== myNorm)
+    .sort((a, b) => String(a.name).localeCompare(String(b.name), 'tr-TR'));
+
+  selectEl.innerHTML = `<option value="">${escapeHtml(rawMyPh)} (Kendi Adıma Aç)</option>` +
+    sortedPhs.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join('');
+
+  if (prevVal && sortedPhs.some(p => p.name === prevVal)) {
+    selectEl.value = prevVal;
+  }
+
+  if (!selectEl.dataset.bound) {
+    selectEl.dataset.bound = '1';
+    selectEl.addEventListener('change', () => {
+      renderPharmacyChecklist('.admin-pharmacy-checklist', 'admin-ph-cb', 'admin', true);
+    });
+  }
+}
 
 async function loadPharmaciesForOffers() {
   try {
-    let res = await fetch('/api/pharmacies');
+    let res = await fetch('/api/pharmacies', { headers: authHeaders() });
     let data;
     if (res.ok) {
       data = await res.json();
@@ -3207,35 +3458,118 @@ async function loadPharmaciesForOffers() {
       }
     }
 
-    // Checklist alanlarına eczaneleri doldur
-    renderPharmacyChecklist('.admin-pharmacy-checklist', 'admin-ph-cb');
-    renderPharmacyChecklist('.ph-pharmacy-checklist', 'ph-ph-cb');
+    populateAdminCreatorSelect();
+    renderPharmacyChecklist('.admin-pharmacy-checklist', 'admin-ph-cb', 'admin', false);
+    renderPharmacyChecklist('.ph-pharmacy-checklist', 'ph-ph-cb', 'ph', false);
   } catch (err) {
     console.error('Eczane listesi yüklenemedi:', err);
   }
 }
 
-function renderPharmacyChecklist(containerSelector, nameAttr) {
-  const container = document.querySelector(containerSelector);
-  if (!container) return;
-  const myName = (currentUser && currentUser.pharmacyName ? currentUser.pharmacyName.toLowerCase() : '');
+function updateOfferQuotaSummary(prefix, syncQuantityInput = true) {
+  const summaryEl = document.getElementById(prefix === 'admin' ? 'adminQuotaSummaryBar' : 'phQuotaSummaryBar');
+  const qtyEl = document.getElementById(prefix === 'admin' ? 'adminOfferQuantity' : 'offerQuantity');
+  const data = collectSpecialOfferTargets(prefix);
 
-  container.innerHTML = globalPharmaciesList.map(p => {
-    const isMe = p.name.toLowerCase() === myName;
-    if (isMe) return '';
-    return `
-      <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 4px 6px; border-radius: 4px; transition: background 0.15s;">
-        <input type="checkbox" name="${nameAttr}" value="${escapeHtml(p.name)}" class="ph-checkbox-item">
-        <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(p.name)}</span>
-      </label>
-    `;
-  }).join('');
+  if (summaryEl) {
+    if (data.quotaSum > 0) {
+      summaryEl.innerHTML = `<span>📊 Seçilen: <strong>${data.hedefEczaneler.length}</strong> Eczane • Dağıtılan Kota: <strong>${data.quotaSum}</strong> Kutu</span><span style="font-size:11px;font-weight:700;color:#047857;">✓ Adet otomatik eşitlendi</span>`;
+    } else {
+      summaryEl.innerHTML = `<span>📊 Seçilen: <strong>${data.hedefEczaneler.length}</strong> Eczane • Dağıtılan Kota: <strong>0</strong> Kutu</span>`;
+    }
+  }
+
+  if (syncQuantityInput && qtyEl && data.quotaSum > 0) {
+    qtyEl.value = String(data.quotaSum);
+    qtyEl.dispatchEvent(new Event('input', { bubbles: true }));
+  }
 }
 
-function setupHedefToggle(selectId, boxId, selectAllBtnClass, clearAllBtnClass, checklistSelector) {
+function renderPharmacyChecklist(containerSelector, nameAttr, prefix = 'ph', preserveSelection = false) {
+  const container = document.querySelector(containerSelector);
+  if (!container) return;
+
+  const prevState = {};
+  if (preserveSelection) {
+    container.querySelectorAll('.ph-quota-row').forEach(row => {
+      const cb = row.querySelector('input[type="checkbox"]');
+      const qInp = row.querySelector('.ph-quota-input');
+      if (cb && cb.value) {
+        prevState[cb.value] = {
+          checked: cb.checked,
+          quota: qInp ? qInp.value : ''
+        };
+      }
+    });
+  }
+
+  let excludedPhNorm = normPhNameClient(currentUser && currentUser.pharmacyName ? currentUser.pharmacyName : '');
+  if (prefix === 'admin') {
+    const adminOverride = (document.getElementById('adminOfferCreatorSelect')?.value || '').trim();
+    if (adminOverride) {
+      excludedPhNorm = normPhNameClient(adminOverride);
+    }
+  }
+
+  const sortedList = [...(globalPharmaciesList || [])]
+    .filter(p => p && p.name && normPhNameClient(p.name) !== excludedPhNorm)
+    .sort((a, b) => String(a.name).localeCompare(String(b.name), 'tr-TR'));
+
+  container.innerHTML = sortedList.map(p => {
+    const st = prevState[p.name] || { checked: false, quota: '' };
+    const checkedAttr = st.checked ? ' checked' : '';
+    const rowCls = st.checked ? 'ph-quota-row is-selected' : 'ph-quota-row';
+    const searchNorm = normPhNameClient(p.name);
+    return `
+      <div class="${rowCls}" data-phsearch="${escapeHtml(searchNorm)}">
+        <label class="ph-quota-label">
+          <input type="checkbox" name="${nameAttr}" value="${escapeHtml(p.name)}" class="ph-checkbox-item"${checkedAttr}>
+          <span class="ph-quota-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span>
+        </label>
+        <input type="number" min="1" step="1" inputmode="numeric" placeholder="Adet" value="${escapeHtml(st.quota)}" class="ph-quota-input" data-pharmacy="${escapeHtml(p.name)}" title="${escapeHtml(p.name)} için ayrılacak kutu adedi">
+      </div>
+    `;
+  }).join('');
+
+  if (!container.dataset.boundQuota) {
+    container.dataset.boundQuota = '1';
+    container.addEventListener('input', (e) => {
+      const qInp = e.target.closest('.ph-quota-input');
+      if (!qInp) return;
+      const row = qInp.closest('.ph-quota-row');
+      const cb = row ? row.querySelector('input[type="checkbox"]') : null;
+      const val = parseInt(qInp.value, 10) || 0;
+      if (val > 0 && cb) {
+        cb.checked = true;
+        row.classList.add('is-selected');
+      }
+      updateOfferQuotaSummary(prefix, true);
+    });
+
+    container.addEventListener('change', (e) => {
+      const cb = e.target.closest('input[type="checkbox"]');
+      if (!cb) return;
+      const row = cb.closest('.ph-quota-row');
+      const qInp = row ? row.querySelector('.ph-quota-input') : null;
+      if (cb.checked) {
+        if (row) row.classList.add('is-selected');
+      } else {
+        if (row) row.classList.remove('is-selected');
+        if (qInp) qInp.value = '';
+      }
+      updateOfferQuotaSummary(prefix, true);
+    });
+  }
+
+  updateOfferQuotaSummary(prefix, preserveSelection);
+}
+
+function setupHedefToggle(selectId, boxId, selectAllBtnClass, clearAllBtnClass, checklistSelector, searchInputId, prefix) {
   const select = document.getElementById(selectId);
   const box = document.getElementById(boxId);
   if (!select || !box) return;
+  if (select.dataset.boundHedef) return;
+  select.dataset.boundHedef = '1';
 
   select.addEventListener('change', () => {
     box.style.display = select.value === '1' ? 'block' : 'none';
@@ -3244,21 +3578,45 @@ function setupHedefToggle(selectId, boxId, selectAllBtnClass, clearAllBtnClass, 
   const selectAllBtn = document.querySelector(selectAllBtnClass);
   if (selectAllBtn) {
     selectAllBtn.addEventListener('click', () => {
-      document.querySelectorAll(`${checklistSelector} input[type="checkbox"]`).forEach(cb => cb.checked = true);
+      document.querySelectorAll(`${checklistSelector} .ph-quota-row`).forEach(row => {
+        if (row.style.display === 'none') return;
+        const cb = row.querySelector('input[type="checkbox"]');
+        if (cb) cb.checked = true;
+        row.classList.add('is-selected');
+      });
+      updateOfferQuotaSummary(prefix, false);
     });
   }
 
   const clearAllBtn = document.querySelector(clearAllBtnClass);
   if (clearAllBtn) {
     clearAllBtn.addEventListener('click', () => {
-      document.querySelectorAll(`${checklistSelector} input[type="checkbox"]`).forEach(cb => cb.checked = false);
+      document.querySelectorAll(`${checklistSelector} .ph-quota-row`).forEach(row => {
+        const cb = row.querySelector('input[type="checkbox"]');
+        const qInp = row.querySelector('.ph-quota-input');
+        if (cb) cb.checked = false;
+        if (qInp) qInp.value = '';
+        row.classList.remove('is-selected');
+      });
+      updateOfferQuotaSummary(prefix, false);
+    });
+  }
+
+  const searchInp = searchInputId ? document.getElementById(searchInputId) : null;
+  if (searchInp) {
+    searchInp.addEventListener('input', () => {
+      const q = normPhNameClient(searchInp.value);
+      document.querySelectorAll(`${checklistSelector} .ph-quota-row`).forEach(row => {
+        const hay = row.getAttribute('data-phsearch') || '';
+        row.style.display = (!q || hay.includes(q)) ? 'flex' : 'none';
+      });
     });
   }
 }
 
 // Hedef Seçicileri Bağla
-setupHedefToggle('adminOfferHedef', 'adminOfferOzelEczanelerBox', '.btn-check-all-admin', '.btn-clear-all-admin', '.admin-pharmacy-checklist');
-setupHedefToggle('offerHedef', 'offerOzelEczanelerBox', '.btn-check-all-ph', '.btn-clear-all-ph', '.ph-pharmacy-checklist');
+setupHedefToggle('adminOfferHedef', 'adminOfferOzelEczanelerBox', '.btn-check-all-admin', '.btn-clear-all-admin', '.admin-pharmacy-checklist', 'adminOzelPhSearch', 'admin');
+setupHedefToggle('offerHedef', 'offerOzelEczanelerBox', '.btn-check-all-ph', '.btn-clear-all-ph', '.ph-pharmacy-checklist', 'phOzelPhSearch', 'ph');
 
 // Eczane Listesini Çek
 loadPharmaciesForOffers();

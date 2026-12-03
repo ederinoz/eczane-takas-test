@@ -527,14 +527,52 @@ const server = http.createServer(async (req, res) => {
     return sendJson(200, { success: true, count: myOffers.length, offers: myOffers });
   }
 
-  // 1.1. Eczane Listesi (Hedef Eczane Seçimi İçin)
+  // 1.1. Eczane Listesi (Hedef Eczane Seçimi & Admin Başka Eczane Adına Teklif İçin Tüm Grup Eczaneleri)
   if (req.method === 'GET' && pathname === '/api/pharmacies') {
+    const seen = new Set();
+    const merged = [];
+    const addPh = (rawObj) => {
+      if (!rawObj) return;
+      const rawName = String(typeof rawObj === 'object' ? (rawObj.name || rawObj.pharmacyName || '') : rawObj)
+        .replace(/\s*\(Admin\)\s*/i, '')
+        .trim();
+      if (!rawName) return;
+      const key = rawName.toLocaleLowerCase('tr-TR');
+      if (seen.has(key)) return;
+      seen.add(key);
+      merged.push({
+        id: (typeof rawObj === 'object' && rawObj.id) ? rawObj.id : merged.length + 1,
+        name: rawName,
+        ...(typeof rawObj === 'object' && rawObj.gln ? { gln: rawObj.gln } : {})
+      });
+    };
+
     const phFile = path.join(__dirname, 'data', 'eczanetakas_pharmacies.json');
     if (fs.existsSync(phFile)) {
-      const list = JSON.parse(fs.readFileSync(phFile, 'utf8'));
-      return sendJson(200, { pharmacies: list });
+      try {
+        const list = JSON.parse(fs.readFileSync(phFile, 'utf8'));
+        if (Array.isArray(list)) list.forEach(addPh);
+      } catch (e) {}
     }
-    return sendJson(200, { pharmacies: [] });
+    const memFile = path.join(__dirname, 'data', 'official_members.json');
+    if (fs.existsSync(memFile)) {
+      try {
+        const mData = JSON.parse(fs.readFileSync(memFile, 'utf8'));
+        const mArr = Array.isArray(mData) ? mData : (mData.members || []);
+        mArr.forEach(addPh);
+      } catch (e) {}
+    }
+    const usrFile = path.join(__dirname, 'data', 'users.json');
+    if (fs.existsSync(usrFile)) {
+      try {
+        const uArr = JSON.parse(fs.readFileSync(usrFile, 'utf8'));
+        if (Array.isArray(uArr)) {
+          uArr.filter(u => !u.status || u.status === 'APPROVED').forEach(addPh);
+        }
+      } catch (e) {}
+    }
+
+    return sendJson(200, { pharmacies: merged });
   }
 
   // 1.2. Eczanetakas 2.127 Resmi Ürün Listesi
@@ -589,8 +627,15 @@ const server = http.createServer(async (req, res) => {
 
     try {
       const body = await parseJsonBody(req);
+      const rawOverride = (session.role === 'admin' && typeof body.creatorPharmacyOverride === 'string')
+        ? body.creatorPharmacyOverride.trim()
+        : '';
+      const effectiveCreator = rawOverride || session.pharmacyName;
+
       const newOffer = createOffer({
-        pharmacyName: session.pharmacyName,
+        pharmacyName: effectiveCreator,
+        createdByAdmin: Boolean(rawOverride && rawOverride.toLowerCase() !== (session.pharmacyName || '').toLowerCase()),
+        createdByAdminPharmacy: rawOverride ? session.pharmacyName : undefined,
         product: body.product,
         quantity: body.quantity,
         targetQuantity: body.targetQuantity,
@@ -605,6 +650,7 @@ const server = http.createServer(async (req, res) => {
         baremler: body.baremler,
         hedef: body.hedef,
         hedefEczaneler: body.hedefEczaneler,
+        hedefKotalar: body.hedefKotalar,
         note: body.note
       });
       return sendJson(201, { success: true, message: 'Teklif başarıyla oluşturuldu ve gruba açıldı', offer: newOffer });
