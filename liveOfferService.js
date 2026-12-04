@@ -10,6 +10,59 @@ let cachedCookies = null;
 let cookieExpiresAt = 0;
 let lastFetchTime = 0;
 let cachedOffers = [];
+let cachedProductNames = null;
+
+function parseTrPriceLive(valStr) {
+  if (!valStr) return 0;
+  let clean = String(valStr).replace(/[₺\s]/g, '').trim();
+  const m = clean.match(/([0-9]+[0-9.,]*)/);
+  if (!m) return 0;
+  clean = m[1];
+  if (clean.includes('.') && clean.includes(',')) {
+    if (clean.lastIndexOf(',') > clean.lastIndexOf('.')) {
+      clean = clean.replace(/\./g, '').replace(',', '.');
+    } else {
+      clean = clean.replace(/,/g, '');
+    }
+  } else if (clean.includes(',')) {
+    clean = clean.replace(',', '.');
+  } else if (/^\d{1,3}(\.\d{3})+$/.test(clean)) {
+    clean = clean.replace(/\./g, '');
+  }
+  return parseFloat(clean) || 0;
+}
+
+function expandTruncatedProductLive(name) {
+  const str = String(name || '').trim();
+  if (!str.endsWith('...')) return str;
+  if (!cachedProductNames) {
+    cachedProductNames = [];
+    const seen = new Set();
+    for (const fn of ['eczanetakas_products.json', 'products_catalog.json']) {
+      const fp = path.join(config.dataDir, fn);
+      if (!fs.existsSync(fp)) continue;
+      try {
+        const arr = JSON.parse(fs.readFileSync(fp, 'utf8'));
+        for (const it of arr) {
+          const nm = String(it.name || '').trim();
+          const up = nm.toLocaleUpperCase('tr-TR');
+          if (nm && !seen.has(up)) {
+            seen.add(up);
+            cachedProductNames.push({ raw: nm, upper: up });
+          }
+        }
+      } catch (e) {}
+    }
+  }
+  const prefix = str.slice(0, -3).trim().toLocaleUpperCase('tr-TR');
+  if (prefix.length < 5) return str;
+  const matches = cachedProductNames.filter(p => p.upper.startsWith(prefix));
+  if (matches.length > 0) {
+    matches.sort((a, b) => a.raw.length - b.raw.length);
+    return matches[0].raw;
+  }
+  return str;
+}
 
 /**
  * Oturum çerezini alır veya yeniler
@@ -92,17 +145,18 @@ async function fetchLiveOffersFromSite(maxPages = 3, force = false) {
 
         const cells = Array.from(rowContent.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)).map(m => m[1].replace(/<[^>]+>/g, '').trim());
 
-        // [0: No, 1: Ürün Adı, 2: Kalan, 3: Veren Eczane, 4: Miad, 5: Depo Fiyatı, 6: Satış Fiyatı, 7: Tarih, 8: İşlem]
-        const titleMatch = rowContent.match(/<span\s+title="([^"]+)"/i);
-        const product = titleMatch ? titleMatch[1].trim() : (cells[1] || `Teklif #${id}`);
+        // [0: No, 1: Ürün Adı, 2: Kalan, 3: Veren Eczane, 4: Miad, 5: Depo Fiyatı, 6: Satış Fiyatı, 7: Tarih, 8: İşlem/Not]
+        const titleMatch = rowContent.match(/<(?:span|div|a)[^>]*\b(?:data-bs-original-title|data-original-title|title)=["']([^"']+)["']/i);
+        const rawProd = titleMatch ? titleMatch[1].trim() : (cells[1] || `Teklif #${id}`);
+        const product = expandTruncatedProductLive(rawProd);
         const kalan = parseInt(cells[2] || '1', 10);
         const creatorPharmacy = cells[3] || 'Grup Eczanesi';
         
         let rawExpiry = cells[4] || '2027-12-31';
         let expiry = rawExpiry.split('\n')[0].replace(/\r/g, '').trim();
 
-        const depoPrice = parseFloat((cells[5] || '').replace(/[₺\s]/g, '').replace(',', '.')) || 0;
-        const salePrice = parseFloat((cells[6] || '').replace(/[₺\s]/g, '').replace(',', '.')) || 0;
+        const depoPrice = parseTrPriceLive(cells[5]);
+        const salePrice = parseTrPriceLive(cells[6]);
         const date = cells[7] || new Date().toISOString().split('T')[0];
 
         // Barem notu
@@ -112,7 +166,10 @@ async function fetchLiveOffersFromSite(maxPages = 3, force = false) {
           const ruleMatch = (cells[6] || '').match(/\(\d+\s*\+\s*\d+\)/);
           if (ruleMatch) discountRule = ruleMatch[0];
         }
-        const note = (cells[8] || '').trim();
+        let note = (cells[8] || '').trim();
+        if (/^(?:Düzenle|Sil|\s|\r|\n)+$/i.test(note)) {
+          note = '';
+        }
 
         allOffers.push({
           id,
@@ -136,17 +193,31 @@ async function fetchLiveOffersFromSite(maxPages = 3, force = false) {
   }
 
   if (allOffers.length > 0) {
-    // Yerel olarak açılan teklifler varsa (ID >= 4000) onları da en başa koru
+    // Yalnızca yeni portalda yerel olarak açılmış (createdInNewPortal === true) teklifleri en başa koru ve ID mükerrerliğini önle
     const localOffersPath = path.join(config.dataDir, 'active_offers.json');
     let localCustomOffers = [];
     if (fs.existsSync(localOffersPath)) {
       try {
         const localList = JSON.parse(fs.readFileSync(localOffersPath, 'utf8'));
-        localCustomOffers = localList.filter(o => parseInt(o.id, 10) >= 4000);
+        localCustomOffers = localList.filter(o => o && o.createdInNewPortal === true);
       } catch (err) {}
     }
 
-    const merged = [...localCustomOffers, ...allOffers];
+    const seenIds = new Set();
+    const merged = [];
+    for (const item of [...localCustomOffers, ...allOffers]) {
+      if (!item || !item.id) continue;
+      const key = String(item.id);
+      if (seenIds.has(key)) continue;
+      seenIds.add(key);
+      merged.push(item);
+    }
+    merged.sort((a, b) => {
+      const aPortal = a.createdInNewPortal ? 1 : 0;
+      const bPortal = b.createdInNewPortal ? 1 : 0;
+      if (aPortal !== bPortal) return bPortal - aPortal;
+      return (parseInt(b.id, 10) || 0) - (parseInt(a.id, 10) || 0);
+    });
     cachedOffers = merged;
     lastFetchTime = Date.now();
 

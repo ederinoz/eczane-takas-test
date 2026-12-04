@@ -4448,7 +4448,7 @@ async function fetchMyOffers(force = false) {
     const res = await fetch('/api/pharmacy/my-offers', { headers: authHeaders() });
     if (res.ok) {
       const data = await res.json();
-      if (data.offers && data.offers.length > 0) {
+      if (Array.isArray(data.offers)) {
         myOffersCache = data.offers;
         renderMyOffers();
         return;
@@ -4465,11 +4465,11 @@ function renderMyOffers(filterQuery = '') {
   const cleanMyName = (currentUser.pharmacyName || '').replace(/\s*\(Admin\)\s*/i, '').toLowerCase().trim();
   const isAdmin = currentUser.role === 'admin';
 
-  // myOffersCache veya pazar yeri tekliflerini birleştir
+  // Güncel pazar yeri tekliflerini (anlık kalan/rez değerleri) öncelikli olarak myOffersCache ile birleştir
   const combined = [];
   const seenIds = new Set();
   
-  [...(myOffersCache || []), ...(currentMarketOffers || [])].forEach(o => {
+  [...(currentMarketOffers || []), ...(myOffersCache || [])].forEach(o => {
     if (o && o.id && !seenIds.has(String(o.id))) {
       seenIds.add(String(o.id));
       combined.push(o);
@@ -5728,12 +5728,13 @@ async function fetchUserDepoCredentials(prefix = 'admin') {
     const passInput = document.getElementById(prefix === 'admin' ? 'adminSelcukPass' : 'phSelcukPass');
     const badge = document.getElementById(prefix === 'admin' ? 'adminSelcukBadge' : 'phSelcukBadge');
 
-    if (userInput && selcuk.username) userInput.value = selcuk.username;
-    if (passInput && selcuk.password) passInput.value = selcuk.password;
+    if (userInput) userInput.value = selcuk.username || '';
+    if (passInput) passInput.value = selcuk.password || '';
     if (badge) {
-      badge.innerText = selcuk.status === 'CONNECTED' ? '● Aktif / Bağlı' : '● Hazır';
-      badge.style.background = '#e8fff3';
-      badge.style.color = '#50cd89';
+      const hasSelcuk = Boolean(selcuk.username);
+      badge.innerText = hasSelcuk ? (selcuk.status === 'CONNECTED' ? '● Aktif / Bağlı' : '● Hazır') : '○ Tanımlı Değil';
+      badge.style.background = hasSelcuk ? '#e8fff3' : '#f1f5f9';
+      badge.style.color = hasSelcuk ? '#50cd89' : '#64748b';
     }
 
     // Alliance Healthcare alanları
@@ -5742,15 +5743,14 @@ async function fetchUserDepoCredentials(prefix = 'admin') {
     const alPassInput = document.getElementById(prefix === 'admin' ? 'adminAlliancePass' : 'phAlliancePass');
     const alBadge = document.getElementById(prefix === 'admin' ? 'adminAllianceBadge' : 'phAllianceBadge');
 
-    if (alCodeInput && (alliance.pharmacyCode || alliance.eczaneKodu)) {
-      alCodeInput.value = alliance.pharmacyCode || alliance.eczaneKodu;
-    }
-    if (alUserInput && alliance.username) alUserInput.value = alliance.username;
-    if (alPassInput && alliance.password) alPassInput.value = alliance.password;
+    if (alCodeInput) alCodeInput.value = alliance.pharmacyCode || alliance.eczaneKodu || '';
+    if (alUserInput) alUserInput.value = alliance.username || '';
+    if (alPassInput) alPassInput.value = alliance.password || '';
     if (alBadge) {
-      alBadge.innerText = alliance.status === 'CONNECTED' ? '● Aktif / Bağlı' : '● Hazır';
-      alBadge.style.background = '#e8fff3';
-      alBadge.style.color = '#50cd89';
+      const hasAlliance = Boolean(alliance.username);
+      alBadge.innerText = hasAlliance ? (alliance.status === 'CONNECTED' ? '● Aktif / Bağlı' : '● Hazır') : '○ Tanımlı Değil';
+      alBadge.style.background = hasAlliance ? '#e8fff3' : '#f1f5f9';
+      alBadge.style.color = hasAlliance ? '#50cd89' : '#64748b';
     }
 
     // İskoop alanları
@@ -5758,12 +5758,13 @@ async function fetchUserDepoCredentials(prefix = 'admin') {
     const iskPassInput = document.getElementById(prefix === 'admin' ? 'adminIskoopPass' : 'phIskoopPass');
     const iskBadge = document.getElementById(prefix === 'admin' ? 'adminIskoopBadge' : 'phIskoopBadge');
 
-    if (iskUserInput && iskoop.username) iskUserInput.value = iskoop.username;
-    if (iskPassInput && iskoop.password) iskPassInput.value = iskoop.password;
+    if (iskUserInput) iskUserInput.value = iskoop.username || '';
+    if (iskPassInput) iskPassInput.value = iskoop.password || '';
     if (iskBadge) {
-      iskBadge.innerText = iskoop.status === 'CONNECTED' ? '● Aktif / Bağlı' : '● Hazır';
-      iskBadge.style.background = '#e8fff3';
-      iskBadge.style.color = '#50cd89';
+      const hasIskoop = Boolean(iskoop.username);
+      iskBadge.innerText = hasIskoop ? (iskoop.status === 'CONNECTED' ? '● Aktif / Bağlı' : '● Hazır') : '○ Tanımlı Değil';
+      iskBadge.style.background = hasIskoop ? '#e8fff3' : '#f1f5f9';
+      iskBadge.style.color = hasIskoop ? '#50cd89' : '#64748b';
     }
   } catch (err) {
     console.error('Depo kimlik bilgisi yükleme hatası:', err);

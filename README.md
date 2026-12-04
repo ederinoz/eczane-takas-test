@@ -29,9 +29,9 @@ Sistemde 30 eczanenin tamamı ve Yönetici (Admin) hesabı tanımlıdır:
 
 * **Yönetici Girişi:**
   - **E-Posta:** `soguksuecz@gmail.com`
-  - **Şifre:** `admin` veya `Golf55`
+  - **Şifre:** Yöneticiye tanımlı şifre (`55100` veya `.env` şifresi)
 * **Eczane Girişi:**
-  - Herhangi bir eczane adı seçilerek doğrudan şifresiz/hızlı giriş yapılabilir veya listeden eczane kartına tıklanabilir.
+  - Her eczane kayıtlı e-posta adresi ve kendine özel şifresi ile güvenli giriş yapar.
 
 ---
 

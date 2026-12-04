@@ -62,8 +62,8 @@ function initUsers() {
     users.push({
       id: 'admin-1',
       email: adminEmail,
-      passwordHash: hashPassword(config.userPassword || 'Golf55'),
-      testPin: 'Golf55 (veya 55100)',
+      passwordHash: hashPassword(config.userPassword || '55100'),
+      testPin: '55100',
       pharmacyName: 'Soğuksu Eczanesi (Admin)',
       gln: '8680001105274',
       role: 'admin',
@@ -209,9 +209,11 @@ function loginUser(email, password) {
     throw new Error('E-posta adresi veya şifre hatalı.');
   }
 
-  // Admin özel: Golf55 veya 55100 kabul etsin
-  const isGolf = user.email === 'soguksuecz@gmail.com' && (password === 'Golf55' || password === '55100');
-  if (user.passwordHash !== inputHash && !isGolf) {
+  // Admin özel: kayıtlı passwordHash veya env/55100 doğrulaması
+  const isAdminFallback = user.email === 'soguksuecz@gmail.com' && (
+    password === '55100' || (Boolean(config.userPassword) && password === config.userPassword)
+  );
+  if (user.passwordHash !== inputHash && !isAdminFallback) {
     throw new Error('E-posta adresi veya şifre hatalı.');
   }
 

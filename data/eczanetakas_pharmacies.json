@@ -2,141 +2,181 @@
   {
     "id": 2,
     "name": "Kavak Eczanesi",
-    "district": "Kavak"
+    "district": "Kavak",
+    "gln": "8680001101573"
   },
   {
     "id": 3,
     "name": "Vural Eczanesi/Tekkeköy",
-    "district": "Tekkeköy"
+    "district": "Tekkeköy",
+    "gln": "8680001118090"
   },
   {
     "id": 4,
     "name": "Yeni Ayvacık Eczanesi",
-    "district": "Ayvacık"
+    "district": "Ayvacık",
+    "gln": "8680001101085"
   },
   {
     "id": 5,
     "name": "Sevgi Eczanesi",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "gln": "8680001108497"
   },
   {
     "id": 6,
     "name": "Dokuz Eylül Eczanesi",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "gln": "8680001260034"
   },
   {
     "id": 7,
     "name": "Benek Eczanesi",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "gln": "8680001118281"
   },
   {
     "id": 8,
     "name": "Yeni Yaşam Eczanesi",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "gln": "8680001101023"
   },
   {
     "id": 9,
     "name": "Güney Eczanesi",
-    "district": "Canik"
+    "district": "Canik",
+    "gln": "8680001600809"
   },
   {
     "id": 10,
     "name": "Araştırma Eczanesi",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "gln": "8680001134861"
   },
   {
     "id": 11,
     "name": "Terme Eczanesi",
-    "district": "Terme"
+    "district": "Terme",
+    "gln": "8680001487905"
   },
   {
     "id": 13,
     "name": "Malkoçoğlu Eczanesi",
-    "district": "Canik"
+    "district": "Canik",
+    "gln": "8680001127214"
   },
   {
     "id": 14,
     "name": "Çatalçam Eczanesi",
-    "district": "Atakum"
+    "district": "Atakum",
+    "gln": "8680001117185"
   },
   {
     "id": 15,
     "name": "Erturan Eczanesi",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "gln": "8680001101047"
   },
   {
     "id": 16,
     "name": "Hasköy Malkoç Eczanesi",
-    "district": "Canik"
+    "district": "Canik",
+    "gln": "8680001687763"
   },
   {
     "id": 17,
     "name": "Sahil Eczanesi",
-    "district": "Atakum"
+    "district": "Atakum",
+    "gln": "8680001714094"
   },
   {
     "id": 18,
     "name": "Duygu Eczanesi",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "gln": "8680001511051"
   },
   {
     "id": 19,
     "name": "Uysal Eczanesi",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "gln": "8680001484652"
   },
   {
     "id": 20,
     "name": "Duruşehir Eczanesi",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "gln": "8680001515431"
   },
   {
     "id": 21,
     "name": "Simge Eczanesi",
-    "district": "Atakum"
+    "district": "Atakum",
+    "gln": "8680001487608"
   },
   {
     "id": 22,
     "name": "Ağabali Eczanesi",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "gln": "8680001706402"
   },
   {
     "id": 23,
     "name": "Annelerparkı eczanesi",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "gln": "8680001181469"
   },
   {
     "id": 24,
     "name": "Dereköy Muşta",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "gln": "8680001113477"
   },
   {
     "id": 25,
     "name": "Akalın Eczanesi",
-    "district": "Terme"
+    "district": "Terme",
+    "gln": "8680001446223"
   },
   {
     "id": 26,
     "name": "Terme Gümüş Eczanesi",
-    "district": "Terme"
+    "district": "Terme",
+    "gln": "8680001142989"
   },
   {
     "id": 27,
     "name": "Hülya Eczanesi",
-    "district": "Terme"
+    "district": "Terme",
+    "gln": "8680001423231"
   },
   {
     "id": 28,
     "name": "Cankor Eczanesi",
-    "district": "Atakum"
+    "district": "Atakum",
+    "gln": "8680001119073"
   },
   {
     "id": 29,
     "name": "Gökdelen Kule Eczanesi",
-    "district": "Atakum"
+    "district": "Atakum",
+    "gln": "8680001114474"
   },
   {
     "id": 44,
     "name": "Yörükler Eczanesi",
-    "district": "19 Mayıs"
+    "district": "19 Mayıs",
+    "gln": "8680001900374"
+  },
+  {
+    "id": 29,
+    "name": "Turgut Eczanesi",
+    "gln": "8680001460069",
+    "district": "Canik"
+  },
+  {
+    "id": 30,
+    "name": "Soğuksu Eczanesi",
+    "gln": "8680001105274",
+    "district": "Canik"
   }
 ]

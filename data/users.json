@@ -3,7 +3,7 @@
     "id": "admin-1",
     "email": "soguksuecz@gmail.com",
     "passwordHash": "51a413f4345fe42ab1c28483c0a19c0ff7b04d23651871527be250933dcd27ed",
-    "testPin": "Golf55 (veya 55100)",
+    "testPin": "55100",
     "pharmacyName": "Soğuksu Eczanesi (Admin)",
     "gln": "8680001105274",
     "role": "admin",

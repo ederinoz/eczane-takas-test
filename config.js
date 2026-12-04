@@ -29,7 +29,7 @@ module.exports = {
   port: process.env.PORT || 3000,
   siteUrl: process.env.SITE_URL || 'https://eczanetakas.com',
   userEmail: process.env.USER_EMAIL || 'soguksuecz@gmail.com',
-  userPassword: process.env.USER_PASSWORD || 'Golf55',
+  userPassword: process.env.USER_PASSWORD || '',
   chromePath: getChromePath(),
   headless: process.env.HEADLESS === 'true',
   dataDir: path.join(__dirname, 'data'),

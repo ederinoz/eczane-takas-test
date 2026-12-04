@@ -1,30 +1,5 @@
 [
   {
-    "id": "4013",
-    "product": "AUGMENTIN BID 1000 MG 14 TB (TEST)",
-    "kalan": 100,
-    "targetQuantity": 100,
-    "acilan": 100,
-    "rez": 0,
-    "gond": 0,
-    "tam": 0,
-    "durum": "AKTİF",
-    "minAlim": 1,
-    "creatorPharmacy": "Çamlık Eczanesi",
-    "expiry": "2027-12-31",
-    "depoPrice": 120,
-    "salePrice": 100,
-    "alimSarti": "",
-    "komisyonOrani": 0,
-    "baremler": [],
-    "hedef": 0,
-    "hedefEczaneler": [],
-    "note": "100 kutu hedefli test teklifi",
-    "discountRule": "(10+2 Barem)",
-    "date": "2026-11-30",
-    "createdAt": 1796042604771
-  },
-  {
     "id": "3945",
     "product": "FITO 40 GR KREM",
     "creatorPharmacy": "Soğuksu Eczanesi",
@@ -86,7 +61,7 @@
   },
   {
     "id": "3924",
-    "product": "BETASERC 24 MG 100 ...",
+    "product": "BETASERC 24 MG 100 TB",
     "creatorPharmacy": "Soğuksu Eczanesi",
     "durum": "PASİF",
     "acilan": 5,
@@ -106,7 +81,7 @@
   },
   {
     "id": "3920",
-    "product": "DUPHASTON 10 MG 20 ...",
+    "product": "DUPHASTON 10 MG 20 TB.",
     "creatorPharmacy": "Soğuksu Eczanesi",
     "durum": "PASİF",
     "acilan": 5,
@@ -126,7 +101,7 @@
   },
   {
     "id": "3910",
-    "product": "DUPHASTON 10 MG 20 ...",
+    "product": "DUPHASTON 10 MG 20 TB.",
     "creatorPharmacy": "Soğuksu Eczanesi",
     "durum": "PASİF",
     "acilan": 100,
@@ -146,7 +121,7 @@
   },
   {
     "id": "3909",
-    "product": "BETASERC 24 MG 100 ...",
+    "product": "BETASERC 24 MG 100 TB",
     "creatorPharmacy": "Soğuksu Eczanesi",
     "durum": "AKTİF",
     "acilan": 50,
@@ -206,7 +181,7 @@
   },
   {
     "id": "3902",
-    "product": "BETASERC 24 MG 60 T...",
+    "product": "BETASERC 24 MG 60 TB",
     "creatorPharmacy": "Soğuksu Eczanesi",
     "durum": "PASİF",
     "acilan": 30,
@@ -226,7 +201,7 @@
   },
   {
     "id": "3900",
-    "product": "BETASERC 24 MG 100 ...",
+    "product": "BETASERC 24 MG 100 TB",
     "creatorPharmacy": "Soğuksu Eczanesi",
     "durum": "PASİF",
     "acilan": 80,
@@ -266,7 +241,7 @@
   },
   {
     "id": "3845",
-    "product": "GRIPIN 100 LU (NECI...",
+    "product": "GRIPIN 100 LU (NECIP AKAR)",
     "creatorPharmacy": "Soğuksu Eczanesi",
     "durum": "PASİF",
     "acilan": 1,
@@ -286,7 +261,7 @@
   },
   {
     "id": "3843",
-    "product": "GRIPIN 100 LU (NECI...",
+    "product": "GRIPIN 100 LU (NECIP AKAR)",
     "creatorPharmacy": "Soğuksu Eczanesi",
     "durum": "AKTİF",
     "acilan": 28,
@@ -306,7 +281,7 @@
   },
   {
     "id": "3759",
-    "product": "FIXDUAL 5 MG/10 MG ...",
+    "product": "FIXDUAL 5 MG/10 MG 30 TB",
     "creatorPharmacy": "Soğuksu Eczanesi",
     "durum": "PASİF",
     "acilan": 130,

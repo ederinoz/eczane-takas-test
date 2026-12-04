@@ -10,27 +10,27 @@ const { getProductByBarcode } = require('./productService');
 const cachePath = path.join(config.dataDir, 'depo_cache.json');
 const userCredsPath = path.join(config.dataDir, 'user_depo_credentials.json');
 
-// Varsayılan Selçuk Web Depo URL ve Bilgileri
+// Varsayılan Selçuk Web Depo URL ve Bilgileri (.env üzerinden okunur, kodda şifre tutulmaz)
 const DEFAULT_SELCUK_CONFIG = {
   url: 'https://webdepoyeni.selcukecza.com.tr/Login.aspx',
-  user: 'sel23003555384',
-  pass: 'selcuk1214'
+  user: process.env.SELCUK_USER || '',
+  pass: process.env.SELCUK_PASS || ''
 };
 
-// Varsayılan Alliance Healthcare (Cencora) URL ve Bilgileri
+// Varsayılan Alliance Healthcare (Cencora) URL ve Bilgileri (.env üzerinden okunur)
 const DEFAULT_ALLIANCE_CONFIG = {
   url: 'https://esiparisv2.alliance-healthcare.com.tr/Home/MainPage',
   quickOrderUrl: 'https://esiparisv2.alliance-healthcare.com.tr/Sales/QuickOrder',
-  pharmacyCode: '23538',
-  user: 'soguksu',
-  pass: 'soguksu55'
+  pharmacyCode: process.env.ALLIANCE_CODE || '',
+  user: process.env.ALLIANCE_USER || '',
+  pass: process.env.ALLIANCE_PASS || ''
 };
 
-// Varsayılan İskoop (İstanbul Ecza Koop) SAP e-Şube Bilgileri
+// Varsayılan İskoop (İstanbul Ecza Koop) SAP e-Şube Bilgileri (.env üzerinden okunur)
 const DEFAULT_ISKOOP_CONFIG = {
   portalUrl: 'https://esube.iskoop.org/irj/portal/',
-  user: 'i021757',
-  pass: 'iskoop1214'
+  user: process.env.ISKOOP_USER || '',
+  pass: process.env.ISKOOP_PASS || ''
 };
 
 function getCache() {
@@ -48,31 +48,55 @@ function saveCache(cache) {
   } catch (e) {}
 }
 
-function getUserCredentials(userId = 'default') {
-  const defaultCreds = {
-    selcuk: { enabled: true, username: DEFAULT_SELCUK_CONFIG.user, password: DEFAULT_SELCUK_CONFIG.pass, status: 'CONNECTED' },
-    alliance: { enabled: true, pharmacyCode: DEFAULT_ALLIANCE_CONFIG.pharmacyCode, username: DEFAULT_ALLIANCE_CONFIG.user, password: DEFAULT_ALLIANCE_CONFIG.pass, status: 'CONNECTED' },
+function getUserCredentials(userId = '') {
+  const emptyCreds = {
+    selcuk: { enabled: false, username: '', password: '', status: 'NOT_CONFIGURED' },
+    alliance: { enabled: false, pharmacyCode: '', username: '', password: '', status: 'NOT_CONFIGURED' },
     nevzat: { enabled: false, username: '', password: '', status: 'NOT_CONFIGURED' },
-    iskoop: { enabled: true, username: DEFAULT_ISKOOP_CONFIG.user, password: DEFAULT_ISKOOP_CONFIG.pass, status: 'CONNECTED' }
+    iskoop: { enabled: false, username: '', password: '', status: 'NOT_CONFIGURED' }
   };
-  if (fs.existsSync(userCredsPath)) {
+  const isAdminUser = userId === 'admin-1';
+  const adminEnvCreds = {
+    selcuk: DEFAULT_SELCUK_CONFIG.user
+      ? { enabled: true, username: DEFAULT_SELCUK_CONFIG.user, password: DEFAULT_SELCUK_CONFIG.pass, status: 'CONNECTED' }
+      : { ...emptyCreds.selcuk },
+    alliance: DEFAULT_ALLIANCE_CONFIG.user
+      ? { enabled: true, pharmacyCode: DEFAULT_ALLIANCE_CONFIG.pharmacyCode, username: DEFAULT_ALLIANCE_CONFIG.user, password: DEFAULT_ALLIANCE_CONFIG.pass, status: 'CONNECTED' }
+      : { ...emptyCreds.alliance },
+    nevzat: { ...emptyCreds.nevzat },
+    iskoop: DEFAULT_ISKOOP_CONFIG.user
+      ? { enabled: true, username: DEFAULT_ISKOOP_CONFIG.user, password: DEFAULT_ISKOOP_CONFIG.pass, status: 'CONNECTED' }
+      : { ...emptyCreds.iskoop }
+  };
+
+  if (fs.existsSync(userCredsPath) && userId) {
     try {
       const all = JSON.parse(fs.readFileSync(userCredsPath, 'utf-8'));
-      const found = all[userId] || all['admin-1'] || all['default'];
+      const found = all[userId];
       if (found) {
+        const base = isAdminUser ? adminEnvCreds : emptyCreds;
         return {
           ...found,
-          selcuk: { ...defaultCreds.selcuk, ...(found.selcuk || {}) },
-          alliance: { ...defaultCreds.alliance, ...(found.alliance || {}) },
-          iskoop: {
-            ...defaultCreds.iskoop,
-            ...(found.iskoop && found.iskoop.username ? found.iskoop : {})
-          }
+          selcuk: { ...base.selcuk, ...(found.selcuk || {}) },
+          alliance: { ...base.alliance, ...(found.alliance || {}) },
+          iskoop: { ...base.iskoop, ...(found.iskoop || {}) },
+          nevzat: { ...base.nevzat, ...(found.nevzat || {}) }
         };
       }
     } catch (e) {}
   }
-  return defaultCreds;
+  return isAdminUser ? adminEnvCreds : emptyCreds;
+}
+
+function getLookupCredentials(userId = '') {
+  const own = getUserCredentials(userId);
+  const adminFallback = getUserCredentials('admin-1');
+  return {
+    usedServerFallback: !(own.selcuk?.username || own.alliance?.username || own.iskoop?.username),
+    selcuk: (own.selcuk && own.selcuk.username) ? own.selcuk : adminFallback.selcuk,
+    alliance: (own.alliance && own.alliance.username) ? own.alliance : adminFallback.alliance,
+    iskoop: (own.iskoop && own.iskoop.username) ? own.iskoop : adminFallback.iskoop
+  };
 }
 
 function saveUserCredentials(userId, creds, pharmacyName = '') {
@@ -1411,6 +1435,7 @@ async function queryIskoopDepo(barcode, userCreds = null, forceRefresh = false) 
 
 module.exports = {
   getUserCredentials,
+  getLookupCredentials,
   saveUserCredentials,
   testSelcukLogin,
   querySelcukDepo,

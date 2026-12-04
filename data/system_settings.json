@@ -1,13 +1,13 @@
 {
   "miad": 60,
-  "azamialim": 75000,
+  "azamialim": 0,
   "alimengelle": false,
-  "azamisatim": 75000,
+  "azamisatim": 0,
   "satimengelle": false,
-  "smtpsunucu": "webmail.com",
-  "smtpuser": "user",
-  "smtppass": "1234",
-  "smtpbaglanti": "8800",
-  "smtpport": "1",
-  "updatedAt": "2026-11-07T13:52:00.000Z"
+  "smtpsunucu": "",
+  "smtpuser": "",
+  "smtppass": "",
+  "smtpbaglanti": "",
+  "smtpport": "",
+  "updatedAt": "2026-12-04T07:58:49.027Z"
 }

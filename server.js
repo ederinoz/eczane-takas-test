@@ -57,6 +57,7 @@ const { searchProducts, getProductByBarcode, getTotalCount } = require('./produc
 const { 
   querySelcukDepo, 
   getUserCredentials, 
+  getLookupCredentials,
   saveUserCredentials, 
   testSelcukLogin,
   testAllianceLogin,
@@ -1499,10 +1500,11 @@ const server = http.createServer(async (req, res) => {
 
   // ==================== DEPO ENTEGRASYONLARI (KULLANICI BAZLI) ====================
 
-  // Kullanıcının Depo Giriş Bilgilerini Getir
+  // Kullanıcının Depo Giriş Bilgilerini Getir (Yalnızca Kendi Hesabı)
   if (req.method === 'GET' && pathname === '/api/user/depo-credentials') {
     const session = getSessionFromReq(req);
-    const userId = session ? (session.userId || session.id) : 'admin-1';
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir.' });
+    const userId = session.userId || session.id;
     const creds = getUserCredentials(userId);
     return sendJson(200, creds);
   }
@@ -1511,8 +1513,9 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && pathname === '/api/user/depo-credentials') {
     try {
       const session = getSessionFromReq(req);
-      const userId = session ? (session.userId || session.id) : 'admin-1';
-      const pharmacyName = session ? session.pharmacyName : 'Soğuksu Eczanesi';
+      if (!session) return sendJson(401, { success: false, error: 'Oturum açmanız gerekmektedir.' });
+      const userId = session.userId || session.id;
+      const pharmacyName = session.pharmacyName || 'Eczane';
 
       const body = await parseJsonBody(req);
       const saved = saveUserCredentials(userId, body, pharmacyName);
@@ -1524,6 +1527,8 @@ const server = http.createServer(async (req, res) => {
 
   // Depo Bağlantısını Test Et (Selçuk / Alliance / İskoop)
   if (req.method === 'POST' && pathname === '/api/user/test-depo-connection') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { success: false, error: 'Oturum açmanız gerekmektedir.' });
     try {
       const body = await parseJsonBody(req);
       const warehouse = body.warehouse || body.depoType || 'selcuk';
@@ -1548,24 +1553,30 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && pathname === '/api/depo/query-product') {
     try {
       const session = getSessionFromReq(req);
-      const userId = session ? (session.userId || session.id) : 'admin-1';
+      if (!session) return sendJson(401, { success: false, error: 'Oturum açmanız gerekmektedir.' });
+      const userId = session.userId || session.id;
+      const ownCreds = getUserCredentials(userId);
+      const lookupCreds = getLookupCredentials(userId);
 
-      const userCreds = getUserCredentials(userId);
       const body = await parseJsonBody(req);
       const barcode = body.barcode;
       const depoType = body.depoType || 'selcuk'; // 'selcuk' | 'alliance' | 'iskoop'
       if (!barcode) return sendJson(400, { success: false, error: 'Barkod girilmelidir.' });
 
       let result;
+      let usedOwnAccount = false;
       if (depoType === 'alliance') {
-        const allianceCreds = userCreds.alliance || {};
-        result = await queryAllianceDepo(barcode, allianceCreds, Boolean(body.forceRefresh));
+        usedOwnAccount = Boolean(ownCreds.alliance && ownCreds.alliance.username);
+        result = await queryAllianceDepo(barcode, lookupCreds.alliance || {}, Boolean(body.forceRefresh));
       } else if (depoType === 'iskoop') {
-        const iskoopCreds = userCreds.iskoop || {};
-        result = await queryIskoopDepo(barcode, iskoopCreds, Boolean(body.forceRefresh));
+        usedOwnAccount = Boolean(ownCreds.iskoop && ownCreds.iskoop.username);
+        result = await queryIskoopDepo(barcode, lookupCreds.iskoop || {}, Boolean(body.forceRefresh));
       } else {
-        const selcukCreds = userCreds.selcuk || {};
-        result = await querySelcukDepo(barcode, selcukCreds, Boolean(body.forceRefresh));
+        usedOwnAccount = Boolean(ownCreds.selcuk && ownCreds.selcuk.username);
+        result = await querySelcukDepo(barcode, lookupCreds.selcuk || {}, Boolean(body.forceRefresh));
+      }
+      if (result && session.role !== 'admin' && !usedOwnAccount) {
+        result = { ...result, connectedUser: 'Ortak Katalog / Depo', source: String(result.source || '').replace(/\([^)]*\)/g, '(Ortak Depo)') };
       }
       return sendJson(200, { success: true, data: result });
     } catch (e) {
@@ -1573,8 +1584,10 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // 4. API: Siteden Verileri Çek ve Yenile (Admin Only)
+  // 4. API: Siteden Verileri Çek ve Yenile
   if (req.method === 'POST' && pathname === '/api/refresh') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { success: false, error: 'Oturum açmanız gerekmektedir.' });
     const isRender = Boolean(process.env.RENDER);
     const scraperPath = path.join(__dirname, 'scraper.js');
 

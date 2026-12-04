@@ -31,102 +31,7 @@ function parsePriceString(valStr) {
 }
 
 /**
- * 04_acilan_teklifler.html'den mevcut teklifleri parse eder
- */
-function parseOffersFromHtml() {
-  const htmlPath = path.join(__dirname, 'debug', '04_acilan_teklifler.html');
-  if (!fs.existsSync(htmlPath)) return [];
-
-  const html = fs.readFileSync(htmlPath, 'utf-8');
-  const offers = [];
-
-  // tr regex
-  const rowRegex = /<tr\s+id="teklif(\d+)">([\s\S]*?)<\/tr>/gi;
-  let match;
-
-  while ((match = rowRegex.exec(html)) !== null) {
-    const id = match[1];
-    const rowContent = match[2];
-
-    // Ürün adı
-    let product = '';
-    const titleMatch = rowContent.match(/<span\s+title="([^"]+)"/i);
-    if (titleMatch) {
-      product = titleMatch[1].trim();
-    } else {
-      const urunMatch = rowContent.match(/<div class="urun">[\s\S]*?<span[^>]*>([\s\S]*?)<\/span>/i);
-      product = urunMatch ? urunMatch[1].replace(/<[^>]+>/g, '').trim() : `Teklif #${id}`;
-    }
-
-    // Kalan adet
-    let kalan = 0;
-    const kalanMatch = rowContent.match(/<\/td>\s*<td>\s*(\d+)\s*<\/td>/i);
-    if (kalanMatch) {
-      kalan = parseInt(kalanMatch[1], 10);
-    }
-
-    // Veren Eczane
-    let creatorPharmacy = '';
-    const eczaneMatch = rowContent.match(/<div class="eczane">[\s\S]*?<span[^>]*>([\s\S]*?)<\/span>/i);
-    if (eczaneMatch) {
-      creatorPharmacy = eczaneMatch[1].replace(/<[^>]+>/g, '').trim();
-    }
-
-    // Miad
-    let expiry = '';
-    const miadMatch = rowContent.match(/<div class="tarih">[\s\S]*?<span>\s*([0-9-]+)\s*<\/span>/i);
-    if (miadMatch) {
-      expiry = miadMatch[1].trim();
-    }
-
-    // Depo Fiyatı
-    let depoPrice = 0;
-    const depoMatch = rowContent.match(/<div class="fiyat">₺\s*([0-9.,]+)<\/div>/i);
-    if (depoMatch) {
-      depoPrice = parsePriceString(depoMatch[1]);
-    }
-
-    // Satış Fiyatı ve Barem Notu
-    let salePrice = 0;
-    let discountRule = '';
-    const saleMatch = rowContent.match(/<span class="product-title">₺\s*([0-9.,]+)<\/span>[\s\S]*?<small>([^<]*)<\/small>/i);
-    if (saleMatch) {
-      salePrice = parsePriceString(saleMatch[1]);
-      discountRule = saleMatch[2].trim();
-    } else {
-      const altFiyatMatch = rowContent.match(/<span class="product-title">₺\s*([0-9.,]+)<\/span>/i);
-      if (altFiyatMatch) {
-        salePrice = parsePriceString(altFiyatMatch[1]);
-      }
-    }
-
-    // Eklenme Tarihi
-    let date = '';
-    const dateMatch = rowContent.match(/<small>([0-9]{4}-[0-9]{2}-[0-9]{2})<\/small>/i);
-    if (dateMatch) {
-      date = dateMatch[1];
-    }
-
-    if (id && product) {
-      offers.push({
-        id,
-        product,
-        kalan: kalan || 1,
-        creatorPharmacy: creatorPharmacy || 'Grup Eczanesi',
-        expiry: expiry || '2026-12-31',
-        depoPrice: depoPrice || (salePrice * 1.25),
-        salePrice: salePrice || 100,
-        discountRule: discountRule || '',
-        date: date || new Date().toISOString().split('T')[0]
-      });
-    }
-  }
-
-  return offers;
-}
-
-/**
- * Aktif teklifleri getirir (Dosyada yoksa HTML'den yükler)
+ * Aktif teklifleri getirir
  * Hedef: Özel teklifleri sadece ilgili eczanelere gösterir
  */
 function getActiveOffers(user = null) {
@@ -137,14 +42,6 @@ function getActiveOffers(user = null) {
       if (Array.isArray(data) && data.length > 0) list = data;
     } catch (e) {
       console.error('active_offers.json okuma hatası:', e);
-    }
-  }
-
-  if (list.length === 0) {
-    const parsed = parseOffersFromHtml();
-    if (parsed.length > 0) {
-      fs.writeFileSync(activeOffersPath, JSON.stringify(parsed, null, 2), 'utf-8');
-      list = parsed;
     }
   }
 
@@ -190,8 +87,8 @@ function createOffer({ pharmacyName, createdByAdmin, createdByAdminPharmacy, pro
 
   const offers = getActiveOffers();
   
-  // En yüksek ID'yi bulup +1 ver
-  let maxId = 4000;
+  // Yeni portal içi teklifleri 50001+ aralığından başlat (ana sitedeki 4000+ teklif ID'leriyle çakışmaması için)
+  let maxId = 50000;
   for (const o of offers) {
     const num = parseInt(o.id, 10);
     if (!isNaN(num) && num > maxId) maxId = num;
@@ -681,6 +578,7 @@ function cancelPurchase({ transactionKey, requestingPharmacy, isAdmin }) {
   tx.durum = 'İptal Edildi';
   tx.status = 'İptal Edildi';
   fs.writeFileSync(pendingQueuePath, JSON.stringify(pendingQueue, null, 2), 'utf-8');
+  reverseLiveBalancesForCancelledTx(tx);
 
   if (tx.teklifId && fs.existsSync(activeOffersPath)) {
     try {
@@ -732,6 +630,7 @@ function cancelShipment({ transactionKey, requestingPharmacy, isAdmin }) {
   tx.durum = 'İptal Edildi';
   tx.status = 'İptal Edildi';
   fs.writeFileSync(pendingQueuePath, JSON.stringify(pendingQueue, null, 2), 'utf-8');
+  reverseLiveBalancesForCancelledTx(tx);
 
   if (tx.teklifId && fs.existsSync(activeOffersPath)) {
     try {
@@ -799,6 +698,7 @@ function confirmDelivery({ transactionKey, buyerPharmacy, isAdmin }) {
   }).catch(() => {});
 
   fs.writeFileSync(pendingQueuePath, JSON.stringify(pendingQueue, null, 2), 'utf-8');
+  settleOfficialBalances(tx.buyer, tx.seller, tx.amount || 0, tx);
 
   // Teklif varsa gond -> tam aktar
   if (tx.teklifId && fs.existsSync(activeOffersPath)) {
@@ -848,6 +748,7 @@ function checkAutoApprovePendingShipments() {
         tx.approvalType = 'Sistem Tarafından Onaylandı';
         tx.approvedAt = new Date().toISOString();
         changed = true;
+        settleOfficialBalances(tx.buyer, tx.seller, tx.amount || 0, tx);
 
         syncFinalizedTransactionToMainSite(tx).then(syncInfo => {
           if (syncInfo && syncInfo.refCode) {
@@ -1107,14 +1008,17 @@ function updateLiveBalancesForTransaction(buyer, seller, amount, tx) {
     const data = JSON.parse(fs.readFileSync(balancesPath, 'utf-8'));
     if (!data.pharmacies) return;
 
-    let buyerP = data.pharmacies.find(p => p.name.toLowerCase() === buyer.toLowerCase());
-    let sellerP = data.pharmacies.find(p => p.name.toLowerCase() === seller.toLowerCase());
+    const bNorm = normName(buyer);
+    const sNorm = normName(seller);
+    let buyerP = data.pharmacies.find(p => normName(p.name) === bNorm);
+    let sellerP = data.pharmacies.find(p => normName(p.name) === sNorm);
 
     if (buyerP) {
       buyerP.pendingPayable = Math.round(((buyerP.pendingPayable || 0) + amount) * 100) / 100;
       buyerP.liveBalance = Math.round((buyerP.officialBalance + buyerP.pendingReceivable - buyerP.pendingPayable) * 100) / 100;
       buyerP.payableDetails = buyerP.payableDetails || [];
       buyerP.payableDetails.unshift({
+        txKey: tx.key || '',
         teklifId: tx.teklifId,
         seller: tx.seller,
         productName: tx.productName,
@@ -1129,6 +1033,7 @@ function updateLiveBalancesForTransaction(buyer, seller, amount, tx) {
       sellerP.liveBalance = Math.round((sellerP.officialBalance + sellerP.pendingReceivable - sellerP.pendingPayable) * 100) / 100;
       sellerP.receivableDetails = sellerP.receivableDetails || [];
       sellerP.receivableDetails.unshift({
+        txKey: tx.key || '',
         teklifId: tx.teklifId,
         buyer: tx.buyer,
         productName: tx.productName,
@@ -1148,28 +1053,88 @@ function updateLiveBalancesForTransaction(buyer, seller, amount, tx) {
   }
 }
 
+function removeDetailEntryFromList(list, tx) {
+  if (!Array.isArray(list) || !tx) return list || [];
+  let removed = false;
+  return list.filter(item => {
+    if (removed) return true;
+    if (tx.key && item.txKey && item.txKey === tx.key) {
+      removed = true;
+      return false;
+    }
+    if (String(item.teklifId || '') === String(tx.teklifId || '') &&
+        Number(item.quantity || 0) === Number(tx.quantity || 0) &&
+        Math.abs(Number(item.amount || 0) - Number(tx.amount || 0)) < 0.02) {
+      removed = true;
+      return false;
+    }
+    return true;
+  });
+}
+
+/**
+ * İptal edilen işlemde bekleyen borç/alacak bakiyesini geri alır (Sıfır Toplam Korunumu)
+ */
+function reverseLiveBalancesForCancelledTx(tx) {
+  if (!tx || !fs.existsSync(balancesPath)) return;
+  const amount = Number(tx.amount) || 0;
+  if (amount <= 0) return;
+  try {
+    const data = JSON.parse(fs.readFileSync(balancesPath, 'utf-8'));
+    if (!data.pharmacies) return;
+
+    const bNorm = normName(tx.buyer);
+    const sNorm = normName(tx.seller);
+    const buyerP = data.pharmacies.find(p => normName(p.name) === bNorm);
+    const sellerP = data.pharmacies.find(p => normName(p.name) === sNorm);
+
+    if (buyerP) {
+      buyerP.pendingPayable = Math.max(0, Math.round(((buyerP.pendingPayable || 0) - amount) * 100) / 100);
+      buyerP.liveBalance = Math.round((buyerP.officialBalance + buyerP.pendingReceivable - buyerP.pendingPayable) * 100) / 100;
+      buyerP.payableDetails = removeDetailEntryFromList(buyerP.payableDetails, tx);
+    }
+    if (sellerP) {
+      sellerP.pendingReceivable = Math.max(0, Math.round(((sellerP.pendingReceivable || 0) - amount) * 100) / 100);
+      sellerP.liveBalance = Math.round((sellerP.officialBalance + sellerP.pendingReceivable - sellerP.pendingPayable) * 100) / 100;
+      sellerP.receivableDetails = removeDetailEntryFromList(sellerP.receivableDetails, tx);
+    }
+
+    data.totalVolumeInFlight = Math.max(0, Math.round(((data.totalVolumeInFlight || 0) - amount) * 100) / 100);
+    data.lastCalculated = new Date().toISOString();
+    fs.writeFileSync(balancesPath, JSON.stringify(data, null, 2), 'utf-8');
+  } catch (e) {
+    console.error('İptal bakiye geri alma hatası:', e);
+  }
+}
+
 /**
  * Teslimat onaylandığında resmi bakiyeyi kalıcı aktarır
  */
-function settleOfficialBalances(buyer, seller, amount) {
+function settleOfficialBalances(buyer, seller, amount, tx = null) {
   if (!fs.existsSync(balancesPath)) return;
   try {
     const data = JSON.parse(fs.readFileSync(balancesPath, 'utf-8'));
     if (!data.pharmacies) return;
 
-    let buyerP = data.pharmacies.find(p => p.name.toLowerCase() === buyer.toLowerCase());
-    let sellerP = data.pharmacies.find(p => p.name.toLowerCase() === seller.toLowerCase());
+    const bNorm = normName(buyer);
+    const sNorm = normName(seller);
+    let buyerP = data.pharmacies.find(p => normName(p.name) === bNorm);
+    let sellerP = data.pharmacies.find(p => normName(p.name) === sNorm);
 
     if (buyerP) {
       buyerP.officialBalance = Math.round(((buyerP.officialBalance || 0) - amount) * 100) / 100;
+      buyerP.alinan = Math.round(((buyerP.alinan || 0) + amount) * 100) / 100;
       buyerP.pendingPayable = Math.max(0, Math.round(((buyerP.pendingPayable || 0) - amount) * 100) / 100);
       buyerP.liveBalance = Math.round((buyerP.officialBalance + buyerP.pendingReceivable - buyerP.pendingPayable) * 100) / 100;
+      if (tx) buyerP.payableDetails = removeDetailEntryFromList(buyerP.payableDetails, tx);
     }
 
     if (sellerP) {
       sellerP.officialBalance = Math.round(((sellerP.officialBalance || 0) + amount) * 100) / 100;
+      sellerP.gonderilen = Math.round(((sellerP.gonderilen || 0) + amount) * 100) / 100;
       sellerP.pendingReceivable = Math.max(0, Math.round(((sellerP.pendingReceivable || 0) - amount) * 100) / 100);
       sellerP.liveBalance = Math.round((sellerP.officialBalance + sellerP.pendingReceivable - sellerP.pendingPayable) * 100) / 100;
+      if (tx) sellerP.receivableDetails = removeDetailEntryFromList(sellerP.receivableDetails, tx);
     }
 
     data.totalVolumeInFlight = Math.max(0, Math.round(((data.totalVolumeInFlight || 0) - amount) * 100) / 100);
