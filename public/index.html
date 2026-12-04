@@ -2,9 +2,17 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>Eczane Takas BI & Üye Portalı</title>
-  <link rel="stylesheet" href="style.css?v=20261204_4">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Eczane Takas">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="style.css?v=20261204_5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -458,6 +466,9 @@
           <button id="btnToggleSidebar" class="btn-menu-toggle" title="Menüyü Göster/Gizle">
             <span>☰</span>
           </button>
+          <div class="mobile-app-brand-pill" onclick="navigateToTab('dashboard')">
+            <span class="mobile-app-brand-e">E</span>
+          </div>
           <div class="navbar-title-info">
             <h1 id="headerMainTitle" class="navbar-title">Eczane Takas BI & Yönetim Platformu</h1>
             <p id="headerSubtitle" class="navbar-subtitle">30 Eczane Mahsuplaşma, Ciro, Kârlılık ve İş Zekası Merkezi</p>
@@ -514,6 +525,28 @@
           </div>
         </div>
       </header>
+
+      <!-- MOBİL "ANA EKRANA UYGULAMA OLARAK EKLE" AKILLI BANNER (Sadece telefon tarayıcısında görünür, uygulama modunda gizlenir) -->
+      <div id="mobilePwaInstallBanner" class="mobile-pwa-banner" style="display: none;">
+        <div class="mobile-pwa-banner-left" onclick="triggerMobileAppInstall()">
+          <div class="mobile-pwa-app-icon">E</div>
+          <div>
+            <div class="mobile-pwa-title">Eczane Takas Mobil Uygulama</div>
+            <div class="mobile-pwa-sub">Telefon ana ekranına ekleyin, tam ekran tek tıkla açın</div>
+          </div>
+        </div>
+        <div class="mobile-pwa-banner-actions">
+          <button type="button" class="mobile-pwa-install-btn" onclick="triggerMobileAppInstall()">📲 Ekle</button>
+          <button type="button" class="mobile-pwa-close-btn" onclick="dismissMobileAppBanner()" aria-label="Kapat">✕</button>
+        </div>
+      </div>
+
+      <!-- MOBİL KARGO / ALIM / TEKLİFLERİM HIZLI ALT GEÇİŞ ŞERİDİ (Yalnızca Kargo/Alım/Tekliflerim sekmelerinde mobilde görünür) -->
+      <div id="mobileCargoQuickSwitch" class="mobile-cargo-seg-wrap" style="display: none;">
+        <button type="button" class="mobile-cargo-seg-btn" data-mseg="my-purchases" onclick="navigateToTab('my-purchases')">📥 Alımlarım</button>
+        <button type="button" class="mobile-cargo-seg-btn" data-mseg="deliveries" onclick="navigateToTab('deliveries')">📤 Gönderimlerim</button>
+        <button type="button" class="mobile-cargo-seg-btn" data-mseg="my-offers" onclick="navigateToTab('my-offers')">📋 Tekliflerim</button>
+      </div>
 
       <!-- ==================== ADMİN GÖRÜNÜMÜ ==================== -->
       <div id="adminView" style="display: none;">
@@ -4548,6 +4581,54 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261204_4"></script>
+  <!-- ==================== MOBİL ALT UYGULAMA NAVİGASYON BARI (SADECE TELEFON EKRANLARINDA AKTİF) ==================== -->
+  <nav id="mobileBottomAppNav" class="mobile-bottom-app-nav" aria-label="Mobil Uygulama Menüsü" style="display: none;">
+    <button type="button" class="m-nav-item active" data-mtab="dashboard" onclick="handleMobileBottomNav('dashboard')">
+      <svg class="m-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+      <span class="m-nav-label">Özet</span>
+    </button>
+    <button type="button" class="m-nav-item" data-mtab="market" onclick="handleMobileBottomNav('market')">
+      <svg class="m-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="15" x2="13" y2="15"/></svg>
+      <span class="m-nav-label">Teklifler</span>
+    </button>
+    <button type="button" class="m-nav-item m-nav-center-cta" data-mtab="new-offer" onclick="handleMobileBottomNav('new-offer')">
+      <div class="m-nav-fab-circle">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <span class="m-nav-label">Teklif Aç</span>
+    </button>
+    <button type="button" class="m-nav-item" data-mtab="cargo" onclick="handleMobileBottomNav('cargo')">
+      <div class="m-nav-icon-wrap">
+        <svg class="m-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <span id="mobileBottomCargoBadge" class="m-nav-badge" style="display: none;">0</span>
+      </div>
+      <span class="m-nav-label">Kargo/Alım</span>
+    </button>
+    <button type="button" class="m-nav-item" data-mtab="balance" onclick="handleMobileBottomNav('balance')">
+      <svg class="m-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h.01"/><path d="M2 10h20"/></svg>
+      <span class="m-nav-label">Bakiyem</span>
+    </button>
+  </nav>
+
+  <!-- ==================== iOS / ANDROID ANA EKRANA EKLEME REHBERİ (ALT SAYFA) ==================== -->
+  <div id="iosInstallGuideModal" style="display: none; position: fixed; inset: 0; z-index: 99990; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); align-items: flex-end; justify-content: center; padding: 14px;" onclick="if(event.target===this)this.style.display='none'">
+    <div style="background: #ffffff; width: 100%; max-width: 440px; border-radius: 20px; padding: 22px 20px; box-shadow: 0 -10px 40px rgba(0,0,0,0.3); border: 1px solid #e2e8f0; margin-bottom: env(safe-area-inset-bottom, 0px);">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+        <div style="width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; font-size: 24px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">E</div>
+        <div style="flex: 1;">
+          <strong style="display: block; font-size: 15px; color: #0f172a;">Telefonunuza Uygulama Olarak Ekleyin</strong>
+          <span style="font-size: 12px; color: #64748b;">Mağaza indirmeden tam ekran uygulama deneyimi</span>
+        </div>
+        <button type="button" onclick="document.getElementById('iosInstallGuideModal').style.display='none'" style="background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 15px; cursor: pointer; color: #475569;">✕</button>
+      </div>
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #1e293b; line-height: 1.6;">
+        <div style="margin-bottom: 8px;"><strong>🍎 iPhone (Safari) İçin:</strong><br>1. Tarayıcının altındaki <strong>Paylaş (⬆️)</strong> simgesine dokunun.<br>2. Listeden <strong>"Ana Ekrana Ekle (➕)"</strong> seçeneğine basın.</div>
+        <div style="border-top: 1px solid #e2e8f0; padding-top: 8px;"><strong>🤖 Android (Chrome) İçin:</strong><br>Sağ üstteki <strong>⋮ (Üç Nokta)</strong> menüsünden <strong>"Ana ekrana ekle / Uygulamayı yükle"</strong> seçeneğine dokunun.</div>
+      </div>
+      <button type="button" onclick="document.getElementById('iosInstallGuideModal').style.display='none'" style="margin-top: 14px; width: 100%; background: #0f172a; color: #fff; border: none; border-radius: 10px; padding: 11px; font-size: 13.5px; font-weight: 700; cursor: pointer;">Anladım</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=20261204_5"></script>
 </body>
 </html>

@@ -54,6 +54,12 @@ function showAuthOverlay() {
   document.getElementById('adminView').style.display = 'none';
   document.getElementById('pharmacyPortalView').style.display = 'none';
   document.getElementById('userProfilePill').style.display = 'none';
+  const bottomNav = document.getElementById('mobileBottomAppNav');
+  if (bottomNav) bottomNav.classList.remove('is-auth-ready');
+  const pwaBan = document.getElementById('mobilePwaInstallBanner');
+  if (pwaBan) pwaBan.style.display = 'none';
+  const cargoSeg = document.getElementById('mobileCargoQuickSwitch');
+  if (cargoSeg) cargoSeg.classList.remove('is-visible');
   const staffBtn = document.getElementById('btnStaffModeToggle');
   if (staffBtn) staffBtn.style.display = 'none';
   const bellBtn = document.getElementById('btnWatchlistBell');
@@ -144,6 +150,7 @@ function setupAuthenticatedView(user) {
   loadPharmaciesForOffers();
   setupHedefToggle();
   populateProfileTab();
+  initMobileAppExperience();
   checkAndEnforceMandatoryOnboarding();
   if (user.role === 'admin') {
     fetchAdminUsers();
@@ -724,45 +731,47 @@ function renderMarketTables(offers) {
       }
     }
 
-    const rowSpecialClass = (qInfo.isTargetedToMe && !qInfo.quotaExhausted) ? ' class="special-offer-row-me"' : '';
+    const rowClasses = ['m-card-row'];
+    if (qInfo.isTargetedToMe && !qInfo.quotaExhausted) rowClasses.push('special-offer-row-me');
+    const rowSpecialClass = ` class="${rowClasses.join(' ')}"`;
     const kalanCellHtml = (qInfo.isTargetedToMe && qInfo.allocatedQuota > 0)
       ? `<div style="font-weight: 800; color: #b45309; font-size: 14px;">${qInfo.myRemainingQuota}</div><div style="font-size: 10px; color: #64748b; font-weight: 500;">Size ayrılan</div>`
       : `${o.kalan}`;
 
     return `
       <tr${rowSpecialClass} style="border-bottom: 1px solid #eff2f5;">
-        <td style="white-space: nowrap; vertical-align: middle; padding: 12px 14px;">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="color: #009ef7; font-weight: 700; font-size: 13px; min-width: 44px;">#${o.id}</span>
+        <td class="m-col-action" data-label="Teklif No" style="white-space: nowrap; vertical-align: middle; padding: 12px 14px;">
+          <div class="m-action-flex" style="display: flex; align-items: center; gap: 8px;">
+            <span class="m-offer-id-tag" style="color: #009ef7; font-weight: 700; font-size: 13px; min-width: 44px;">#${o.id}</span>
             ${actionBtn}
           </div>
         </td>
-        <td style="vertical-align: middle; padding: 12px 14px;">
-          <div style="font-weight: 600; color: #181c32; font-size: 13px;">${escapeHtml(o.product)}</div>
+        <td class="m-col-title" data-label="Ürün" style="vertical-align: middle; padding: 12px 14px;">
+          <div class="m-prod-name" style="font-weight: 600; color: #181c32; font-size: 13px;">${escapeHtml(o.product)}</div>
           ${joinedHtml}
           ${ozelBadge}
         </td>
-        <td style="text-align: center; font-weight: 600; color: #3f4254; font-size: 13px; vertical-align: middle; padding: 12px 14px;">
+        <td class="m-col-kalan" data-label="Kalan Kutu" style="text-align: center; font-weight: 600; color: #3f4254; font-size: 13px; vertical-align: middle; padding: 12px 14px;">
           ${kalanCellHtml}
         </td>
-        <td style="color: #5e6278; font-size: 13px; vertical-align: middle; padding: 12px 14px;">
+        <td class="m-col-ph" data-label="Veren Eczane" style="color: #5e6278; font-size: 13px; vertical-align: middle; padding: 12px 14px;">
           ${escapeHtml(o.creatorPharmacy)}
         </td>
-        <td style="text-align: center; vertical-align: middle; padding: 12px 14px;">
+        <td class="m-col-expiry" data-label="Kaynak / Miad" style="text-align: center; vertical-align: middle; padding: 12px 14px;">
           ${expiryCellHtml}
         </td>
-        <td style="text-align: right; color: #7e8299; font-size: 13px; vertical-align: middle; padding: 12px 14px;">
+        <td class="m-col-depo" data-label="Depo Fiyatı" style="text-align: right; color: #7e8299; font-size: 13px; vertical-align: middle; padding: 12px 14px;">
           ₺ ${depoStr}
         </td>
-        <td style="text-align: right; vertical-align: middle; padding: 12px 14px;">
-          <div style="color: #181c32; font-weight: 600; font-size: 13px;">₺ ${saleStr}</div>
+        <td class="m-col-sale" data-label="Net Birim Fiyat" style="text-align: right; vertical-align: middle; padding: 12px 14px;">
+          <div class="m-sale-price-val" style="color: #181c32; font-weight: 600; font-size: 13px;">₺ ${saleStr}</div>
           ${baremRuleStr}
           ${netCashBadge}
         </td>
-        <td style="text-align: center; color: #7e8299; font-size: 12px; vertical-align: middle; padding: 12px 14px;">
+        <td class="m-col-date" data-label="Tarih" style="text-align: center; color: #7e8299; font-size: 12px; vertical-align: middle; padding: 12px 14px;">
           ${escapeHtml(o.date || '-')}
         </td>
-        <td style="vertical-align: middle; padding: 12px 14px;">
+        <td class="m-col-note" data-label="Not" style="vertical-align: middle; padding: 12px 14px;">
           ${noteHtml}
         </td>
       </tr>
@@ -772,8 +781,9 @@ function renderMarketTables(offers) {
   // 1. Eczane Görünümü
   const phTbody = document.getElementById('phMarketTableBody');
   if (phTbody) {
+    if (phTbody.closest('table')) phTbody.closest('table').classList.add('m-card-table', 'm-offers-table');
     if (!sortedOffers || sortedOffers.length === 0) {
-      phTbody.innerHTML = '<tr><td colspan="9" class="text-center py-4" style="color: #7e8299;">Aranan kriterde açık teklif bulunamadı.</td></tr>';
+      phTbody.innerHTML = '<tr class="m-empty-row"><td colspan="9" class="text-center py-4" style="color: #7e8299;">Aranan kriterde açık teklif bulunamadı.</td></tr>';
     } else {
       phTbody.innerHTML = sortedOffers.map(generateRowHtml).join('');
     }
@@ -782,8 +792,9 @@ function renderMarketTables(offers) {
   // 2. Admin Görünümü
   const adminTbody = document.getElementById('adminMarketTableBody');
   if (adminTbody) {
+    if (adminTbody.closest('table')) adminTbody.closest('table').classList.add('m-card-table', 'm-offers-table');
     if (!sortedOffers || sortedOffers.length === 0) {
-      adminTbody.innerHTML = '<tr><td colspan="9" class="text-center py-4" style="color: #7e8299;">Açık teklif bulunamadı.</td></tr>';
+      adminTbody.innerHTML = '<tr class="m-empty-row"><td colspan="9" class="text-center py-4" style="color: #7e8299;">Açık teklif bulunamadı.</td></tr>';
     } else {
       adminTbody.innerHTML = sortedOffers.map(generateRowHtml).join('');
     }
@@ -1501,32 +1512,38 @@ function renderPurchases(list, filterQuery = '') {
           : '';
 
         return `
-          <tr>
-            <td>${islemBtn}</td>
-            <td style="font-weight: 600; color: #181c32;">
+          <tr class="m-card-row">
+            <td class="m-col-action" data-label="İşlem">${islemBtn}</td>
+            <td class="m-col-title" data-label="Ürün" style="font-weight: 600; color: #181c32;">
               <span title="${escapeHtml(item.productName || item.product || '')}">${escapeHtml(item.productName || item.product || '')}</span>
             </td>
-            <td class="text-center font-bold" style="color: #3f4254;">${(item.quantity || 0).toLocaleString('tr-TR')}</td>
-            <td>${durumBadge}${shipMethodBadge}</td>
-            <td style="font-weight: 500; color: #3f4254;">${escapeHtml(item.seller || '-')}</td>
-            <td class="text-center">
+            <td class="m-col-kalan text-center font-bold" data-label="Adet" style="color: #3f4254;">${(item.quantity || 0).toLocaleString('tr-TR')} Kutu</td>
+            <td class="m-col-status" data-label="Durum">${durumBadge}${shipMethodBadge}</td>
+            <td class="m-col-ph" data-label="Gönderen Eczane" style="font-weight: 500; color: #3f4254;">${escapeHtml(item.seller || '-')}</td>
+            <td class="m-col-expiry text-center" data-label="Miad">
               <span style="font-size: 13px; font-weight: 500; color: #3f4254;">${escapeHtml(item.expiry || '-')}</span>
               ${daysHtml}
             </td>
-            <td class="text-right" style="font-weight: 500; color: #3f4254;">${formatCurrency(item.depoPrice)}</td>
-            <td class="text-right">
+            <td class="m-col-depo text-right" data-label="Depo Fiyatı" style="font-weight: 500; color: #3f4254;">${formatCurrency(item.depoPrice)}</td>
+            <td class="m-col-sale text-right" data-label="Birim Fiyat">
               <span style="font-weight: 700; color: #181c32;">${formatCurrency(item.salePrice || item.unitPrice)}</span>
               ${baremHtml}
             </td>
-            <td class="text-center" style="font-size: 12px; color: #7e8299;">${escapeHtml(item.date || '-')}</td>
+            <td class="m-col-date text-center" data-label="Tarih" style="font-size: 12px; color: #7e8299;">${escapeHtml(item.date || '-')}</td>
           </tr>
         `;
       }).join('');
 
   const phTbody = document.getElementById('phPurchasesTableBody');
   const adminTbody = document.getElementById('adminPurchasesTableBody');
-  if (phTbody) phTbody.innerHTML = rowsHtml;
-  if (adminTbody) adminTbody.innerHTML = rowsHtml;
+  if (phTbody) {
+    if (phTbody.closest('table')) phTbody.closest('table').classList.add('m-card-table', 'm-tx-table');
+    phTbody.innerHTML = rowsHtml;
+  }
+  if (adminTbody) {
+    if (adminTbody.closest('table')) adminTbody.closest('table').classList.add('m-card-table', 'm-tx-table');
+    adminTbody.innerHTML = rowsHtml;
+  }
 }
 
 // -------------------- 2. SADECE GÖNDERİMLERİM (TOPLU SEÇİM & ŞIK KOMPAKT TASARIM) --------------------
@@ -1742,33 +1759,39 @@ function renderDeliveriesList(list, filterQuery = '') {
           : `<span style="font-weight: 700; color: #181c32;">${formatCurrency(item.salePrice || item.unitPrice)}</span>${baremHtml}`;
 
         return `
-          <tr class="${isSelected ? 'ship-row-selected' : ''}" data-shiprowkey="${escapeHtml(key)}">
+          <tr class="m-card-row ${isSelected ? 'ship-row-selected' : ''}" data-shiprowkey="${escapeHtml(key)}">
             ${leftSelectCellHtml}
-            <td style="font-weight: 700; color: #3f4254; font-size: 12.5px; white-space: nowrap;">${escapeHtml(item.teklifId || '-')}</td>
-            <td>${islemBtn}</td>
-            <td style="font-weight: 600; color: #181c32;">
+            <td class="m-col-id" data-label="Teklif No" style="font-weight: 700; color: #3f4254; font-size: 12.5px; white-space: nowrap;">#${escapeHtml(String(item.teklifId || '-').replace(/^#/, ''))}</td>
+            <td class="m-col-action" data-label="İşlem">${islemBtn}</td>
+            <td class="m-col-title" data-label="Ürün" style="font-weight: 600; color: #181c32;">
               <span title="${escapeHtml(item.productName || item.product || '')}">${escapeHtml(item.productName || item.product || '')}</span>
             </td>
-            <td class="text-center font-bold" style="color: #3f4254;">${(item.quantity || 0).toLocaleString('tr-TR')}</td>
-            <td>${durumBadge}${shipMethodBadge}</td>
-            <td style="font-weight: 500; color: #3f4254;">${escapeHtml(item.buyer || '-')}</td>
-            <td class="text-center">
+            <td class="m-col-kalan text-center font-bold" data-label="Adet" style="color: #3f4254;">${(item.quantity || 0).toLocaleString('tr-TR')} Kutu</td>
+            <td class="m-col-status" data-label="Durum">${durumBadge}${shipMethodBadge}</td>
+            <td class="m-col-ph" data-label="Alıcı Eczane" style="font-weight: 500; color: #3f4254;">${escapeHtml(item.buyer || '-')}</td>
+            <td class="m-col-expiry text-center" data-label="Miad">
               ${expiryDisplay}
               ${daysHtml}
             </td>
-            <td class="text-right" style="font-weight: 500; color: #3f4254; white-space: nowrap;">${depoCellHtml}</td>
-            <td class="text-right" style="white-space: nowrap;">
+            <td class="m-col-depo text-right" data-label="Depo Fiyatı" style="font-weight: 500; color: #3f4254; white-space: nowrap;">${depoCellHtml}</td>
+            <td class="m-col-sale text-right" data-label="Birim Fiyat" style="white-space: nowrap;">
               ${saleCellHtml}
             </td>
-            <td class="text-center" style="font-size: 12px; color: #7e8299; white-space: nowrap;">${escapeHtml(item.date || '-')}</td>
+            <td class="m-col-date text-center" data-label="Tarih" style="font-size: 12px; color: #7e8299; white-space: nowrap;">${escapeHtml(item.date || '-')}</td>
           </tr>
         `;
       }).join('');
 
   const phTbody = document.getElementById('phDeliveriesTableBody') || document.getElementById('phOutgoingTableBody');
   const adminTbody = document.getElementById('adminDeliveriesTableBody');
-  if (phTbody) phTbody.innerHTML = rowsHtml;
-  if (adminTbody) adminTbody.innerHTML = rowsHtml;
+  if (phTbody) {
+    if (phTbody.closest('table')) phTbody.closest('table').classList.add('m-card-table', 'm-shipments-table');
+    phTbody.innerHTML = rowsHtml;
+  }
+  if (adminTbody) {
+    if (adminTbody.closest('table')) adminTbody.closest('table').classList.add('m-card-table', 'm-shipments-table');
+    adminTbody.innerHTML = rowsHtml;
+  }
 
   updateBulkShipmentUI();
 }
@@ -4396,8 +4419,120 @@ window.navigateToTab = function(key) {
     if (key === 'smart-advisor' && typeof loadSmartAdvisorView === 'function') loadSmartAdvisorView('ph');
   }
 
+  syncMobileBottomNavState(key);
   closeMobileSidebar();
 };
+
+// ==================== MOBİL UYGULAMA DENEYİMİ (PWA & ALT NAVİGASYON) ====================
+let deferredPwaInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPwaInstallPrompt = e;
+  updateMobilePwaBannerVisibility();
+});
+
+function isRunningStandaloneApp() {
+  return Boolean(
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true
+  );
+}
+
+function updateMobilePwaBannerVisibility() {
+  const banner = document.getElementById('mobilePwaInstallBanner');
+  if (!banner) return;
+  const isSmallScreen = window.innerWidth <= 768;
+  const dismissed = localStorage.getItem('eczane_pwa_banner_dismissed') === '1';
+  if (currentUser && isSmallScreen && !isRunningStandaloneApp() && !dismissed) {
+    banner.style.display = 'flex';
+  } else {
+    banner.style.display = 'none';
+  }
+}
+
+function initMobileAppExperience() {
+  const bottomNav = document.getElementById('mobileBottomAppNav');
+  if (bottomNav) {
+    bottomNav.classList.add('is-auth-ready');
+  }
+  updateMobilePwaBannerVisibility();
+}
+
+window.addEventListener('resize', () => {
+  if (currentUser) updateMobilePwaBannerVisibility();
+});
+
+window.triggerMobileAppInstall = async function() {
+  if (deferredPwaInstallPrompt) {
+    try {
+      deferredPwaInstallPrompt.prompt();
+      const choice = await deferredPwaInstallPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        localStorage.setItem('eczane_pwa_banner_dismissed', '1');
+      }
+      deferredPwaInstallPrompt = null;
+      updateMobilePwaBannerVisibility();
+      return;
+    } catch (e) {}
+  }
+  const guide = document.getElementById('iosInstallGuideModal');
+  if (guide) guide.style.display = 'flex';
+};
+
+window.dismissMobileAppBanner = function() {
+  localStorage.setItem('eczane_pwa_banner_dismissed', '1');
+  updateMobilePwaBannerVisibility();
+};
+
+window.handleMobileBottomNav = function(target) {
+  if (target === 'cargo') {
+    const hasIncoming = (currentDeliveries?.incoming?.length || 0) > 0;
+    const hasOutgoing = (currentDeliveries?.outgoing?.length || 0) > 0;
+    if (!hasIncoming && hasOutgoing) {
+      navigateToTab('deliveries');
+    } else {
+      navigateToTab('my-purchases');
+    }
+    return;
+  }
+  if (target === 'balance') {
+    navigateToTab('my-balance');
+    return;
+  }
+  navigateToTab(target);
+};
+
+function syncMobileBottomNavState(rawKey) {
+  const bottomNav = document.getElementById('mobileBottomAppNav');
+  const cargoSeg = document.getElementById('mobileCargoQuickSwitch');
+  const k = String(rawKey || '').toLowerCase();
+
+  let activeBottomKey = '';
+  if (k === 'dashboard') activeBottomKey = 'dashboard';
+  else if (k === 'market' || k === 'acilan-teklifler' || k === 'join-offer') activeBottomKey = 'market';
+  else if (k === 'new-offer' || k === 'teklif-ekle') activeBottomKey = 'new-offer';
+  else if (['my-purchases', 'alimlarim', 'deliveries', 'gonderimler', 'my-offers', 'tekliflerim'].includes(k)) activeBottomKey = 'cargo';
+  else if (['my-balance', 'bakiyem', 'balances', 'grup-bakiyesi', 'movements', 'hesap-haraketleri'].includes(k)) activeBottomKey = 'balance';
+
+  if (bottomNav) {
+    bottomNav.querySelectorAll('.m-nav-item').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-mtab') === activeBottomKey);
+    });
+  }
+
+  if (cargoSeg) {
+    const isCargoFamily = ['my-purchases', 'alimlarim', 'deliveries', 'gonderimler', 'my-offers', 'tekliflerim'].includes(k);
+    cargoSeg.classList.toggle('is-visible', isCargoFamily);
+    const normSeg = (k === 'alimlarim' ? 'my-purchases' : (k === 'gonderimler' ? 'deliveries' : (k === 'tekliflerim' ? 'my-offers' : k)));
+    cargoSeg.querySelectorAll('.mobile-cargo-seg-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mseg') === normSeg);
+    });
+  }
+
+  if (window.innerWidth <= 768) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
 
 // ==================== YENİ ADMİN İŞLEMLERİ (CANLI UYUMLU) ====================
 
@@ -4731,6 +4866,12 @@ function updateDashboardStats() {
     sidePhGonderimBadge.innerText = outgoingCount;
     sidePhGonderimBadge.style.display = outgoingCount > 0 ? 'inline-block' : 'none';
   }
+  const mCargoBadge = document.getElementById('mobileBottomCargoBadge');
+  if (mCargoBadge) {
+    const totalPendingCargo = (incomingCount || 0) + (outgoingCount || 0);
+    mCargoBadge.innerText = totalPendingCargo > 99 ? '99+' : String(totalPendingCargo);
+    mCargoBadge.style.display = totalPendingCargo > 0 ? 'inline-flex' : 'none';
+  }
 }
 
 // ==================== AÇTIĞIM TEKLİFLERİ LİSTELE (renderMyOffers) ====================
@@ -4870,11 +5011,11 @@ function renderMyOffers(filterQuery = '') {
       }
 
       return `
-        <tr style="border-bottom: 1px solid #eff2f5;">
-          <td style="padding: 12px 10px; vertical-align: middle;">
+        <tr class="m-card-row" style="border-bottom: 1px solid #eff2f5;">
+          <td class="m-col-id" data-label="No" style="padding: 12px 10px; vertical-align: middle;">
             <strong style="color: #64748b; font-size: 13px;">#${escapeHtml(o.id)}</strong>
           </td>
-          <td style="padding: 12px 10px; vertical-align: middle;">
+          <td class="m-col-title" data-label="Ürün" style="padding: 12px 10px; vertical-align: middle;">
             <div style="font-weight: 600; color: #181c32; font-size: 13px;">
               ${escapeHtml(o.product)}
               ${scaleBadge}
@@ -4882,42 +5023,42 @@ function renderMyOffers(filterQuery = '') {
             </div>
             ${ozelBadge}
           </td>
-          <td style="text-align: center; padding: 12px 8px; vertical-align: middle;">
+          <td class="m-col-status" data-label="Durum" style="text-align: center; padding: 12px 8px; vertical-align: middle;">
             ${durumBadge}
           </td>
-          <td style="text-align: center; color: #3f4254; font-size: 13px; font-weight: 500; padding: 12px 8px; vertical-align: middle;">
+          <td data-label="Açılan" style="text-align: center; color: #3f4254; font-size: 13px; font-weight: 500; padding: 12px 8px; vertical-align: middle;">
             ${acilanVal}
           </td>
-          <td style="text-align: center; color: #3f4254; font-size: 13px; font-weight: 500; padding: 12px 8px; vertical-align: middle;">
+          <td data-label="Rezerve" style="text-align: center; color: #3f4254; font-size: 13px; font-weight: 500; padding: 12px 8px; vertical-align: middle;">
             ${rezVal}
           </td>
-          <td style="text-align: center; color: #3f4254; font-size: 13px; font-weight: 500; padding: 12px 8px; vertical-align: middle;">
+          <td data-label="Gönd." style="text-align: center; color: #3f4254; font-size: 13px; font-weight: 500; padding: 12px 8px; vertical-align: middle;">
             ${gondVal}
           </td>
-          <td style="text-align: center; color: #3f4254; font-size: 13px; font-weight: 500; padding: 12px 8px; vertical-align: middle;">
+          <td data-label="Tamam" style="text-align: center; color: #3f4254; font-size: 13px; font-weight: 500; padding: 12px 8px; vertical-align: middle;">
             ${tamVal}
           </td>
-          <td style="text-align: center; color: #3f4254; font-size: 13px; font-weight: 500; padding: 12px 8px; vertical-align: middle;">
+          <td data-label="İptal" style="text-align: center; color: #3f4254; font-size: 13px; font-weight: 500; padding: 12px 8px; vertical-align: middle;">
             ${iptalVal}
           </td>
-          <td style="text-align: center; color: #3f4254; font-size: 13px; font-weight: 600; padding: 12px 8px; vertical-align: middle;">
+          <td class="m-col-kalan" data-label="Kalan" style="text-align: center; color: #3f4254; font-size: 13px; font-weight: 600; padding: 12px 8px; vertical-align: middle;">
             ${o.kalan}
           </td>
-          <td style="text-align: center; padding: 12px 10px; vertical-align: middle;">
+          <td class="m-col-expiry" data-label="Miad" style="text-align: center; padding: 12px 10px; vertical-align: middle;">
             <div style="font-size: 12px; color: #3f4254; font-weight: 500;">${escapeHtml(o.expiry)}</div>
             ${daysHtml}
           </td>
-          <td style="text-align: right; color: #7e8299; font-size: 13px; padding: 12px 10px; vertical-align: middle;">
+          <td class="m-col-depo" data-label="Depo Fiyatı" style="text-align: right; color: #7e8299; font-size: 13px; padding: 12px 10px; vertical-align: middle;">
             ₺ ${depoStr}
           </td>
-          <td style="text-align: right; padding: 12px 10px; vertical-align: middle;">
+          <td class="m-col-sale" data-label="Satış Fiyatı" style="text-align: right; padding: 12px 10px; vertical-align: middle;">
             <div style="color: #181c32; font-weight: 600; font-size: 13px;">₺ ${saleStr}</div>
             ${baremRuleStr}
           </td>
-          <td style="text-align: center; color: #7e8299; font-size: 12px; padding: 12px 10px; vertical-align: middle;">
+          <td class="m-col-date" data-label="Tarih" style="text-align: center; color: #7e8299; font-size: 12px; padding: 12px 10px; vertical-align: middle;">
             ${escapeHtml(o.date || '-')}
           </td>
-          <td style="text-align: center; padding: 12px 10px; vertical-align: middle;">
+          <td class="m-col-action" data-label="İşlem" style="text-align: center; padding: 12px 10px; vertical-align: middle;">
             ${islemColHtml}
           </td>
         </tr>
@@ -4931,8 +5072,14 @@ function renderMyOffers(filterQuery = '') {
   // 1. Açık Teklifler (En Yukarıda)
   const adminActiveTbody = document.getElementById('adminMyOffersActiveTableBody');
   const phActiveTbody = document.getElementById('phMyOffersActiveTableBody');
-  if (adminActiveTbody) adminActiveTbody.innerHTML = renderRows(activeOffers, true);
-  if (phActiveTbody) phActiveTbody.innerHTML = renderRows(activeOffers, true);
+  if (adminActiveTbody) {
+    if (adminActiveTbody.closest('table')) adminActiveTbody.closest('table').classList.add('m-card-table', 'm-myoffers-table');
+    adminActiveTbody.innerHTML = renderRows(activeOffers, true);
+  }
+  if (phActiveTbody) {
+    if (phActiveTbody.closest('table')) phActiveTbody.closest('table').classList.add('m-card-table', 'm-myoffers-table');
+    phActiveTbody.innerHTML = renderRows(activeOffers, true);
+  }
 
   // 2. Kapanan / Sonlandırılan Teklifler (Sayfanın Aşağısında)
   const adminClosedTbody = document.getElementById('adminMyOffersClosedTableBody');

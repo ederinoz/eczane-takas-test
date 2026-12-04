@@ -2043,3 +2043,590 @@ tr.special-offer-row-me {
     display: none !important;
   }
 }
+
+/* ============================================================================
+   MOBİL UYGULAMA (PWA & BANKACILIK TARZI APP) KATMANI
+   Masaüstünde (> 768px) %100 gizlidir; yalnızca telefon ekranlarında devreye girer!
+   ============================================================================ */
+.mobile-app-brand-pill,
+.mobile-bottom-app-nav,
+.mobile-cargo-seg-wrap {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .mobile-app-brand-pill,
+  .mobile-pwa-banner,
+  .mobile-bottom-app-nav,
+  .mobile-cargo-seg-wrap {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  html, body {
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+    background: #f1f5f9;
+  }
+  [data-theme="dark"] body {
+    background: #091022;
+  }
+
+  /* iOS Safari otomatik form yakınlaştırmasını (zoom) tamamen engelle */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  /* 1. MOBİL UYGULAMA ÜST BAR (NATIVE APP HEADER) */
+  .top-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px 12px !important;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22) !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .navbar-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .btn-menu-toggle {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+    flex-shrink: 0;
+  }
+
+  .mobile-app-brand-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.45);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .mobile-app-brand-e {
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .navbar-title-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .navbar-title {
+    color: #ffffff !important;
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .et-top-nav-links,
+  .status-indicator,
+  #btnFastNewOffer,
+  #staffModeLabel,
+  #userRoleBadge {
+    display: none !important;
+  }
+
+  .navbar-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+    flex-shrink: 0;
+  }
+
+  #btnStaffModeToggle {
+    padding: 6px 8px !important;
+    border-radius: 9px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+  }
+
+  .btn-theme-nav-toggle {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 9px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+  }
+
+  .user-pill {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    padding: 4px 8px !important;
+    gap: 6px !important;
+    border-radius: 10px !important;
+    max-width: 126px;
+  }
+  .user-pill .user-name {
+    color: #f8fafc !important;
+    font-size: 11px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 78px;
+  }
+
+  /* 2. ANA EKRANA EKLE AKILLI MİNİ BANNER */
+  .mobile-pwa-banner {
+    margin: 10px 12px 2px 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+    color: #ffffff;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);
+  }
+  .mobile-pwa-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+    cursor: pointer;
+  }
+  .mobile-pwa-app-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #ef4444;
+    color: #fff;
+    font-weight: 900;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  .mobile-pwa-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .mobile-pwa-sub {
+    font-size: 11px;
+    color: #dbeafe;
+    line-height: 1.25;
+    margin-top: 2px;
+  }
+  .mobile-pwa-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .mobile-pwa-install-btn {
+    background: #ffffff;
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .mobile-pwa-close-btn {
+    background: rgba(255,255,255,0.16);
+    color: #ffffff;
+    border: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* 3. MOBİL KARGO / ALIM / TEKLİFLERİM SEGMENT GEÇİŞ BARI */
+  .mobile-cargo-seg-wrap.is-visible {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 10px 12px 2px 12px;
+    padding: 5px;
+    background: #e2e8f0;
+    border-radius: 12px;
+  }
+  [data-theme="dark"] .mobile-cargo-seg-wrap.is-visible {
+    background: #162038;
+  }
+  .mobile-cargo-seg-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  [data-theme="dark"] .mobile-cargo-seg-btn {
+    color: #94a3b8;
+  }
+  .mobile-cargo-seg-btn.active {
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+  }
+  [data-theme="dark"] .mobile-cargo-seg-btn.active {
+    background: #0284c7;
+    color: #ffffff;
+  }
+
+  /* 4. ANASAYFA KOMPAKT UYGULAMA KARTLARI (2 SÜTUNLU APP GRID) */
+  .container {
+    padding: 0 12px !important;
+  }
+  .dash-top-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    margin-bottom: 12px !important;
+  }
+  .dash-top-grid > .dash-card-lg:first-child {
+    grid-column: 1 / -1;
+  }
+  .dash-card-lg {
+    padding: 16px 18px !important;
+    min-height: 98px !important;
+    border-radius: 16px !important;
+  }
+  .dash-card-lg:active, .dash-card-md:active, .dash-pill-card:active {
+    transform: scale(0.98);
+  }
+  .dash-card-lg-title {
+    font-size: 18px !important;
+  }
+  .dash-mid-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    margin-bottom: 14px !important;
+  }
+  .dash-card-md {
+    padding: 14px 16px !important;
+    min-height: 90px !important;
+    border-radius: 15px !important;
+  }
+  .dash-card-md-title {
+    font-size: 15px !important;
+  }
+  .dash-bottom-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  .dash-pill-card {
+    padding: 11px 12px !important;
+    font-size: 12.5px !important;
+    border-radius: 12px !important;
+  }
+
+  /* 5. GENİŞ TABLOLARI BAŞPARMAK DOSTU MOBİL KARTLARA DÖNÜŞTÜRME */
+  .table-responsive:has(table.m-card-table) {
+    overflow-x: visible !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  table.m-card-table,
+  table.m-card-table tbody {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  table.m-card-table thead {
+    display: none !important;
+  }
+
+  table.m-card-table tbody {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    padding: 4px 0 !important;
+  }
+
+  table.m-card-table tr.m-empty-row,
+  table.m-card-table tr:not(.m-card-row) {
+    display: block !important;
+    background: var(--card-bg) !important;
+    border-radius: 14px !important;
+    padding: 16px !important;
+    border: 1px solid var(--border) !important;
+    text-align: center !important;
+  }
+  table.m-card-table tr:not(.m-card-row) td {
+    display: block !important;
+    border: none !important;
+  }
+
+  /* Mobil İlaç / İşlem Kartı Gövdesi */
+  table.m-card-table tr.m-card-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px 10px !important;
+    background: var(--card-bg) !important;
+    border: 1px solid #dbe3ee !important;
+    border-radius: 16px !important;
+    padding: 14px !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+    position: relative;
+  }
+  [data-theme="dark"] table.m-card-table tr.m-card-row {
+    border-color: #223050 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  table.m-card-table tr.m-card-row.special-offer-row-me {
+    border: 2px solid #f59e0b !important;
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 55%) !important;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.18) !important;
+  }
+
+  table.m-card-table tr.m-card-row td {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border: none !important;
+    text-align: left !important;
+    white-space: normal !important;
+    min-width: 0;
+  }
+
+  /* Alan başlık etiketleri (data-label) */
+  table.m-card-table tr.m-card-row td[data-label]:not(.m-col-title):not(.m-col-action):not(.ship-cb-col)::before {
+    content: attr(data-label);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    color: #94a3b8;
+    margin-bottom: 2px;
+  }
+
+  /* Ürün Başlığı En Üstte Tam Genişlik */
+  table.m-card-table tr.m-card-row td.m-col-title {
+    grid-column: 1 / -1 !important;
+    order: -10;
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+  }
+  [data-theme="dark"] table.m-card-table tr.m-card-row td.m-col-title {
+    border-bottom-color: #223050 !important;
+  }
+  table.m-card-table tr.m-card-row td.m-col-title .m-prod-name,
+  table.m-card-table tr.m-card-row td.m-col-title span {
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+    color: var(--text) !important;
+  }
+
+  /* Gönderimlerim Toplu Seçim Checkbox'ı Sağ Üst Köşede */
+  table.m-shipments-table tr.m-card-row td.ship-cb-col {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: auto !important;
+    z-index: 2;
+  }
+  table.m-shipments-table tr.m-card-row td.m-col-title {
+    padding-right: 34px !important;
+  }
+  table.m-shipments-table tr.m-card-row .ship-row-cb {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  /* Net Fiyat Vurgusu */
+  table.m-card-table tr.m-card-row td.m-col-sale .m-sale-price-val {
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    color: #0284c7 !important;
+  }
+
+  /* Boş not satırını mobilde gizle */
+  table.m-offers-table tr.m-card-row td.m-col-note {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* İşlem / Katıl Butonu En Altta Tam Genişlik Başparmak Barı */
+  table.m-card-table tr.m-card-row td.m-col-action {
+    grid-column: 1 / -1 !important;
+    order: 20;
+    margin-top: 4px;
+    padding-top: 10px !important;
+    border-top: 1px dashed #e2e8f0 !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100%;
+  }
+  [data-theme="dark"] table.m-card-table tr.m-card-row td.m-col-action {
+    border-top-color: #223050 !important;
+  }
+
+  table.m-offers-table tr.m-card-row td.m-col-action .m-action-flex {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  table.m-offers-table tr.m-card-row .btn-teklif-katil {
+    padding: 9px 22px !important;
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    border-radius: 10px !important;
+    min-width: 132px;
+  }
+
+  table.m-card-table tr.m-card-row td.m-col-action button {
+    min-height: 36px;
+    padding: 7px 13px !important;
+    font-size: 12.5px !important;
+    border-radius: 9px !important;
+  }
+
+  /* 6. SABİT ALT MOBİL UYGULAMA BARI (5 SEKMELİ NATIVE BOTTOM TAB BAR) */
+  .mobile-bottom-app-nav.is-auth-ready {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid #dbe3ee;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)) 4px;
+    box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.1);
+  }
+  [data-theme="dark"] .mobile-bottom-app-nav.is-auth-ready {
+    background: rgba(15, 23, 42, 0.96);
+    border-top-color: #223050;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .m-nav-item {
+    appearance: none;
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 2px;
+    color: #64748b;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.15s ease, transform 0.12s ease;
+  }
+  .m-nav-item:active {
+    transform: scale(0.93);
+  }
+  .m-nav-item.active {
+    color: #0284c7;
+  }
+  [data-theme="dark"] .m-nav-item.active {
+    color: #38bdf8;
+  }
+
+  .m-nav-svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .m-nav-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: -0.1px;
+    line-height: 1.1;
+  }
+  .m-nav-item.active .m-nav-label {
+    font-weight: 800;
+  }
+
+  .m-nav-icon-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .m-nav-badge {
+    position: absolute;
+    top: -5px;
+    right: -9px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+  }
+
+  /* Ortadaki Öne Çıkan "+ Teklif Aç" FAB Butonu */
+  .m-nav-center-cta {
+    margin-top: -18px;
+  }
+  .m-nav-fab-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.42);
+    border: 3px solid #ffffff;
+  }
+  [data-theme="dark"] .m-nav-fab-circle {
+    border-color: #0f172a;
+  }
+  .m-nav-center-cta.active .m-nav-fab-circle {
+    background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.45);
+  }
+}
