@@ -92,14 +92,31 @@ function saveUsers(users) {
   fs.writeFileSync(usersFilePath, JSON.stringify(users, null, 2), 'utf-8');
 }
 
+function normPhAuth(str) {
+  return String(str || '').replace(/\s*\(Admin\)\s*/i, '').trim().toLocaleLowerCase('tr-TR');
+}
+
+function resolveAdminTier(user) {
+  if (!user || user.role !== 'admin') return null;
+  const nm = normPhAuth(user.pharmacyName);
+  const em = String(user.email || '').trim().toLowerCase();
+  if (user.adminTier === 'super_admin' || user.id === 'admin-1' || em === 'soguksuecz@gmail.com' || nm === 'soğuksu eczanesi') {
+    return 'super_admin';
+  }
+  return 'co_admin';
+}
+
 // Güvenli & Yeniden Başlatmalara Dayanıklı HMAC Oturum Üretimi
 function createSession(user) {
+  const adminTier = resolveAdminTier(user);
   const sessionData = {
     userId: user.id,
     email: user.email,
     pharmacyName: user.pharmacyName,
     gln: user.gln || '',
     role: user.role,
+    adminTier,
+    isSuperAdmin: adminTier === 'super_admin',
     createdAt: Date.now()
   };
   const dataStr = Buffer.from(JSON.stringify(sessionData)).toString('base64url');
@@ -123,13 +140,20 @@ function validateSession(token) {
     if (Date.now() - payload.createdAt > 7 * 24 * 60 * 60 * 1000) {
       return null;
     }
-    // Askıya alınan veya silinen hesapların oturumu anında düşer
-    if (payload.role !== 'admin') {
-      const users = getUsers();
-      const liveUser = users.find(u => u.id === payload.userId);
+    const users = getUsers();
+    const liveUser = users.find(u => u.id === payload.userId);
+    // Ana Admin (admin-1) dışındaki tüm hesapların (yardımcı admin dahil) canlı onay ve yetki durumunu doğrula
+    if (payload.userId !== 'admin-1') {
       if (!liveUser || liveUser.status !== 'APPROVED') {
         return null;
       }
+      payload.role = liveUser.role;
+      payload.adminTier = resolveAdminTier(liveUser);
+      payload.isSuperAdmin = payload.adminTier === 'super_admin';
+    } else {
+      payload.role = 'admin';
+      payload.adminTier = 'super_admin';
+      payload.isSuperAdmin = true;
     }
     return payload;
   } catch (e) {
@@ -172,12 +196,16 @@ function getLoginAuditLogs() {
   return [];
 }
 
-// 1. Kullanıcı Kayıt Talebi (PENDING olarak kaydeder)
-function registerPharmacyUser({ email, password, pharmacyName, gln }) {
+// 1. Kullanıcı Kayıt Talebi (PENDING olarak kaydeder — Dışarıdan yeni eczane başvuruları)
+function registerPharmacyUser({ email, password, pharmacyName, gln, phone, district }) {
   const users = getUsers();
-  const cleanEmail = email.trim().toLowerCase();
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  const cleanPh = String(pharmacyName || '').trim();
 
-  if (users.some(u => u.email === cleanEmail)) {
+  if (!cleanEmail || !password || !cleanPh) {
+    throw new Error('Eczane adı, e-posta ve şifre zorunludur.');
+  }
+  if (users.some(u => (u.email || '').toLowerCase() === cleanEmail)) {
     throw new Error('Bu e-posta adresi ile zaten kayıtlı bir talep veya hesap var.');
   }
 
@@ -185,17 +213,22 @@ function registerPharmacyUser({ email, password, pharmacyName, gln }) {
     id: `user-${Date.now()}`,
     email: cleanEmail,
     passwordHash: hashPassword(password),
-    pharmacyName: pharmacyName.trim(),
-    gln: gln || '',
+    pharmacyName: cleanPh,
+    gln: String(gln || '').trim(),
+    phone: String(phone || '').trim(),
+    district: String(district || '').trim(),
     role: 'pharmacy',
-    status: 'PENDING', // ADMİN ONAYI BEKLİYOR!
+    adminTier: null,
+    status: 'PENDING', // 3 ADMİN ONAYI BEKLİYOR!
+    loginCount: 0,
+    lastLoginAt: null,
     createdAt: new Date().toISOString(),
     approvedAt: null
   };
 
   users.push(newUser);
   saveUsers(users);
-  return { success: true, status: 'PENDING', message: 'Başvurunuz başarıyla alındı. Admin onayından sonra sisteme giriş yapabilirsiniz.' };
+  return { success: true, status: 'PENDING', user: newUser, message: 'Başvurunuz başarıyla alındı. Grup yöneticilerinin onayından sonra sisteme giriş yapabilirsiniz.' };
 }
 
 async function verifyEczanetakasLiveLogin(email, password) {
@@ -289,10 +322,15 @@ async function loginUser(email, password) {
     }
   }
 
-  // Admin her zaman girebilir
+  // Admin kontrolü (Ana Admin her zaman girebilir; Yardımcı Adminler APPROVED ise girebilir)
   if (user.role === 'admin') {
+    const tier = resolveAdminTier(user);
+    if (tier !== 'super_admin' && user.status && user.status !== 'APPROVED') {
+      throw new Error('Bu yönetici hesabının erişimi durdurulmuştur.');
+    }
+    user.adminTier = tier;
     const token = createSession(user);
-    return { success: true, token, role: 'admin', user };
+    return { success: true, token, role: 'admin', adminTier: tier, isSuperAdmin: tier === 'super_admin', user };
   }
 
   // Eczaneler için Admin Onay Kontrolü
@@ -309,18 +347,100 @@ async function loginUser(email, password) {
   }
 
   const token = createSession(user);
-  return { success: true, token, role: 'pharmacy', user };
+  return { success: true, token, role: 'pharmacy', adminTier: null, isSuperAdmin: false, user };
 }
 
-// 3. Admin: Kullanıcı Durumunu Değiştir (Onayla / Erişimi Kes)
-function updateUserStatus(userId, newStatus) {
+function syncApprovedUserIntoGroupFiles(user) {
+  const cleanName = String(user.pharmacyName || '').replace(/\s*\(Admin\)\s*/i, '').trim();
+  if (!cleanName) return;
+  const uNorm = normPhAuth(cleanName);
+
+  // 1. official_members.json
+  const memPath = path.join(config.dataDir, 'official_members.json');
+  try {
+    const members = fs.existsSync(memPath) ? JSON.parse(fs.readFileSync(memPath, 'utf-8')) : [];
+    const existing = members.find(m => normPhAuth(m.name) === uNorm);
+    const label = user.role === 'admin'
+      ? (resolveAdminTier(user) === 'super_admin' ? 'Ana Admin' : 'Yardımcı Admin')
+      : (user.status === 'APPROVED' ? 'Onaylı' : (user.status === 'SUSPENDED' ? 'Askıda' : 'Reddedildi'));
+    if (!existing && user.status === 'APPROVED') {
+      members.push({
+        name: cleanName,
+        gln: user.gln || '',
+        status: label,
+        adminTier: resolveAdminTier(user),
+        email: user.email || '',
+        phone: user.phone || '',
+        actigiTeklif: 0,
+        dagittigiKutu: 0,
+        katildigiTeklif: 0,
+        aldigiKutu: 0,
+        toplamKutu: 0,
+        toplamIslem: 0,
+        kayitTarihi: new Date().toISOString().slice(0, 10),
+        district: user.district || 'Merkez'
+      });
+      fs.writeFileSync(memPath, JSON.stringify(members, null, 2), 'utf-8');
+    } else if (existing) {
+      existing.status = label;
+      existing.adminTier = resolveAdminTier(user);
+      fs.writeFileSync(memPath, JSON.stringify(members, null, 2), 'utf-8');
+    }
+  } catch (e) {}
+
+  if (user.status !== 'APPROVED') return;
+
+  // 2. eczanetakas_pharmacies.json
+  const phPath = path.join(config.dataDir, 'eczanetakas_pharmacies.json');
+  try {
+    const phs = fs.existsSync(phPath) ? JSON.parse(fs.readFileSync(phPath, 'utf-8')) : [];
+    if (!phs.some(p => normPhAuth(p.name) === uNorm)) {
+      phs.push({ id: phs.length + 1, name: cleanName, gln: user.gln || '', district: user.district || 'Merkez' });
+      fs.writeFileSync(phPath, JSON.stringify(phs, null, 2), 'utf-8');
+    }
+  } catch (e) {}
+
+  // 3. latest_balances.json (0.00 bakiye ile sıfır toplamı koruyarak ekle)
+  try {
+    if (fs.existsSync(config.balancesJsonPath)) {
+      const bal = JSON.parse(fs.readFileSync(config.balancesJsonPath, 'utf-8'));
+      if (Array.isArray(bal.pharmacies) && !bal.pharmacies.some(p => normPhAuth(p.name) === uNorm)) {
+        bal.pharmacies.push({
+          name: cleanName,
+          gln: user.gln || '',
+          gonderilen: 0,
+          alinan: 0,
+          altiAylikRapor: 0,
+          officialBalance: 0,
+          pendingReceivable: 0,
+          pendingPayable: 0,
+          liveBalance: 0,
+          receivableDetails: [],
+          payableDetails: []
+        });
+        bal.totalPharmacies = bal.pharmacies.length;
+        fs.writeFileSync(config.balancesJsonPath, JSON.stringify(bal, null, 2), 'utf-8');
+      }
+    }
+  } catch (e) {}
+}
+
+// 3. Admin: Kullanıcı Durumunu Değiştir (Onayla / Reddet / Askıya Al — 3 Admin de kullanabilir)
+function updateUserStatus(userId, newStatus, actorSession = null) {
   const validStatuses = ['APPROVED', 'SUSPENDED', 'REJECTED', 'PENDING'];
   if (!validStatuses.includes(newStatus)) throw new Error('Geçersiz durum');
 
   const users = getUsers();
   const user = users.find(u => u.id === userId);
   if (!user) throw new Error('Kullanıcı bulunamadı');
-  if (user.role === 'admin') throw new Error('Admin kullanıcısının durumu değiştirilemez');
+
+  const targetTier = resolveAdminTier(user);
+  if (targetTier === 'super_admin') {
+    throw new Error('Ana Admin (Soğuksu Eczanesi) hesabının durumu değiştirilemez.');
+  }
+  if (user.role === 'admin' && (!actorSession || !actorSession.isSuperAdmin)) {
+    throw new Error('Yardımcı Admin hesapları üzerinde yalnızca Ana Admin (Soğuksu Eczanesi) işlem yapabilir.');
+  }
 
   user.status = newStatus;
   if (newStatus === 'APPROVED') {
@@ -328,14 +448,97 @@ function updateUserStatus(userId, newStatus) {
   }
 
   saveUsers(users);
+  syncApprovedUserIntoGroupFiles(user);
   return { success: true, user };
 }
 
+// 3B. Admin: Kullanıcı veya Başvuruyu Kalıcı Olarak Sil (3 Admin de kullanabilir; Bakiye/Admin Korumalı)
+function deleteUserByAdmin(userId, actorSession = null) {
+  const users = getUsers();
+  const idx = users.findIndex(u => u.id === userId);
+  if (idx === -1) throw new Error('Silinecek kullanıcı kaydı bulunamadı.');
+
+  const target = users[idx];
+  const targetTier = resolveAdminTier(target);
+  if (targetTier === 'super_admin') {
+    throw new Error('Ana Admin (Soğuksu Eczanesi) hesabı silinemez.');
+  }
+  if (target.role === 'admin' && (!actorSession || !actorSession.isSuperAdmin)) {
+    throw new Error('Yardımcı Admin hesaplarını yalnızca Ana Admin (Soğuksu Eczanesi) silebilir.');
+  }
+
+  // Sıfır Toplam Muhasebe Koruması: Eczanenin açık bakiyesi veya bekleyen takası varsa silme yerine Askıya Al öner
+  const tNorm = normPhAuth(target.pharmacyName);
+  if (fs.existsSync(config.balancesJsonPath)) {
+    try {
+      const bal = JSON.parse(fs.readFileSync(config.balancesJsonPath, 'utf-8'));
+      const pEntry = (bal.pharmacies || []).find(p => normPhAuth(p.name) === tNorm);
+      if (pEntry && (Math.abs(pEntry.officialBalance || 0) > 0.05 || Math.abs(pEntry.liveBalance || 0) > 0.05 || (pEntry.pendingPayable || 0) > 0 || (pEntry.pendingReceivable || 0) > 0)) {
+        throw new Error('Bu eczanenin sistemde açık bakiyesi veya bekleyen takas işlemi bulunduğu için muhasebe denkliğinin bozulmaması adına kalıcı silinemez. Bunun yerine "Askıya Al" seçeneğini kullanabilirsiniz.');
+      }
+    } catch (err) {
+      if (err.message.includes('kalıcı silinemez')) throw err;
+    }
+  }
+
+  users.splice(idx, 1);
+  saveUsers(users);
+
+  // Eğer resmi geçmiş işlemi olmayan yeni bir kayıt ise official_members ve pharmacies listelerinden de temizle
+  const memPath = path.join(config.dataDir, 'official_members.json');
+  if (fs.existsSync(memPath)) {
+    try {
+      const members = JSON.parse(fs.readFileSync(memPath, 'utf-8'));
+      const mIdx = members.findIndex(m => normPhAuth(m.name) === tNorm && (m.toplamIslem || 0) === 0 && (m.actigiTeklif || 0) === 0 && (m.katildigiTeklif || 0) === 0);
+      if (mIdx !== -1) {
+        members.splice(mIdx, 1);
+        fs.writeFileSync(memPath, JSON.stringify(members, null, 2), 'utf-8');
+      }
+    } catch (e) {}
+  }
+
+  return { success: true, deletedId: userId, pharmacyName: target.pharmacyName, message: `${target.pharmacyName} kaydı sistemden kalıcı olarak silindi.` };
+}
+
+// 3C. SADECE ANA ADMİN (Soğuksu Eczanesi): Yardımcı Admin Yetkisi Ver / Kaldır
+function updateUserRoleBySuperAdmin(userId, makeAdmin, actorSession) {
+  if (!actorSession || !actorSession.isSuperAdmin) {
+    throw new Error('Bu işlem için yalnızca Ana Admin (Soğuksu Eczanesi) yetkilidir.');
+  }
+  const users = getUsers();
+  const user = users.find(u => u.id === userId);
+  if (!user) throw new Error('Kullanıcı bulunamadı.');
+  if (resolveAdminTier(user) === 'super_admin') {
+    throw new Error('Ana Admin yetkisi değiştirilemez.');
+  }
+  user.role = makeAdmin ? 'admin' : 'pharmacy';
+  user.adminTier = makeAdmin ? 'co_admin' : null;
+  user.status = 'APPROVED';
+  saveUsers(users);
+  syncApprovedUserIntoGroupFiles(user);
+  return {
+    success: true,
+    user,
+    message: makeAdmin
+      ? `${user.pharmacyName} artık Yardımcı Admin yetkisine sahiptir.`
+      : `${user.pharmacyName} standart üye eczane statüsüne alındı.`
+  };
+}
+
 // 4. Şifre Sıfırla / Değiştir (Kullanıcı veya Admin)
-function resetUserPassword(userId, newPassword) {
+function resetUserPassword(userId, newPassword, actorSession = null) {
   const users = getUsers();
   const user = users.find(u => u.id === userId);
   if (!user) throw new Error('Kullanıcı bulunamadı');
+
+  if (actorSession && actorSession.userId !== userId) {
+    if (resolveAdminTier(user) === 'super_admin' && !actorSession.isSuperAdmin) {
+      throw new Error('Ana Admin şifresi başka bir yönetici tarafından değiştirilemez.');
+    }
+    if (user.role === 'admin' && !actorSession.isSuperAdmin) {
+      throw new Error('Diğer yöneticilerin şifresini yalnızca Ana Admin sıfırlayabilir.');
+    }
+  }
 
   user.passwordHash = hashPassword(newPassword);
   if (user.role !== 'admin') {
@@ -442,9 +645,12 @@ initUsers();
 
 module.exports = {
   getUsers,
+  resolveAdminTier,
   registerPharmacyUser,
   loginUser,
   updateUserStatus,
+  deleteUserByAdmin,
+  updateUserRoleBySuperAdmin,
   resetUserPassword,
   validateSession,
   getLoginAuditLogs,

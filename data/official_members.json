@@ -12,12 +12,13 @@
     "toplamKutu": 0,
     "toplamIslem": 0,
     "kayitTarihi": "2026-11-04",
-    "district": "19 Mayıs"
+    "district": "19 Mayıs",
+    "adminTier": null
   },
   {
     "name": "Turgut Eczanesi",
     "gln": "8680001460069",
-    "status": "Bekliyor",
+    "status": "Onaylı",
     "email": "caglaturgut@hotmail.com",
     "phone": "0 (505) 865-94-92",
     "actigiTeklif": 7,
@@ -27,7 +28,8 @@
     "toplamKutu": 2180,
     "toplamIslem": 50,
     "kayitTarihi": "2026-01-12",
-    "district": "Canik"
+    "district": "Canik",
+    "adminTier": null
   },
   {
     "name": "Gökdelen Kule Eczanesi",
@@ -42,7 +44,8 @@
     "toplamKutu": 3909,
     "toplamIslem": 123,
     "kayitTarihi": "2025-07-20",
-    "district": "Atakum"
+    "district": "Atakum",
+    "adminTier": null
   },
   {
     "name": "Cankor Eczanesi",
@@ -57,7 +60,8 @@
     "toplamKutu": 21927,
     "toplamIslem": 518,
     "kayitTarihi": "2025-07-20",
-    "district": "Atakum"
+    "district": "Atakum",
+    "adminTier": null
   },
   {
     "name": "Hülya Eczanesi",
@@ -72,7 +76,8 @@
     "toplamKutu": 16995,
     "toplamIslem": 479,
     "kayitTarihi": "2025-07-20",
-    "district": "Terme"
+    "district": "Terme",
+    "adminTier": null
   },
   {
     "name": "Terme Gümüş Eczanesi",
@@ -87,7 +92,8 @@
     "toplamKutu": 20608,
     "toplamIslem": 702,
     "kayitTarihi": "2025-07-20",
-    "district": "Terme"
+    "district": "Terme",
+    "adminTier": null
   },
   {
     "name": "Akalın Eczanesi",
@@ -102,7 +108,8 @@
     "toplamKutu": 28417,
     "toplamIslem": 660,
     "kayitTarihi": "2025-07-20",
-    "district": "Terme"
+    "district": "Terme",
+    "adminTier": null
   },
   {
     "name": "Dereköy Muşta",
@@ -117,7 +124,8 @@
     "toplamKutu": 11308,
     "toplamIslem": 187,
     "kayitTarihi": "2025-07-20",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "adminTier": null
   },
   {
     "name": "Annelerparkı eczanesi",
@@ -132,7 +140,8 @@
     "toplamKutu": 35183,
     "toplamIslem": 820,
     "kayitTarihi": "2025-07-20",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "adminTier": null
   },
   {
     "name": "Ağabali Eczanesi",
@@ -147,7 +156,8 @@
     "toplamKutu": 2188,
     "toplamIslem": 93,
     "kayitTarihi": "2025-07-20",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "adminTier": null
   },
   {
     "name": "Simge Eczanesi",
@@ -162,7 +172,8 @@
     "toplamKutu": 13414,
     "toplamIslem": 363,
     "kayitTarihi": "2025-07-20",
-    "district": "Atakum"
+    "district": "Atakum",
+    "adminTier": null
   },
   {
     "name": "Duruşehir Eczanesi",
@@ -177,7 +188,8 @@
     "toplamKutu": 6437,
     "toplamIslem": 94,
     "kayitTarihi": "2025-07-20",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "adminTier": null
   },
   {
     "name": "Uysal Eczanesi",
@@ -192,7 +204,8 @@
     "toplamKutu": 9265,
     "toplamIslem": 288,
     "kayitTarihi": "2025-07-20",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "adminTier": null
   },
   {
     "name": "Duygu Eczanesi",
@@ -207,7 +220,8 @@
     "toplamKutu": 3854,
     "toplamIslem": 100,
     "kayitTarihi": "2025-07-20",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "adminTier": null
   },
   {
     "name": "Sahil Eczanesi",
@@ -222,7 +236,8 @@
     "toplamKutu": 11003,
     "toplamIslem": 332,
     "kayitTarihi": "2025-07-20",
-    "district": "Atakum"
+    "district": "Atakum",
+    "adminTier": null
   },
   {
     "name": "Hasköy Malkoç Eczanesi",
@@ -237,7 +252,8 @@
     "toplamKutu": 23413,
     "toplamIslem": 973,
     "kayitTarihi": "2025-07-20",
-    "district": "Canik"
+    "district": "Canik",
+    "adminTier": null
   },
   {
     "name": "Erturan Eczanesi",
@@ -252,7 +268,8 @@
     "toplamKutu": 10416,
     "toplamIslem": 384,
     "kayitTarihi": "2025-07-20",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "adminTier": null
   },
   {
     "name": "Çatalçam Eczanesi",
@@ -267,7 +284,8 @@
     "toplamKutu": 36941,
     "toplamIslem": 1082,
     "kayitTarihi": "2025-07-20",
-    "district": "Atakum"
+    "district": "Atakum",
+    "adminTier": null
   },
   {
     "name": "Malkoçoğlu Eczanesi",
@@ -282,12 +300,13 @@
     "toplamKutu": 14999,
     "toplamIslem": 741,
     "kayitTarihi": "2025-07-20",
-    "district": "Canik"
+    "district": "Canik",
+    "adminTier": null
   },
   {
     "name": "Terme Eczanesi",
     "gln": "8680001487905",
-    "status": "Süper Admin",
+    "status": "Yardımcı Admin",
     "email": "termeeczanesi@gmail.com",
     "phone": "0 (546) 434-40-89",
     "actigiTeklif": 123,
@@ -297,7 +316,8 @@
     "toplamKutu": 22446,
     "toplamIslem": 589,
     "kayitTarihi": "2025-07-20",
-    "district": "Terme"
+    "district": "Terme",
+    "adminTier": "co_admin"
   },
   {
     "name": "Araştırma Eczanesi",
@@ -312,7 +332,8 @@
     "toplamKutu": 8161,
     "toplamIslem": 150,
     "kayitTarihi": "2025-07-20",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "adminTier": null
   },
   {
     "name": "Güney Eczanesi",
@@ -327,12 +348,13 @@
     "toplamKutu": 8178,
     "toplamIslem": 322,
     "kayitTarihi": "2025-07-20",
-    "district": "Canik"
+    "district": "Canik",
+    "adminTier": null
   },
   {
     "name": "Yeni Yaşam Eczanesi",
     "gln": "8680001101023",
-    "status": "Süper Admin",
+    "status": "Yardımcı Admin",
     "email": "eczaneyeniyasam@gmail.com",
     "phone": "0 (532) 768-39-25",
     "actigiTeklif": 98,
@@ -342,7 +364,8 @@
     "toplamKutu": 18611,
     "toplamIslem": 554,
     "kayitTarihi": "2025-07-20",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "adminTier": "co_admin"
   },
   {
     "name": "Benek Eczanesi",
@@ -357,7 +380,8 @@
     "toplamKutu": 5622,
     "toplamIslem": 112,
     "kayitTarihi": "2025-07-20",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "adminTier": null
   },
   {
     "name": "Dokuz Eylül Eczanesi",
@@ -372,7 +396,8 @@
     "toplamKutu": 28797,
     "toplamIslem": 646,
     "kayitTarihi": "2025-07-20",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "adminTier": null
   },
   {
     "name": "Sevgi Eczanesi",
@@ -387,7 +412,8 @@
     "toplamKutu": 23544,
     "toplamIslem": 641,
     "kayitTarihi": "2025-07-20",
-    "district": "İlkadım"
+    "district": "İlkadım",
+    "adminTier": null
   },
   {
     "name": "Yeni Ayvacık Eczanesi",
@@ -402,7 +428,8 @@
     "toplamKutu": 1358,
     "toplamIslem": 17,
     "kayitTarihi": "2025-07-20",
-    "district": "Ayvacık"
+    "district": "Ayvacık",
+    "adminTier": null
   },
   {
     "name": "Vural Eczanesi/Tekkeköy",
@@ -417,7 +444,8 @@
     "toplamKutu": 21907,
     "toplamIslem": 461,
     "kayitTarihi": "2025-07-20",
-    "district": "Tekkeköy"
+    "district": "Tekkeköy",
+    "adminTier": null
   },
   {
     "name": "Kavak Eczanesi",
@@ -432,12 +460,13 @@
     "toplamKutu": 15523,
     "toplamIslem": 499,
     "kayitTarihi": "2025-07-20",
-    "district": "Kavak"
+    "district": "Kavak",
+    "adminTier": null
   },
   {
     "name": "Soğuksu Eczanesi",
     "gln": "8680001105274",
-    "status": "Süper Admin",
+    "status": "Ana Admin",
     "email": "soguksuecz@gmail.com",
     "phone": "0 (505) 501-84-74",
     "actigiTeklif": 124,
@@ -447,6 +476,7 @@
     "toplamKutu": 33955,
     "toplamIslem": 730,
     "kayitTarihi": "2025-07-20",
-    "district": "Canik"
+    "district": "Canik",
+    "adminTier": "super_admin"
   }
 ]

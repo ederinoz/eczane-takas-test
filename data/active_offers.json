@@ -1,8 +1,32 @@
 [
   {
+    "id": "4074",
+    "product": "FULSAC 20 MG 24 KAP",
+    "kalan": 175,
+    "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
+    "expiry": "2028-12-01",
+    "depoPrice": 123.56,
+    "salePrice": 92.67,
+    "discountRule": "(75+25)",
+    "note": "",
+    "date": "2026-12-04"
+  },
+  {
+    "id": "4073",
+    "product": "BACTROBAN KREM 15 GR",
+    "kalan": 40,
+    "creatorPharmacy": "Sahil Eczanesi",
+    "expiry": "2028-01-31",
+    "depoPrice": 128.79,
+    "salePrice": 103.03,
+    "discountRule": "(48+12)",
+    "note": "",
+    "date": "2026-12-04"
+  },
+  {
     "id": "4072",
     "product": "DEPREKS 20 MG 24 CAP.",
-    "kalan": 90,
+    "kalan": 0,
     "creatorPharmacy": "Annelerparkı eczanesi",
     "expiry": "2029-11-30",
     "depoPrice": 103.04,
@@ -50,7 +74,7 @@
   {
     "id": "4068",
     "product": "NAZOSTER %0.05 NAZAL SPREY",
-    "kalan": 20,
+    "kalan": 0,
     "creatorPharmacy": "Hülya Eczanesi",
     "expiry": "2028-12-30",
     "depoPrice": 91.98,
@@ -86,7 +110,7 @@
   {
     "id": "4065",
     "product": "ILIADIN 10 ML SPREY",
-    "kalan": 100,
+    "kalan": 0,
     "creatorPharmacy": "Hülya Eczanesi",
     "expiry": "2028-12-30",
     "depoPrice": 91.58,
@@ -98,7 +122,7 @@
   {
     "id": "4064",
     "product": "ALLERSET 10 MG 20 TB",
-    "kalan": 190,
+    "kalan": 90,
     "creatorPharmacy": "Kavak Eczanesi",
     "expiry": "2028-12-30",
     "depoPrice": 133.09,
@@ -110,7 +134,7 @@
   {
     "id": "4062",
     "product": "ILIADIN 10 ML SPREY",
-    "kalan": 200,
+    "kalan": 170,
     "creatorPharmacy": "Kavak Eczanesi",
     "expiry": "2030-09-30",
     "depoPrice": 119.23,
@@ -7172,30 +7196,6 @@
     "depoPrice": 145.63,
     "salePrice": 121.36,
     "discountRule": "(50+10)",
-    "note": "",
-    "date": "2026-10-01"
-  },
-  {
-    "id": "3345",
-    "product": "BUDENOSIN 0,25 MG/1 ML NEBUL",
-    "kalan": 0,
-    "creatorPharmacy": "Sevgi Eczanesi",
-    "expiry": "2028-03-31",
-    "depoPrice": 193.94,
-    "salePrice": 96.97,
-    "discountRule": "(25+25)",
-    "note": "",
-    "date": "2026-10-01"
-  },
-  {
-    "id": "3343",
-    "product": "SIFLOKS FILM KAPLI 500 MG 14 TABLET",
-    "kalan": 0,
-    "creatorPharmacy": "Uysal Eczanesi",
-    "expiry": "2028-11-30",
-    "depoPrice": 161.7,
-    "salePrice": 64.68,
-    "discountRule": "(50+75)",
     "note": "",
     "date": "2026-10-01"
   }

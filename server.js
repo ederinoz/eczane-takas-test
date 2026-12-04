@@ -10,7 +10,10 @@ const {
   registerPharmacyUser, 
   validateSession, 
   getUsers, 
+  resolveAdminTier,
   updateUserStatus, 
+  deleteUserByAdmin,
+  updateUserRoleBySuperAdmin,
   resetUserPassword,
   getLoginAuditLogs,
   saveExternalCredentials,
@@ -112,6 +115,41 @@ function getSessionFromReq(req) {
   return validateSession(token);
 }
 
+function computeUserOnboardingStatus(session) {
+  if (!session) return { completed: false, hasExternalCreds: false, hasDepoCreds: false };
+  const uid = session.userId || session.id || '';
+  const extInfo = getExternalCredentialsPublic(uid);
+  const hasExternalCreds = Boolean(extInfo && extInfo.hasCredentials);
+
+  // Doğrudan kullanıcının kendi kaydettiği depo kaydına bak (admin env varsayılanına düşmeden)
+  let savedDepo = {};
+  const depoFile = path.join(config.dataDir, 'user_depo_credentials.json');
+  if (fs.existsSync(depoFile) && uid) {
+    try {
+      const all = JSON.parse(fs.readFileSync(depoFile, 'utf-8'));
+      savedDepo = all[uid] || {};
+    } catch (e) {}
+  }
+  const sel = savedDepo.selcuk || {};
+  const allc = savedDepo.alliance || {};
+  const isk = savedDepo.iskoop || {};
+
+  const hasSelcuk = Boolean(sel.username && sel.password);
+  const hasAlliance = Boolean(allc.username && allc.password);
+  const hasIskoop = Boolean(isk.username && isk.password);
+  const hasDepoCreds = hasSelcuk || hasAlliance || hasIskoop;
+
+  return {
+    completed: hasExternalCreds && hasDepoCreds,
+    hasExternalCreds,
+    hasDepoCreds,
+    externalEmail: (extInfo && extInfo.externalEmail) || session.email || '',
+    selcuk: { username: sel.username || '', hasPassword: Boolean(sel.password) },
+    alliance: { pharmacyCode: allc.pharmacyCode || '', username: allc.username || '', hasPassword: Boolean(allc.password) },
+    iskoop: { username: isk.username || '', hasPassword: Boolean(isk.password) }
+  };
+}
+
 const server = http.createServer(async (req, res) => {
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname;
@@ -170,12 +208,12 @@ const server = http.createServer(async (req, res) => {
   // Kayıt / Erişim Talebi Oluştur (Admin Onayına Gider)
   if (req.method === 'POST' && pathname === '/api/auth/register') {
     try {
-      const { email, password, pharmacyName, gln } = await parseJsonBody(req);
+      const { email, password, pharmacyName, gln, phone, district } = await parseJsonBody(req);
       if (!email || !password || !pharmacyName) {
         return sendJson(400, { error: 'E-posta, şifre ve eczane adı zorunludur' });
       }
 
-      const result = registerPharmacyUser({ email, password, pharmacyName, gln });
+      const result = registerPharmacyUser({ email, password, pharmacyName, gln, phone, district });
       return sendJson(200, result);
     } catch (err) {
       return sendJson(400, { error: err.message });
@@ -186,7 +224,79 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && pathname === '/api/auth/me') {
     const session = getSessionFromReq(req);
     if (!session) return sendJson(401, { error: 'Oturum açılmamış' });
-    return sendJson(200, { user: session });
+    return sendJson(200, { user: session, onboarding: computeUserOnboardingStatus(session) });
+  }
+
+  // Zorunlu İlk Giriş Aktivasyon Durumu (Eski Site + Depo Şifresi)
+  if (req.method === 'GET' && pathname === '/api/user/onboarding-status') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açılmamış' });
+    return sendJson(200, computeUserOnboardingStatus(session));
+  }
+
+  // Zorunlu İlk Giriş Aktivasyonunu Tamamla (Eski Site + En Az 1 Depo Kaydı)
+  if (req.method === 'POST' && pathname === '/api/user/complete-onboarding') {
+    const session = getSessionFromReq(req);
+    if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir.' });
+    try {
+      const body = await parseJsonBody(req);
+      const uid = session.userId || session.id;
+      const currentStatus = computeUserOnboardingStatus(session);
+
+      const extEmail = String(body.externalEmail || currentStatus.externalEmail || session.email || '').trim();
+      const extPass = String(body.externalPassword || '').trim();
+
+      if (!currentStatus.hasExternalCreds && (!extEmail || !extPass)) {
+        return sendJson(400, { error: 'Lütfen eski sistem (eczanetakas.com) kullanıcı adı (e-posta) ve şifrenizi eksiksiz giriniz.' });
+      }
+      if (extEmail && extPass) {
+        saveExternalCredentials({
+          userId: uid,
+          pharmacyName: session.pharmacyName || '',
+          externalEmail: extEmail,
+          externalPassword: extPass
+        });
+      }
+
+      const selUser = String(body.selcuk?.username || '').trim();
+      const selPass = String(body.selcuk?.password || '').trim();
+      const allCode = String(body.alliance?.pharmacyCode || '').trim();
+      const allUser = String(body.alliance?.username || '').trim();
+      const allPass = String(body.alliance?.password || '').trim();
+      const iskUser = String(body.iskoop?.username || '').trim();
+      const iskPass = String(body.iskoop?.password || '').trim();
+
+      const hasNewDepo = Boolean((selUser && selPass) || (allUser && allPass) || (iskUser && iskPass));
+      if (!currentStatus.hasDepoCreds && !hasNewDepo) {
+        return sendJson(400, { error: 'Lütfen kullandığınız en az 1 Ecza Deposu (Selçuk Ecza, Alliance veya İskoop) kullanıcı adı ve şifresini giriniz.' });
+      }
+
+      const depoUpdate = {};
+      if (selUser && selPass) {
+        depoUpdate.selcuk = { enabled: true, username: selUser, password: selPass, status: 'CONNECTED', lastTested: new Date().toISOString() };
+      }
+      if (allUser && allPass) {
+        depoUpdate.alliance = { enabled: true, pharmacyCode: allCode, username: allUser, password: allPass, status: 'CONNECTED', lastTested: new Date().toISOString() };
+      }
+      if (iskUser && iskPass) {
+        depoUpdate.iskoop = { enabled: true, username: iskUser, password: iskPass, status: 'CONNECTED', lastTested: new Date().toISOString() };
+      }
+      if (Object.keys(depoUpdate).length > 0) {
+        saveUserCredentials(uid, depoUpdate, session.pharmacyName || '');
+      }
+
+      const updatedStatus = computeUserOnboardingStatus(session);
+      if (!updatedStatus.completed) {
+        return sendJson(400, { error: 'Eski sistem ve en az 1 ecza deposu bilgisi zorunludur.' });
+      }
+      return sendJson(200, {
+        success: true,
+        message: 'Eski sistem ve ecza deposu bilgileriniz güvenle kaydedildi. Sistemi kullanmaya başlayabilirsiniz.',
+        onboarding: updatedStatus
+      });
+    } catch (err) {
+      return sendJson(400, { error: err.message });
+    }
   }
 
   // ==================== ADMİN ÖZEL ROUTE'LARI ====================
@@ -350,34 +460,71 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  // Admin: Kullanıcı ve Talep Listesi
+  // Admin: Kullanıcı ve Talep Listesi (3 Admin de görüntüleyebilir)
   if (req.method === 'GET' && pathname === '/api/admin/users') {
     const session = getSessionFromReq(req);
     if (!session || session.role !== 'admin') return sendJson(403, { error: 'Yetkisiz erişim (Sadece Admin)' });
 
-    const users = getUsers().map(u => ({
-      id: u.id,
-      email: u.email,
-      pharmacyName: u.pharmacyName,
-      gln: u.gln,
-      role: u.role,
-      status: u.status,
-      createdAt: u.createdAt,
-      approvedAt: u.approvedAt
-    }));
+    const users = getUsers().map(u => {
+      const tier = resolveAdminTier(u);
+      return {
+        id: u.id,
+        email: u.email,
+        pharmacyName: u.pharmacyName,
+        gln: u.gln || '',
+        phone: u.phone || '',
+        district: u.district || '',
+        role: u.role,
+        adminTier: tier,
+        isSuperAdmin: tier === 'super_admin',
+        status: u.status,
+        createdAt: u.createdAt,
+        approvedAt: u.approvedAt
+      };
+    });
 
     const members = getOfficialMembers();
-    return sendJson(200, { users, members });
+    const pendingCount = users.filter(u => u.status === 'PENDING').length;
+    return sendJson(200, { users, members, pendingCount });
   }
 
-  // Admin: Kullanıcı Durumunu Değiştir (Onayla / Askıya Al / Reddet)
+  // Admin: Kullanıcı Durumunu Değiştir (Onayla / Askıya Al / Reddet — 3 Admin de yetkili)
   if (req.method === 'POST' && pathname === '/api/admin/users/status') {
     const session = getSessionFromReq(req);
     if (!session || session.role !== 'admin') return sendJson(403, { error: 'Yetkisiz erişim' });
 
     try {
       const { userId, status } = await parseJsonBody(req);
-      const result = updateUserStatus(userId, status);
+      const result = updateUserStatus(userId, status, session);
+      return sendJson(200, result);
+    } catch (err) {
+      return sendJson(400, { error: err.message });
+    }
+  }
+
+  // Admin: Kullanıcı veya Başvuruyu Kalıcı Sil (3 Admin de yetkili; bakiye ve Ana Admin korumalı)
+  if (req.method === 'POST' && pathname === '/api/admin/users/delete') {
+    const session = getSessionFromReq(req);
+    if (!session || session.role !== 'admin') return sendJson(403, { error: 'Yetkisiz erişim' });
+
+    try {
+      const { userId } = await parseJsonBody(req);
+      const result = deleteUserByAdmin(userId, session);
+      return sendJson(200, result);
+    } catch (err) {
+      return sendJson(400, { error: err.message });
+    }
+  }
+
+  // SADECE ANA ADMİN (Soğuksu Eczanesi): Yardımcı Admin Yetkisi Ver / Kaldır
+  if (req.method === 'POST' && pathname === '/api/admin/users/role') {
+    const session = getSessionFromReq(req);
+    if (!session || !session.isSuperAdmin) {
+      return sendJson(403, { error: 'Bu işlem için yalnızca Ana Admin (Soğuksu Eczanesi) yetkilidir.' });
+    }
+    try {
+      const { userId, makeAdmin } = await parseJsonBody(req);
+      const result = updateUserRoleBySuperAdmin(userId, Boolean(makeAdmin), session);
       return sendJson(200, result);
     } catch (err) {
       return sendJson(400, { error: err.message });
@@ -391,7 +538,7 @@ const server = http.createServer(async (req, res) => {
 
     try {
       const { userId, newPassword } = await parseJsonBody(req);
-      const result = resetUserPassword(userId, newPassword);
+      const result = resetUserPassword(userId, newPassword, session);
       return sendJson(200, result);
     } catch (err) {
       return sendJson(400, { error: err.message });
@@ -497,15 +644,11 @@ const server = http.createServer(async (req, res) => {
     const allOffers = getActiveOffers();
 
     let myOffers = [];
-    if (session && session.role === 'admin') {
+    const isSoguksuAdmin = Boolean(session && session.isSuperAdmin);
+    if (session && myName) {
       myOffers = allOffers.filter(o => {
         const cr = (o.creatorPharmacy || '').replace(/\s*\(Admin\)\s*/i, '').toLowerCase().trim();
-        return cr === myName || cr.includes('soğuksu') || cr.includes('soguksu') || !cr;
-      });
-    } else if (session && myName) {
-      myOffers = allOffers.filter(o => {
-        const cr = (o.creatorPharmacy || '').replace(/\s*\(Admin\)\s*/i, '').toLowerCase().trim();
-        return cr === myName;
+        return cr === myName || (isSoguksuAdmin && (cr.includes('soğuksu') || cr.includes('soguksu') || !cr));
       });
     } else {
       myOffers = allOffers.filter(o => (o.creatorPharmacy || '').toLowerCase().includes('oğuksu'));
@@ -518,7 +661,7 @@ const server = http.createServer(async (req, res) => {
         const legacy = JSON.parse(fs.readFileSync(myOffersFile, 'utf-8'));
         legacy.forEach(lo => {
           const lCr = (lo.creatorPharmacy || '').replace(/\s*\(Admin\)\s*/i, '').toLowerCase().trim();
-          const matches = session && session.role === 'admin' ? (lCr.includes('soğuksu') || lCr.includes('soguksu') || !lCr) : (lCr === myName);
+          const matches = (lCr === myName) || (isSoguksuAdmin && (lCr.includes('soğuksu') || lCr.includes('soguksu') || !lCr));
           if (matches && !myOffers.some(mo => String(mo.id) === String(lo.id))) {
             myOffers.push(lo);
           }
@@ -626,6 +769,12 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && pathname === '/api/market/offers/create') {
     const session = getSessionFromReq(req);
     if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    if (process.env.SKIP_ONBOARDING_GATE !== 'true' && !computeUserOnboardingStatus(session).completed) {
+      return sendJson(403, {
+        error: 'İşlem yapabilmek için önce Eski Sistem (eczanetakas.com) ve en az 1 Ecza Deposu giriş bilgilerinizi kaydetmeniz zorunludur.',
+        onboardingRequired: true
+      });
+    }
 
     try {
       const body = await parseJsonBody(req);
@@ -667,6 +816,12 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && pathname === '/api/market/offers/join') {
     const session = getSessionFromReq(req);
     if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    if (process.env.SKIP_ONBOARDING_GATE !== 'true' && !computeUserOnboardingStatus(session).completed) {
+      return sendJson(403, {
+        error: 'Tekliflere katılabilmek için önce Eski Sistem (eczanetakas.com) ve en az 1 Ecza Deposu giriş bilgilerinizi kaydetmeniz zorunludur.',
+        onboardingRequired: true
+      });
+    }
 
     try {
       const { offerId, quantity } = await parseJsonBody(req);
@@ -845,7 +1000,9 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === 'POST' && pathname === '/api/admin/toggle-main-site-write') {
     const session = getSessionFromReq(req);
-    if (!session || session.role !== 'admin') return sendJson(403, { error: 'Admin yetkisi gereklidir' });
+    if (!session || !session.isSuperAdmin) {
+      return sendJson(403, { error: 'Bu kritik sistem şalteri için yalnızca Ana Admin (Soğuksu Eczanesi) yetkilidir.' });
+    }
     try {
       const { enabled } = await parseJsonBody(req);
       const settingsPath = path.join(config.dataDir, 'system_settings.json');

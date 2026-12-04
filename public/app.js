@@ -74,8 +74,13 @@ function setupAuthenticatedView(user) {
 
   const userRoleBadge = document.getElementById('userRoleBadge');
   if (userRoleBadge) {
-    userRoleBadge.innerText = user.role === 'admin' ? 'Yönetici' : 'Eczane';
-    userRoleBadge.style.background = user.role === 'admin' ? '#0284c7' : '#10b981';
+    const isSuper = Boolean(user.isSuperAdmin || user.adminTier === 'super_admin');
+    userRoleBadge.innerText = user.role === 'admin'
+      ? (isSuper ? '👑 Ana Admin' : '🛡️ Yardımcı Admin')
+      : 'Eczane';
+    userRoleBadge.style.background = user.role === 'admin'
+      ? (isSuper ? '#7c3aed' : '#0284c7')
+      : '#10b981';
   }
 
   const userDisplayName = document.getElementById('userDisplayName');
@@ -139,6 +144,143 @@ function setupAuthenticatedView(user) {
   loadPharmaciesForOffers();
   setupHedefToggle();
   populateProfileTab();
+  checkAndEnforceMandatoryOnboarding();
+  if (user.role === 'admin') {
+    fetchAdminUsers();
+  }
+}
+
+window.logoutFromOnboarding = function() {
+  localStorage.removeItem('eczane_token');
+  location.reload();
+};
+
+async function checkAndEnforceMandatoryOnboarding() {
+  const modal = document.getElementById('mandatoryOnboardingModal');
+  if (!modal || !currentUser) return;
+  try {
+    const res = await fetch('/api/user/onboarding-status', { headers: authHeaders() });
+    if (!res.ok) return;
+    const st = await res.json();
+    if (st && st.completed) {
+      modal.style.display = 'none';
+      return;
+    }
+
+    const titleEl = document.getElementById('onboardPharmacyTitle');
+    if (titleEl) titleEl.innerText = (currentUser.pharmacyName || 'Eczaneniz').replace(/\s*\(Admin\)\s*/i, '');
+
+    const extEmailEl = document.getElementById('onboardExternalEmail');
+    const extPassEl = document.getElementById('onboardExternalPass');
+    const extBadge = document.getElementById('onboardExtStatusBadge');
+
+    if (extEmailEl) extEmailEl.value = st.externalEmail || currentUser.email || '';
+    if (st.hasExternalCreds) {
+      if (extBadge) {
+        extBadge.innerText = '✅ Şifreli Kasada Kayıtlı';
+        extBadge.style.background = '#dcfce7';
+        extBadge.style.color = '#15803d';
+      }
+      if (extPassEl) {
+        extPassEl.value = '';
+        extPassEl.placeholder = 'Kayıtlı (Değiştirmek istemiyorsanız boş bırakabilirsiniz)';
+      }
+    } else {
+      if (extBadge) {
+        extBadge.innerText = 'Zorunlu';
+        extBadge.style.background = '#fee2e2';
+        extBadge.style.color = '#b91c1c';
+      }
+      if (extPassEl) {
+        extPassEl.value = '';
+        extPassEl.placeholder = 'Eski sitedeki giriş şifreniz...';
+      }
+    }
+
+    const selUserEl = document.getElementById('onboardSelcukUser');
+    const allCodeEl = document.getElementById('onboardAllianceCode');
+    const allUserEl = document.getElementById('onboardAllianceUser');
+    const iskUserEl = document.getElementById('onboardIskoopUser');
+    if (selUserEl && st.selcuk?.username) selUserEl.value = st.selcuk.username;
+    if (allCodeEl && st.alliance?.pharmacyCode) allCodeEl.value = st.alliance.pharmacyCode;
+    if (allUserEl && st.alliance?.username) allUserEl.value = st.alliance.username;
+    if (iskUserEl && st.iskoop?.username) iskUserEl.value = st.iskoop.username;
+
+    modal.dataset.hasExt = st.hasExternalCreds ? '1' : '0';
+    modal.style.display = 'flex';
+  } catch (e) {
+    console.error('Onboarding kontrol hatası:', e);
+  }
+}
+
+const formMandatoryOnboarding = document.getElementById('formMandatoryOnboarding');
+if (formMandatoryOnboarding) {
+  formMandatoryOnboarding.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const modal = document.getElementById('mandatoryOnboardingModal');
+    const errBox = document.getElementById('onboardErrorBox');
+    const btn = document.getElementById('btnSubmitOnboarding');
+    if (errBox) errBox.style.display = 'none';
+
+    const hasExtAlready = modal && modal.dataset.hasExt === '1';
+    const externalEmail = (document.getElementById('onboardExternalEmail')?.value || '').trim();
+    const externalPassword = document.getElementById('onboardExternalPass')?.value || '';
+
+    const selcukUser = (document.getElementById('onboardSelcukUser')?.value || '').trim();
+    const selcukPass = document.getElementById('onboardSelcukPass')?.value || '';
+    const allianceCode = (document.getElementById('onboardAllianceCode')?.value || '').trim();
+    const allianceUser = (document.getElementById('onboardAllianceUser')?.value || '').trim();
+    const alliancePass = document.getElementById('onboardAlliancePass')?.value || '';
+    const iskoopUser = (document.getElementById('onboardIskoopUser')?.value || '').trim();
+    const iskoopPass = document.getElementById('onboardIskoopPass')?.value || '';
+
+    if (!hasExtAlready && (!externalEmail || !externalPassword)) {
+      if (errBox) {
+        errBox.innerText = '⚠️ Lütfen 1. adımdaki Eski Sistem (eczanetakas.com) e-posta ve şifrenizi giriniz.';
+        errBox.style.display = 'block';
+      }
+      return;
+    }
+
+    const hasAnyDepo = Boolean((selcukUser && selcukPass) || (allianceUser && alliancePass) || (iskoopUser && iskoopPass));
+    if (!hasAnyDepo) {
+      if (errBox) {
+        errBox.innerText = '⚠️ Lütfen 2. adımda çalıştığınız en az 1 Ecza Deposunun (Selçuk Ecza, Alliance veya İskoop) kullanıcı adı ve şifresini eksiksiz giriniz.';
+        errBox.style.display = 'block';
+      }
+      return;
+    }
+
+    if (btn) btn.disabled = true;
+    try {
+      const res = await fetch('/api/user/complete-onboarding', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({
+          externalEmail,
+          externalPassword,
+          selcuk: { username: selcukUser, password: selcukPass },
+          alliance: { pharmacyCode: allianceCode, username: allianceUser, password: alliancePass },
+          iskoop: { username: iskoopUser, password: iskoopPass }
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Bilgiler kaydedilemedi');
+
+      if (modal) modal.style.display = 'none';
+      if (typeof showToast === 'function') {
+        showToast('✅ Eski sistem ve ecza deposu şifreleriniz güvenle kaydedildi!', 'success');
+      }
+      fetchUserDepoCredentials(currentUser?.role === 'admin' ? 'admin' : 'ph');
+    } catch (err) {
+      if (errBox) {
+        errBox.innerText = '⚠️ ' + err.message;
+        errBox.style.display = 'block';
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
 }
 
 window.addEventListener('hashchange', () => {
@@ -193,10 +335,13 @@ document.getElementById('formLogin').addEventListener('submit', async (e) => {
   }
 });
 
-// Kayıt Formu Submit
+// Kayıt Formu Submit (Dışarıdan Yeni Üyelik Başvurusu -> 3 Admin Onayına Düşer)
 document.getElementById('formRegister').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const pharmacyName = document.getElementById('regPharmacySelect').value;
+  const pharmacyName = (document.getElementById('regPharmacyName')?.value || '').trim();
+  const gln = (document.getElementById('regGln')?.value || '').trim();
+  const district = (document.getElementById('regDistrict')?.value || '').trim();
+  const phone = (document.getElementById('regPhone')?.value || '').trim();
   const email = document.getElementById('regEmail').value.trim();
   const password = document.getElementById('regPassword').value;
   const passwordConfirm = document.getElementById('regPasswordConfirm').value;
@@ -205,6 +350,12 @@ document.getElementById('formRegister').addEventListener('submit', async (e) => 
 
   errBox.style.display = 'none';
   succBox.style.display = 'none';
+
+  if (password.length < 4) {
+    errBox.innerText = 'Şifre en az 4 karakter olmalıdır!';
+    errBox.style.display = 'block';
+    return;
+  }
 
   if (password !== passwordConfirm) {
     errBox.innerText = 'Şifreler birbiriyle uyuşmuyor!';
@@ -216,7 +367,7 @@ document.getElementById('formRegister').addEventListener('submit', async (e) => 
     const res = await fetch('/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pharmacyName, email, password })
+      body: JSON.stringify({ pharmacyName, gln, district, phone, email, password })
     });
     const result = await res.json();
     if (!res.ok) throw new Error(result.error || 'Kayıt başarısız');
@@ -230,20 +381,9 @@ document.getElementById('formRegister').addEventListener('submit', async (e) => 
   }
 });
 
-// Kayıt İçin Eczane Listesini Doldur
+// Kayıt Formu Yardımcı Yükleyici (Eski select kalktığı için güvenli no-op)
 async function loadPharmacyOptionsForRegister() {
-  const select = document.getElementById('regPharmacySelect');
-  try {
-    const res = await fetch('/api/data');
-    const data = await res.json();
-    select.innerHTML = '<option value="">Eczanenizi listeden seçin...</option>';
-    (data.pharmacies || []).forEach(p => {
-      const opt = document.createElement('option');
-      opt.value = p.name;
-      opt.innerText = p.name;
-      select.appendChild(opt);
-    });
-  } catch (e) {}
+  return;
 }
 
 // Test Kullanıcıları Hızlı Seçim Listesini Doldur
@@ -2067,20 +2207,48 @@ window.confirmPharmacyDelivery = async function(txKey) {
 // ==================== 3. ADMİN: RESMİ ÜYELER VE YETKİ YÖNETİMİ (TAB 9) ====================
 
 let allOfficialMembers = [];
+let allAdminUsersMap = {};
+let allAdminUsersList = [];
+
+function normMemberKey(s) {
+  return String(s || '').replace(/\s*\(Admin\)\s*/i, '').trim().toLocaleLowerCase('tr-TR');
+}
 
 async function fetchAdminUsers() {
   try {
     let members = [];
     let summary = null;
+    let users = [];
 
     try {
-      const res = await fetch('/api/admin/members', { headers: authHeaders() });
-      if (res.ok) {
-        const data = await res.json();
+      const [resMem, resUsr] = await Promise.all([
+        fetch('/api/admin/members', { headers: authHeaders() }),
+        fetch('/api/admin/users', { headers: authHeaders() })
+      ]);
+      if (resMem.ok) {
+        const data = await resMem.json();
         members = data.members || [];
         summary = data.summary;
       }
+      if (resUsr.ok) {
+        const uData = await resUsr.json();
+        users = uData.users || [];
+      }
     } catch (e) {}
+
+    allAdminUsersList = users;
+    allAdminUsersMap = {};
+    users.forEach(u => {
+      allAdminUsersMap[normMemberKey(u.pharmacyName)] = u;
+    });
+
+    // Sol menü bekleyen başvuru rozeti
+    const pendingList = users.filter(u => u.status === 'PENDING');
+    const sidePendingBadge = document.getElementById('sidebarPendingUsersBadge');
+    if (sidePendingBadge) {
+      sidePendingBadge.innerText = pendingList.length;
+      sidePendingBadge.style.display = pendingList.length > 0 ? 'inline-block' : 'none';
+    }
 
     // Statik dosya yedeği (Kesintisiz çalışma)
     if (!members || members.length === 0) {
@@ -2116,10 +2284,59 @@ async function fetchAdminUsers() {
       if (elBoxes) elBoxes.innerText = (summary.groupTotalBoxes || 460559).toLocaleString('tr-TR');
     }
 
+    renderPendingUserRequests(users);
     renderOfficialMembers(allOfficialMembers);
   } catch (e) {
     console.error('fetchAdminUsers hatası:', e);
   }
+}
+
+function renderPendingUserRequests(users) {
+  const card = document.getElementById('pendingUserRequestsCard');
+  const tbody = document.getElementById('pendingUserRequestsBody');
+  const countBadge = document.getElementById('pendingRequestsCountBadge');
+  if (!card || !tbody) return;
+
+  const nonApproved = (users || []).filter(u => u.status && u.status !== 'APPROVED');
+  if (nonApproved.length === 0) {
+    card.style.display = 'none';
+    tbody.innerHTML = '';
+    return;
+  }
+
+  card.style.display = 'block';
+  if (countBadge) countBadge.innerText = nonApproved.length;
+
+  tbody.innerHTML = nonApproved.map(u => {
+    const st = u.status || 'PENDING';
+    const stBadge = st === 'PENDING'
+      ? `<span style="background: #fef3c7; color: #b45309; padding: 4px 9px; border-radius: 6px; font-weight: 800; font-size: 11px;">⏳ Onay Bekliyor</span>`
+      : (st === 'REJECTED'
+        ? `<span style="background: #fee2e2; color: #b91c1c; padding: 4px 9px; border-radius: 6px; font-weight: 800; font-size: 11px;">❌ Reddedildi</span>`
+        : `<span style="background: #e2e8f0; color: #475569; padding: 4px 9px; border-radius: 6px; font-weight: 800; font-size: 11px;">⏸️ Askıda</span>`);
+
+    return `
+      <tr style="border-bottom: 1px solid #f1f5f9;">
+        <td style="padding: 12px 16px;">
+          <div style="font-weight: 800; color: #0f172a; font-size: 13px;">${escapeHtml(u.pharmacyName)}</div>
+          <div style="font-size: 11px; color: #64748b;">GLN: ${escapeHtml(u.gln || 'Belirtilmedi')}</div>
+        </td>
+        <td style="padding: 12px 14px;">
+          <div style="font-weight: 600; color: #334155; font-size: 12.5px;">${escapeHtml(u.email)}</div>
+          <div style="font-size: 11px; color: #64748b;">${escapeHtml(u.phone || '-')} • ${escapeHtml(u.district || 'Merkez')}</div>
+        </td>
+        <td style="padding: 12px 14px; text-align: center;">${stBadge}</td>
+        <td style="padding: 12px 14px; text-align: center; font-size: 12px; color: #64748b;">${escapeHtml((u.createdAt || '').slice(0, 10) || '-')}</td>
+        <td style="padding: 12px 16px; text-align: right;">
+          <div style="display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end;">
+            <button type="button" onclick="setAdminUserStatus('${escapeHtml(u.id)}', 'APPROVED')" style="background: #16a34a; color: #fff; border: none; padding: 5px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;">✅ Onayla</button>
+            ${st !== 'REJECTED' ? `<button type="button" onclick="setAdminUserStatus('${escapeHtml(u.id)}', 'REJECTED')" style="background: #f59e0b; color: #fff; border: none; padding: 5px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;">❌ Reddet</button>` : ''}
+            <button type="button" onclick="deleteAdminUser('${escapeHtml(u.id)}', '${escapeHtml(u.pharmacyName).replace(/'/g, "\\'")}')" style="background: #dc2626; color: #fff; border: none; padding: 5px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;">🗑️ Sil</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
 }
 
 window.filterAdminMembersTable = function() {
@@ -2168,15 +2385,29 @@ function renderOfficialMembers(members) {
   if (!tbody) return;
 
   if (!members || members.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4" style="color: #a1a5b7;">Kayıtlı üye bulunamadı.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4" style="color: #a1a5b7;">Kayıtlı üye bulunamadı.</td></tr>';
     return;
   }
 
+  const viewerIsSuperAdmin = Boolean(currentUser && (currentUser.isSuperAdmin || currentUser.adminTier === 'super_admin'));
+
   tbody.innerHTML = members.map(m => {
-    const isSuperAdmin = (m.status || '').toLowerCase().includes('admin');
-    const statusBadge = isSuperAdmin
-      ? `<span style="background: #fff8dd; color: #ffc700; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 11px;">Süper Admin</span>`
-      : `<span style="background: #f1faff; color: #009ef7; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 11px;">Onaylı</span>`;
+    const matchedUser = allAdminUsersMap[normMemberKey(m.name)] || null;
+    const tier = (matchedUser && matchedUser.adminTier) || m.adminTier || null;
+    const isTargetSuper = tier === 'super_admin' || normMemberKey(m.name) === 'soğuksu eczanesi';
+    const isTargetCoAdmin = !isTargetSuper && (tier === 'co_admin' || (matchedUser && matchedUser.role === 'admin'));
+    const uStatus = matchedUser ? matchedUser.status : 'APPROVED';
+
+    let statusBadge = `<span style="background: #f1faff; color: #009ef7; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 11px;">✅ Onaylı Üye</span>`;
+    if (isTargetSuper) {
+      statusBadge = `<span style="background: #ede9fe; color: #6d28d9; padding: 4px 10px; border-radius: 6px; font-weight: 800; font-size: 11px; border: 1px solid #ddd6fe;">👑 Ana Admin</span>`;
+    } else if (isTargetCoAdmin) {
+      statusBadge = `<span style="background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 6px; font-weight: 800; font-size: 11px; border: 1px solid #bae6fd;">🛡️ Yardımcı Admin</span>`;
+    } else if (uStatus === 'SUSPENDED') {
+      statusBadge = `<span style="background: #f1f5f9; color: #475569; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 11px;">⏸️ Askıda</span>`;
+    } else if (uStatus === 'REJECTED') {
+      statusBadge = `<span style="background: #fee2e2; color: #b91c1c; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 11px;">❌ Reddedildi</span>`;
+    }
 
     const totalOps = (m.toplamIslem || ((m.actigiTeklif || 0) + (m.katildigiTeklif || 0))).toLocaleString('tr-TR');
     const totalUnits = (m.toplamKutu || ((m.dagittigiKutu || 0) + (m.aldigiKutu || 0))).toLocaleString('tr-TR');
@@ -2189,11 +2420,32 @@ function renderOfficialMembers(members) {
          </a>`
       : `<span>${escapeHtml(m.name)}</span>`;
 
+    let actionsHtml = `<span style="font-size: 11px; color: #94a3b8;">Korumalı</span>`;
+    if (matchedUser && !isTargetSuper) {
+      const canManageTarget = !isTargetCoAdmin || viewerIsSuperAdmin;
+      const btns = [];
+      if (canManageTarget) {
+        if (uStatus === 'APPROVED') {
+          btns.push(`<button type="button" onclick="setAdminUserStatus('${escapeHtml(matchedUser.id)}', 'SUSPENDED')" style="background: #fef3c7; color: #b45309; border: 1px solid #fde68a; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;" title="Erişimi Geçici Durdur">Askıya Al</button>`);
+        } else {
+          btns.push(`<button type="button" onclick="setAdminUserStatus('${escapeHtml(matchedUser.id)}', 'APPROVED')" style="background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;">Aktifleştir</button>`);
+        }
+        btns.push(`<button type="button" onclick="resetPasswordPrompt('${escapeHtml(matchedUser.id)}')" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;" title="Yeni Şifre Belirle">🔑 Şifre</button>`);
+        btns.push(`<button type="button" onclick="deleteAdminUser('${escapeHtml(matchedUser.id)}', '${escapeHtml(m.name).replace(/'/g, "\\'")}')" style="background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;" title="Kalıcı Olarak Sil">🗑️</button>`);
+      }
+      if (viewerIsSuperAdmin) {
+        btns.push(`<button type="button" onclick="toggleCoAdminRole('${escapeHtml(matchedUser.id)}', ${isTargetCoAdmin ? 'false' : 'true'})" style="background: #ede9fe; color: #6d28d9; border: 1px solid #ddd6fe; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;" title="Yalnızca Ana Admin Yetkisi">${isTargetCoAdmin ? 'Üye Yap' : '🛡️ Yrd. Admin'}</button>`);
+      }
+      if (btns.length > 0) {
+        actionsHtml = `<div style="display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end;">${btns.join('')}</div>`;
+      }
+    }
+
     return `
       <tr style="border-bottom: 1px solid #f1f1f4; transition: background 0.15s ease;">
         <td style="padding: 14px 18px;">
           <div style="font-weight: 700; color: #181c32; font-size: 13px;">${memberNameHtml}</div>
-          <div style="font-size: 11px; color: #a1a5b7; font-weight: 600; margin-top: 2px;">GLN : ${escapeHtml(m.gln || '---')}</div>
+          <div style="font-size: 11px; color: #a1a5b7; font-weight: 600; margin-top: 2px;">GLN : ${escapeHtml(m.gln || '---')} • ${escapeHtml(m.district || 'Merkez')}</div>
         </td>
         <td style="padding: 14px; text-align: center;">
           ${statusBadge}
@@ -2217,6 +2469,9 @@ function renderOfficialMembers(members) {
           <div style="font-size: 13px; font-weight: 700; color: #181c32;">${totalOps} İşlem</div>
           <div style="font-size: 11px; color: #7e8299; margin-top: 2px;">(${totalUnits} Kutu)</div>
         </td>
+        <td style="padding: 14px 16px; text-align: right;">
+          ${actionsHtml}
+        </td>
       </tr>
     `;
   }).join('');
@@ -2229,7 +2484,49 @@ window.setAdminUserStatus = async function(userId, status) {
       headers: authHeaders(),
       body: JSON.stringify({ userId, status })
     });
-    if (!res.ok) throw new Error('İşlem başarısız');
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'İşlem başarısız');
+    if (typeof showToast === 'function') {
+      const msg = status === 'APPROVED' ? '✅ Eczane başvurusu onaylandı!' : (status === 'REJECTED' ? 'Başvuru reddedildi.' : 'Kullanıcı durumu güncellendi.');
+      showToast(msg, 'success');
+    }
+    fetchAdminUsers();
+  } catch (err) {
+    alert('Hata: ' + err.message);
+  }
+};
+
+window.deleteAdminUser = async function(userId, pharmacyName) {
+  if (!confirm(`"${pharmacyName}" kaydını / başvurusunu sistemden kalıcı olarak silmek istediğinize emin misiniz?`)) return;
+  try {
+    const res = await fetch('/api/admin/users/delete', {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ userId })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Silme işlemi başarısız');
+    if (typeof showToast === 'function') showToast(data.message || 'Kayıt kalıcı olarak silindi.', 'success');
+    fetchAdminUsers();
+  } catch (err) {
+    alert('Silinemiyor: ' + err.message);
+  }
+};
+
+window.toggleCoAdminRole = async function(userId, makeAdmin) {
+  const confirmMsg = makeAdmin
+    ? 'Bu eczaneye Yardımcı Admin yetkisi vermek istediğinize emin misiniz?'
+    : 'Bu eczanenin Yardımcı Admin yetkisini kaldırıp standart üye yapmak istediğinize emin misiniz?';
+  if (!confirm(confirmMsg)) return;
+  try {
+    const res = await fetch('/api/admin/users/role', {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ userId, makeAdmin })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Yetki güncellenemedi');
+    if (typeof showToast === 'function') showToast(data.message || 'Yetki güncellendi.', 'success');
     fetchAdminUsers();
   } catch (err) {
     alert('Hata: ' + err.message);
@@ -4379,10 +4676,11 @@ function updateDashboardStats() {
   const myName = rawName.replace(/\s*\(Admin\)\s*/i, '').trim().toLowerCase();
   const isAdmin = currentUser.role === 'admin';
 
-  // 1. Eklediğim Teklifler Sayısı
+  // 1. Eklediğim Teklifler Sayısı (Yardımcı Adminler yalnızca kendi eczanesini görür)
+  const isSoguksuSuper = Boolean(currentUser.isSuperAdmin || currentUser.adminTier === 'super_admin');
   const myOffers = (currentMarketOffers || []).filter(o => {
     const creator = (o.creatorPharmacy || '').replace(/\s*\(Admin\)\s*/i, '').trim().toLowerCase();
-    if (isAdmin) {
+    if (isSoguksuSuper) {
       return creator === myName || creator.includes('soğuksu') || creator.includes('soguksu');
     }
     return creator === myName;
@@ -4476,9 +4774,10 @@ function renderMyOffers(filterQuery = '') {
     }
   });
 
+  const isSoguksuSuper = Boolean(currentUser.isSuperAdmin || currentUser.adminTier === 'super_admin');
   let myOffers = combined.filter(o => {
     const creator = (o.creatorPharmacy || '').replace(/\s*\(Admin\)\s*/i, '').toLowerCase().trim();
-    if (isAdmin) {
+    if (isSoguksuSuper) {
       return creator === cleanMyName || creator.includes('soğuksu') || creator.includes('soguksu') || !o.creatorPharmacy;
     }
     return creator === cleanMyName;
