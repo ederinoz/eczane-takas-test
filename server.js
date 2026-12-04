@@ -160,7 +160,7 @@ const server = http.createServer(async (req, res) => {
       const { email, password } = await parseJsonBody(req);
       if (!email || !password) return sendJson(400, { error: 'E-posta ve şifre zorunludur' });
 
-      const result = loginUser(email, password);
+      const result = await loginUser(email, password);
       return sendJson(200, result);
     } catch (err) {
       return sendJson(401, { error: err.message });

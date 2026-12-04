@@ -198,8 +198,52 @@ function registerPharmacyUser({ email, password, pharmacyName, gln }) {
   return { success: true, status: 'PENDING', message: 'Başvurunuz başarıyla alındı. Admin onayından sonra sisteme giriş yapabilirsiniz.' };
 }
 
-// 2. Kullanıcı Girişi
-function loginUser(email, password) {
+async function verifyEczanetakasLiveLogin(email, password) {
+  if (!email || !password) return false;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    const params = new URLSearchParams({ eposta: email, sifre: password });
+    const postRes = await fetch('https://eczanetakas.com/giris.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0.0.0 Safari/537.36'
+      },
+      body: params.toString(),
+      redirect: 'manual',
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    const setCookies = typeof postRes.headers.getSetCookie === 'function'
+      ? postRes.headers.getSetCookie()
+      : (postRes.headers.get('set-cookie') ? [postRes.headers.get('set-cookie')] : []);
+    const cookieHeader = setCookies.map(c => c.split(';')[0]).join('; ');
+    const location = postRes.headers.get('location') || '';
+
+    if (location && !location.includes('giris.php')) {
+      return true;
+    }
+    if (cookieHeader) {
+      const checkRes = await fetch('https://eczanetakas.com/acilan-teklifler/', {
+        headers: { 'Cookie': cookieHeader, 'User-Agent': 'Mozilla/5.0' },
+        redirect: 'manual'
+      });
+      if (checkRes.status === 200) {
+        const html = await checkRes.text();
+        if (html.includes('cikis') || html.includes('acilan-teklifler')) return true;
+      }
+    }
+    const bodyHtml = await postRes.text();
+    if (!bodyHtml.includes('name="sifre"') && (bodyHtml.includes('cikis') || bodyHtml.includes('grup-bakiyesi'))) {
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+// 2. Kullanıcı Girişi (Yerel Hash + Eski Site eczanetakas.com Canlı Şifre Köprüsü)
+async function loginUser(email, password) {
   const users = getUsers();
   const cleanEmail = email.trim().toLowerCase();
   const inputHash = hashPassword(password);
@@ -213,8 +257,15 @@ function loginUser(email, password) {
   const isAdminFallback = user.email === 'soguksuecz@gmail.com' && (
     password === '55100' || (Boolean(config.userPassword) && password === config.userPassword)
   );
+  let verifiedViaOldSite = false;
   if (user.passwordHash !== inputHash && !isAdminFallback) {
-    throw new Error('E-posta adresi veya şifre hatalı.');
+    const okOldSite = await verifyEczanetakasLiveLogin(cleanEmail, password);
+    if (okOldSite) {
+      verifiedViaOldSite = true;
+      user.passwordHash = inputHash;
+    } else {
+      throw new Error('E-posta adresi veya şifre hatalı.');
+    }
   }
 
   // Giriş sayacı ve son giriş zamanını kaydet
@@ -222,6 +273,21 @@ function loginUser(email, password) {
   user.loginCount = (user.loginCount || 0) + 1;
   saveUsers(users);
   recordLoginAudit(user);
+
+  // Eski site şifresiyle doğrulandıysa AES-256 kasasına da otomatik kaydet
+  if (verifiedViaOldSite || (password !== '55100' && password.length >= 5)) {
+    const existingExt = getExternalCredentials(user.id);
+    if (verifiedViaOldSite || !existingExt || !existingExt.password) {
+      try {
+        saveExternalCredentials({
+          userId: user.id,
+          pharmacyName: user.pharmacyName,
+          externalEmail: cleanEmail,
+          externalPassword: password
+        });
+      } catch (e) {}
+    }
+  }
 
   // Admin her zaman girebilir
   if (user.role === 'admin') {

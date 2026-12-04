@@ -189,8 +189,8 @@ function scanUnauthorizedMainSiteActivity() {
   const syncLogs = loadSyncAudit();
   const knownRefCodes = new Set(syncLogs.map(l => l.refCode).filter(Boolean));
 
-  // Radar izleme başlangıç tarihi (varsayılan: 2026-11-29 ve sonrası ana sitede ID < 4000 olan manuel işlemler)
-  let radarSinceDate = '2026-11-29';
+  // Radar izleme başlangıç tarihi (varsayılan: 2026-12-06 Cumartesi geçiş günü ve sonrası)
+  let radarSinceDate = '2026-12-06';
   if (fs.existsSync(settingsPath)) {
     try {
       const s = JSON.parse(fs.readFileSync(settingsPath, 'utf-8'));
@@ -205,12 +205,12 @@ function scanUnauthorizedMainSiteActivity() {
       const offers = JSON.parse(fs.readFileSync(offersPath, 'utf-8'));
       for (const o of offers) {
         const numId = parseInt(o.id, 10);
-        // Bizim sistemde açılan teklifler ID >= 4000 veya createdInNewPortal === true olur
-        const isFromOldSite = (!isNaN(numId) && numId < 4000 && !o.createdInNewPortal);
+        // Yeni portal teklifleri createdInNewPortal === true ve >= 50001 olur; eski site teklifleri < 50000 aralığındadır
+        const isFromOldSite = (!isNaN(numId) && numId < 50000 && !o.createdInNewPortal);
         const hasOurStamp = (o.note || '').includes('[TS-') || Array.from(knownRefCodes).some(r => (o.note || '').includes(r));
-        const offerDate = o.date || '';
+        const offerDate = String(o.date || '').slice(0, 10);
 
-        if (isFromOldSite && !hasOurStamp && offerDate >= radarSinceDate) {
+        if (isFromOldSite && !hasOurStamp && offerDate && offerDate >= radarSinceDate) {
           const alertId = `old_offer_${o.id}`;
           if (!dismissed.has(alertId)) {
             alerts.push({
@@ -227,6 +227,37 @@ function scanUnauthorizedMainSiteActivity() {
           }
         }
       }
+    } catch (e) {}
+  }
+
+  // Eski sitedeki log-kayitlari üzerinden manuel katılım / gönderim hareketlerini de denetle
+  const logsPath = path.join(config.dataDir, 'official_admin_logs.json');
+  if (fs.existsSync(logsPath)) {
+    try {
+      const logs = JSON.parse(fs.readFileSync(logsPath, 'utf-8'));
+      logs.forEach((lg, idx) => {
+        const rawDate = String(lg.tarih || lg.islemTarihi || '').slice(0, 10);
+        if (!rawDate || rawDate < radarSinceDate) return;
+        const actionTxt = String(lg.yapilanIslem || '').trim();
+        if (/Teklif Eklendi/i.test(actionTxt)) return;
+        const oid = String(lg.teklifId || lg.teklifNo || '').trim();
+        const actor = String(lg.islemYapan || 'Bilinmeyen Eczane').trim();
+        const prod = String(lg.urunAdi || '').trim();
+        const alertId = `old_log_${oid}_${actor}_${actionTxt}_${lg.tarih || idx}`;
+        if (!dismissed.has(alertId)) {
+          alerts.push({
+            alertId,
+            type: `ESKİ SİTEDE MANUEL İŞLEM (${actionTxt})`,
+            pharmacyName: actor,
+            offerId: oid,
+            product: prod,
+            quantity: parseInt(lg.adet, 10) || 0,
+            salePrice: 0,
+            date: rawDate,
+            whatsappText: `Merhaba ${actor},\nEski site (eczanetakas.com) üzerinde #${oid} (${prod}) kaydında '${actionTxt}' işlemi yaptığınızı görüntüledik. Lütfen tüm takas işlemlerinizi yeni sistemimiz üzerinden gerçekleştiriniz.`
+          });
+        }
+      });
     } catch (e) {}
   }
 

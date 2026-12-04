@@ -1,8 +1,92 @@
 [
   {
+    "id": "4072",
+    "product": "DEPREKS 20 MG 24 CAP.",
+    "kalan": 90,
+    "creatorPharmacy": "Annelerparkı eczanesi",
+    "expiry": "2029-11-30",
+    "depoPrice": 103.04,
+    "salePrice": 79.26,
+    "discountRule": "(100+30)",
+    "note": "",
+    "date": "2026-12-04"
+  },
+  {
+    "id": "4071",
+    "product": "OPEMIN 800 MG 30 TB",
+    "kalan": 80,
+    "creatorPharmacy": "Sevgi Eczanesi",
+    "expiry": "2029-06-30",
+    "depoPrice": 119.24,
+    "salePrice": 95.39,
+    "discountRule": "(100+25)",
+    "note": "",
+    "date": "2026-12-04"
+  },
+  {
+    "id": "4070",
+    "product": "LEVOKAST 5/10 MG 30 TB",
+    "kalan": 0,
+    "creatorPharmacy": "Terme Gümüş Eczanesi",
+    "expiry": "2028-01-31",
+    "depoPrice": 213.2,
+    "salePrice": 164,
+    "discountRule": "(50+15)",
+    "note": "",
+    "date": "2026-12-04"
+  },
+  {
+    "id": "4069",
+    "product": "SILVERDIN %1 40 GR KR.",
+    "kalan": 0,
+    "creatorPharmacy": "Terme Gümüş Eczanesi",
+    "expiry": "2028-01-31",
+    "depoPrice": 112.29,
+    "salePrice": 102.08,
+    "discountRule": "(50+5)",
+    "note": "",
+    "date": "2026-12-04"
+  },
+  {
+    "id": "4068",
+    "product": "NAZOSTER %0.05 NAZAL SPREY",
+    "kalan": 20,
+    "creatorPharmacy": "Hülya Eczanesi",
+    "expiry": "2028-12-30",
+    "depoPrice": 91.98,
+    "salePrice": 91.98,
+    "discountRule": "(1+0)",
+    "note": "",
+    "date": "2026-12-04"
+  },
+  {
+    "id": "4067",
+    "product": "HIRUDOID FORTE 40 GR JEL",
+    "kalan": 50,
+    "creatorPharmacy": "Hülya Eczanesi",
+    "expiry": "2028-12-30",
+    "depoPrice": 134.99,
+    "salePrice": 134.99,
+    "discountRule": "(1+0)",
+    "note": "",
+    "date": "2026-12-04"
+  },
+  {
+    "id": "4066",
+    "product": "FLUREND %0.25  SPR 30 ML",
+    "kalan": 0,
+    "creatorPharmacy": "Hülya Eczanesi",
+    "expiry": "2028-02-29",
+    "depoPrice": 103.49,
+    "salePrice": 103.49,
+    "discountRule": "(1+0)",
+    "note": "",
+    "date": "2026-12-04"
+  },
+  {
     "id": "4065",
     "product": "ILIADIN 10 ML SPREY",
-    "kalan": 330,
+    "kalan": 100,
     "creatorPharmacy": "Hülya Eczanesi",
     "expiry": "2028-12-30",
     "depoPrice": 91.58,
@@ -14,7 +98,7 @@
   {
     "id": "4064",
     "product": "ALLERSET 10 MG 20 TB",
-    "kalan": 425,
+    "kalan": 190,
     "creatorPharmacy": "Kavak Eczanesi",
     "expiry": "2028-12-30",
     "depoPrice": 133.09,
@@ -26,7 +110,7 @@
   {
     "id": "4062",
     "product": "ILIADIN 10 ML SPREY",
-    "kalan": 620,
+    "kalan": 200,
     "creatorPharmacy": "Kavak Eczanesi",
     "expiry": "2030-09-30",
     "depoPrice": 119.23,
@@ -37,7 +121,7 @@
   },
   {
     "id": "4061",
-    "product": "PULMOREST FORT 60 MG 75 ML SRP",
+    "product": "PULMOREST FORT 60 MG 75 ML SRP.",
     "kalan": 30,
     "creatorPharmacy": "Dokuz Eylül Eczanesi",
     "expiry": "2027-05-22",
@@ -49,8 +133,8 @@
   },
   {
     "id": "4060",
-    "product": "TARDEN 20 MG 30 FTB.",
-    "kalan": 120,
+    "product": "TARDEN 20 MG 30 TB (+)",
+    "kalan": 0,
     "creatorPharmacy": "Malkoçoğlu Eczanesi",
     "expiry": "2028-12-08",
     "depoPrice": 158.19,
@@ -61,8 +145,8 @@
   },
   {
     "id": "4059",
-    "product": "TARDEN 10 MG 30 FTB.",
-    "kalan": 120,
+    "product": "TARDEN 10 MG 30 TB (+)",
+    "kalan": 80,
     "creatorPharmacy": "Malkoçoğlu Eczanesi",
     "expiry": "2028-12-14",
     "depoPrice": 112.45,
@@ -73,7 +157,7 @@
   },
   {
     "id": "4058",
-    "product": "ACETUDIL 90 MG 10 CAP.",
+    "product": "ACETUDIL 90 MG UZATILMIS KAPSUL",
     "kalan": 10,
     "creatorPharmacy": "Dokuz Eylül Eczanesi",
     "expiry": "2029-12-31",
@@ -85,7 +169,7 @@
   },
   {
     "id": "4057",
-    "product": "SANTADINE 6 MG 10 CAP.",
+    "product": "SANTADINE 6 MG DEGIS.SALIMLI SERT 10KAP.",
     "kalan": 10,
     "creatorPharmacy": "Dokuz Eylül Eczanesi",
     "expiry": "2029-12-31",
@@ -386,7 +470,7 @@
   {
     "id": "4032",
     "product": "SANELOC 50 MG 30 TB",
-    "kalan": 10,
+    "kalan": 0,
     "creatorPharmacy": "Dereköy Muşta",
     "expiry": "2030-12-12",
     "depoPrice": 117.43,
@@ -518,7 +602,7 @@
   {
     "id": "4019",
     "product": "MODET 1000 MG 60 TB",
-    "kalan": 28,
+    "kalan": 13,
     "creatorPharmacy": "Dokuz Eylül Eczanesi",
     "expiry": "2029-12-31",
     "depoPrice": 533.06,
@@ -529,7 +613,7 @@
   },
   {
     "id": "4018",
-    "product": "ACETUDIL 90 MG 10 CAP.",
+    "product": "ACETUDIL 90 MG UZATILMIS KAPSUL",
     "kalan": 0,
     "creatorPharmacy": "Dokuz Eylül Eczanesi",
     "expiry": "2029-11-29",
@@ -601,7 +685,7 @@
   },
   {
     "id": "4010",
-    "product": "AUGMENTIN-BID 1000 MG 14 TB",
+    "product": "AUGMENTIN-BID 1000 MG 10 TB",
     "kalan": 0,
     "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
     "expiry": "2028-12-01",
@@ -625,7 +709,7 @@
   },
   {
     "id": "4008",
-    "product": "MINOSET PLS 250/50/150 MG 30 T",
+    "product": "MINOSET PLS 250/50/150 MG 30 TB",
     "kalan": 0,
     "creatorPharmacy": "Çatalçam Eczanesi",
     "expiry": "2029-07-31",
@@ -649,7 +733,7 @@
   },
   {
     "id": "4004",
-    "product": "PULMOREST FORT 60 MG 75 ML SRP",
+    "product": "PULMOREST FORT 60 MG 75 ML SRP.",
     "kalan": 10,
     "creatorPharmacy": "Terme Eczanesi",
     "expiry": "2028-11-30",
@@ -673,7 +757,7 @@
   },
   {
     "id": "4001",
-    "product": "GRIPORT COLD 650/4/30 MG 20 FT",
+    "product": "GRIPORT COLD 650/4/30 MG 20 FTB.",
     "kalan": 0,
     "creatorPharmacy": "Simge Eczanesi",
     "expiry": "2027-12-31",
@@ -781,7 +865,7 @@
   },
   {
     "id": "3990",
-    "product": "FERROSANOL DUO 100 MG 20 CAP.",
+    "product": "FERROSANOL DUO 567.7 MG 20 KAP",
     "kalan": 0,
     "creatorPharmacy": "Simge Eczanesi",
     "expiry": "2027-12-31",
@@ -841,7 +925,7 @@
   },
   {
     "id": "3985",
-    "product": "D-COLEFOR 20.000 IU 14 CAP",
+    "product": "D-COLEFOR 20.000 I.U 14 KAPSUL",
     "kalan": 0,
     "creatorPharmacy": "Hülya Eczanesi",
     "expiry": "2028-02-29",
@@ -1021,7 +1105,7 @@
   },
   {
     "id": "3967",
-    "product": "IPRAVENT 20/100 MCG 200 DOZ IN",
+    "product": "IPRAVENT 20/100 MCG INH 200 DOZ",
     "kalan": 0,
     "creatorPharmacy": "Terme Gümüş Eczanesi",
     "expiry": "2027-12-31",
@@ -1081,7 +1165,7 @@
   },
   {
     "id": "3961",
-    "product": "ALVASTIN 10 MG 30 TB",
+    "product": "ALVASTIN 10 MG 90 TABLET",
     "kalan": 13,
     "creatorPharmacy": "Akalın Eczanesi",
     "expiry": "2028-11-03",
@@ -1261,7 +1345,7 @@
   },
   {
     "id": "3946",
-    "product": "VILDABET MET 50/1000 MG 60 FTB",
+    "product": "VILDABET MET 50/1000 MG 60 FTB.",
     "kalan": 0,
     "creatorPharmacy": "Akalın Eczanesi",
     "expiry": "2029-11-02",
@@ -1321,7 +1405,7 @@
   },
   {
     "id": "3940",
-    "product": "MAGNORM 365 MG 30 TB.",
+    "product": "MAGNORM 365 MG 30 EFF TB",
     "kalan": 0,
     "creatorPharmacy": "Akalın Eczanesi",
     "expiry": "2028-11-02",
@@ -1357,7 +1441,7 @@
   },
   {
     "id": "3937",
-    "product": "D-COLEFOR 20.000 IU 14 CAP",
+    "product": "D-COLEFOR 20.000 I.U 14 KAPSUL",
     "kalan": 0,
     "creatorPharmacy": "Gökdelen Kule Eczanesi",
     "expiry": "2028-11-01",
@@ -1477,7 +1561,7 @@
   },
   {
     "id": "3925",
-    "product": "ERDOBIL 175 MG/5 SUSP 100 ML.",
+    "product": "ERDOBIL 175 MG/5 SUSP 200 ML.",
     "kalan": 0,
     "creatorPharmacy": "Terme Gümüş Eczanesi",
     "expiry": "2028-11-30",
@@ -1489,7 +1573,7 @@
   },
   {
     "id": "3924",
-    "product": "BETASERC 24 MG 60 TB",
+    "product": "BETASERC 24 MG 100 TB",
     "kalan": 0,
     "creatorPharmacy": "Soğuksu Eczanesi",
     "expiry": "2030-11-01",
@@ -1657,7 +1741,7 @@
   },
   {
     "id": "3909",
-    "product": "BETASERC 24 MG 60 TB",
+    "product": "BETASERC 24 MG 100 TB",
     "kalan": 5,
     "creatorPharmacy": "Soğuksu Eczanesi",
     "expiry": "2029-11-16",
@@ -1717,7 +1801,7 @@
   },
   {
     "id": "3900",
-    "product": "BETASERC 24 MG 60 TB",
+    "product": "BETASERC 24 MG 100 TB",
     "kalan": 0,
     "creatorPharmacy": "Soğuksu Eczanesi",
     "expiry": "2029-11-15",
@@ -1753,7 +1837,7 @@
   },
   {
     "id": "3896",
-    "product": "GRIPORT COLD 650/4/30 MG 20 FT",
+    "product": "GRIPORT COLD 650/4/30 MG 20 FTB.",
     "kalan": 0,
     "creatorPharmacy": "Akalın Eczanesi",
     "expiry": "2027-11-05",
@@ -1801,7 +1885,7 @@
   },
   {
     "id": "3892",
-    "product": "FORADIL COM FIX 320/9 MCG 60 I",
+    "product": "FORADIL COM FIX 320/9 MCG 60 INH CAP.",
     "kalan": 0,
     "creatorPharmacy": "Çatalçam Eczanesi",
     "expiry": "2029-07-31",
@@ -1849,7 +1933,7 @@
   },
   {
     "id": "3887",
-    "product": "SECITA 15 MG 28 FTB",
+    "product": "SECITA 15 MG 28 TABLET",
     "kalan": 0,
     "creatorPharmacy": "Terme Gümüş Eczanesi",
     "expiry": "2027-12-31",
@@ -2101,7 +2185,7 @@
   },
   {
     "id": "3863",
-    "product": "FERAMAT 100 MG 30 CAP.",
+    "product": "FERAMAT 100 MG 30 KAPSUL",
     "kalan": 0,
     "creatorPharmacy": "Cankor Eczanesi",
     "expiry": "2028-11-02",
@@ -2161,7 +2245,7 @@
   },
   {
     "id": "3858",
-    "product": "CANPED EMICI KU...",
+    "product": "CANPED EMICI KULOT LARGE 30 LU",
     "kalan": 0,
     "creatorPharmacy": "Uysal Eczanesi",
     "expiry": "2028-12-01",
@@ -2209,7 +2293,7 @@
   },
   {
     "id": "3852",
-    "product": "CANPED EMICI KU...",
+    "product": "CANPED EMICI KULOT LARGE 30 LU",
     "kalan": 0,
     "creatorPharmacy": "Uysal Eczanesi",
     "expiry": "2029-11-30",
@@ -2377,7 +2461,7 @@
   },
   {
     "id": "3836",
-    "product": "TERBISIL %1 30 GR KR.",
+    "product": "TERBISIL %1 30 ML SPREY",
     "kalan": 7,
     "creatorPharmacy": "Dokuz Eylül Eczanesi",
     "expiry": "2028-11-30",
@@ -2641,7 +2725,7 @@
   },
   {
     "id": "3812",
-    "product": "BEPANTHOL  SENSIDERM 50 GR KREM",
+    "product": "BEPANTHOL  SENSIDERM 20 GR KREM",
     "kalan": 0,
     "creatorPharmacy": "Güney Eczanesi",
     "expiry": "2029-11-30",
@@ -2677,7 +2761,7 @@
   },
   {
     "id": "3809",
-    "product": "ZESPIRA PLUS 5/10 MG 30 FTB.",
+    "product": "ZESPIRA PLUS 5 MG / 10 MG 30 TB",
     "kalan": 0,
     "creatorPharmacy": "Sevgi Eczanesi",
     "expiry": "2028-08-31",
@@ -2713,7 +2797,7 @@
   },
   {
     "id": "3805",
-    "product": "DOLOREX %1 50 GR. JEL",
+    "product": "DOLOREX %1 50 GR. JEL.",
     "kalan": 0,
     "creatorPharmacy": "Sevgi Eczanesi",
     "expiry": "2028-05-31",
@@ -3049,7 +3133,7 @@
   },
   {
     "id": "3767",
-    "product": "DROPIAMET 15 MG/850 MG 30 FTB.",
+    "product": "DROPIAMET 15 MG/1000 MG 30 FTB.",
     "kalan": 13,
     "creatorPharmacy": "Dokuz Eylül Eczanesi",
     "expiry": "2027-08-31",
@@ -3109,7 +3193,7 @@
   },
   {
     "id": "3762",
-    "product": "PALLADA-NS 6.65 MG 15 ML NASAL",
+    "product": "PALLADA-NS 6.65 MG 15 ML NASAL SPR.",
     "kalan": 0,
     "creatorPharmacy": "Dokuz Eylül Eczanesi",
     "expiry": "2030-05-31",
@@ -3301,7 +3385,7 @@
   },
   {
     "id": "3741",
-    "product": "FERROSANOL DUO 100 MG 20 CAP.",
+    "product": "FERROSANOL DUO 567.7 MG 20 KAP",
     "kalan": 0,
     "creatorPharmacy": "Soğuksu Eczanesi",
     "expiry": "2031-07-31",
@@ -3385,7 +3469,7 @@
   },
   {
     "id": "3734",
-    "product": "CEFTINEX 600 MG 10 TB",
+    "product": "CEFTINEX 600 MG 14 FTB",
     "kalan": 0,
     "creatorPharmacy": "Sahil Eczanesi",
     "expiry": "2028-02-28",
@@ -3529,7 +3613,7 @@
   },
   {
     "id": "3719",
-    "product": "GRIPORT COLD 650/4/30 MG 20 FT",
+    "product": "GRIPORT COLD 650/4/30 MG 20 FTB.",
     "kalan": 0,
     "creatorPharmacy": "Hülya Eczanesi",
     "expiry": "2028-11-09",
@@ -3565,7 +3649,7 @@
   },
   {
     "id": "3715",
-    "product": "MACROL MR 500 MG 7 TB.",
+    "product": "MACROL MR 500 MG 14 TABLET",
     "kalan": 30,
     "creatorPharmacy": "Çatalçam Eczanesi",
     "expiry": "2029-12-31",
@@ -3601,7 +3685,7 @@
   },
   {
     "id": "3712",
-    "product": "D-COLEFOR 20.000 IU 14 CAP",
+    "product": "D-COLEFOR 20.000 I.U 14 KAPSUL",
     "kalan": 0,
     "creatorPharmacy": "Gökdelen Kule Eczanesi",
     "expiry": "2027-11-30",
@@ -3817,7 +3901,7 @@
   },
   {
     "id": "3688",
-    "product": "MOXIDEXA %0.5+0.1 5 ML GOZ GT",
+    "product": "MOXIDEXA %0.5+0.1 5 ML GOZ GTT.",
     "kalan": 0,
     "creatorPharmacy": "Dokuz Eylül Eczanesi",
     "expiry": "2028-11-30",
@@ -3913,7 +3997,7 @@
   },
   {
     "id": "3674",
-    "product": "ASPIRIN 100 MG 20 TB.",
+    "product": "ASPIRIN 100 MG 20 TB (COCUK)",
     "kalan": 25,
     "creatorPharmacy": "Akalın Eczanesi",
     "expiry": "2028-11-03",
@@ -4225,7 +4309,7 @@
   },
   {
     "id": "3645",
-    "product": "HAMAZINC 30 GR KR.",
+    "product": "HAMAZINC 30 GR KREM",
     "kalan": 0,
     "creatorPharmacy": "Sevgi Eczanesi",
     "expiry": "2028-05-31",
@@ -4441,7 +4525,7 @@
   },
   {
     "id": "3615",
-    "product": "PULMOREST FORT 60 MG 75 ML SRP",
+    "product": "PULMOREST FORT 60 MG 75 ML SRP.",
     "kalan": 0,
     "creatorPharmacy": "Hülya Eczanesi",
     "expiry": "2028-10-19",
@@ -4729,7 +4813,7 @@
   },
   {
     "id": "3579",
-    "product": "VIDAPTIN  MET 50MG/850MG 60 TB",
+    "product": "VIDAPTIN  MET 50MG/1000MG 60 TB",
     "kalan": 0,
     "creatorPharmacy": "Akalın Eczanesi",
     "expiry": "2028-10-06",
@@ -4885,7 +4969,7 @@
   },
   {
     "id": "3565",
-    "product": "STREPSILS GINGER 24\\'LU PASTIL",
+    "product": "STREPSILS GINGER 24\\",
     "kalan": 0,
     "creatorPharmacy": "Cankor Eczanesi",
     "expiry": "2028-10-06",
@@ -4897,7 +4981,7 @@
   },
   {
     "id": "3564",
-    "product": "STREPSILS HERBAL ZENCEF 16PASTL",
+    "product": "STREPSILS HERBAL DFNC AFRIKA SARDUNYASI",
     "kalan": 0,
     "creatorPharmacy": "Cankor Eczanesi",
     "expiry": "2028-10-05",
@@ -4909,7 +4993,7 @@
   },
   {
     "id": "3563",
-    "product": "STREPSILS HERBAL ZENCEF 16PASTL",
+    "product": "STREPSILS HERBAL PROPOLIS PASTI",
     "kalan": 0,
     "creatorPharmacy": "Cankor Eczanesi",
     "expiry": "2028-10-05",
@@ -4933,7 +5017,7 @@
   },
   {
     "id": "3561",
-    "product": "STREPSILS HERBAL ZENCEF 16PASTL",
+    "product": "STREPSILS HERBAL EKINEZY 16PAST",
     "kalan": 0,
     "creatorPharmacy": "Cankor Eczanesi",
     "expiry": "2028-10-06",
@@ -5017,7 +5101,7 @@
   },
   {
     "id": "3553",
-    "product": "AGRILOR 90 MG 56 FTB.",
+    "product": "AGRILOR 90 MG 56 FİLM KAPLI TABLET",
     "kalan": 22,
     "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
     "expiry": "2027-09-30",
@@ -5053,7 +5137,7 @@
   },
   {
     "id": "3549",
-    "product": "MUCOVIT-C 1200/400 MG 30 EFF T",
+    "product": "MUCOVIT-C 1200/400 MG 30 EFF TB.",
     "kalan": 0,
     "creatorPharmacy": "Kavak Eczanesi",
     "expiry": "2029-10-12",
@@ -5185,7 +5269,7 @@
   },
   {
     "id": "3538",
-    "product": "ALVASTIN 20 MG 30 TB",
+    "product": "ALVASTIN 20 MG 90 FTB.",
     "kalan": 20,
     "creatorPharmacy": "Terme Gümüş Eczanesi",
     "expiry": "2028-11-30",
@@ -5509,7 +5593,7 @@
   },
   {
     "id": "3497",
-    "product": "D-COLEFOR 20.000 IU 14 CAP",
+    "product": "D-COLEFOR 20.000 I.U 14 KAPSUL",
     "kalan": 0,
     "creatorPharmacy": "Gökdelen Kule Eczanesi",
     "expiry": "2028-10-01",
@@ -5569,7 +5653,7 @@
   },
   {
     "id": "3490",
-    "product": "ERDOBIL 175 MG/5 SUSP 100 ML.",
+    "product": "ERDOBIL 175 MG/5 SUSP 200 ML.",
     "kalan": 0,
     "creatorPharmacy": "Dokuz Eylül Eczanesi",
     "expiry": "2028-11-01",
@@ -5617,7 +5701,7 @@
   },
   {
     "id": "3485",
-    "product": "JARDIANCE 10 MG 30 FTB.",
+    "product": "JARDIANCE 10 MG 30 TABLET",
     "kalan": 0,
     "creatorPharmacy": "Akalın Eczanesi",
     "expiry": "2027-10-01",
@@ -5809,7 +5893,7 @@
   },
   {
     "id": "3462",
-    "product": "TARDEN 10 MG 30 FTB.",
+    "product": "TARDEN 10 MG 30 TB (+)",
     "kalan": 0,
     "creatorPharmacy": "Dokuz Eylül Eczanesi",
     "expiry": "2029-10-31",
@@ -5941,7 +6025,7 @@
   },
   {
     "id": "3451",
-    "product": "PROGESTAN DEX 25 MG 7 AMP.",
+    "product": "PROGESTAN DEX 25 MG I.M.FLK",
     "kalan": 0,
     "creatorPharmacy": "Çatalçam Eczanesi",
     "expiry": "2027-02-28",
@@ -6157,7 +6241,7 @@
   },
   {
     "id": "3430",
-    "product": "JARDIANCE 10 MG 30 FTB.",
+    "product": "JARDIANCE 10 MG 30 TABLET",
     "kalan": 0,
     "creatorPharmacy": "Terme Gümüş Eczanesi",
     "expiry": "2028-10-31",
@@ -6289,7 +6373,7 @@
   },
   {
     "id": "3419",
-    "product": "JARDIANCE 10 MG 30 FTB.",
+    "product": "JARDIANCE 10 MG 30 TABLET",
     "kalan": 0,
     "creatorPharmacy": "Hasköy Malkoç Eczanesi",
     "expiry": "2029-10-12",
@@ -6373,7 +6457,7 @@
   },
   {
     "id": "3411",
-    "product": "JARDIANCE 10 MG 30 FTB.",
+    "product": "JARDIANCE 10 MG 30 TABLET",
     "kalan": 0,
     "creatorPharmacy": "Dokuz Eylül Eczanesi",
     "expiry": "2030-10-11",
@@ -6397,7 +6481,7 @@
   },
   {
     "id": "3409",
-    "product": "JARDIANCE 10 MG 30 FTB.",
+    "product": "JARDIANCE 10 MG 30 TABLET",
     "kalan": 0,
     "creatorPharmacy": "Vural Eczanesi/Tekkeköy",
     "expiry": "2029-10-12",
@@ -6409,7 +6493,7 @@
   },
   {
     "id": "3408",
-    "product": "GLIFIX PLUS 15/1000 MG 30 TB",
+    "product": "GLIFIX PLUS 15/850 MG 30 FTB.",
     "kalan": 0,
     "creatorPharmacy": "Terme Gümüş Eczanesi",
     "expiry": "2027-10-31",
@@ -6517,7 +6601,7 @@
   },
   {
     "id": "3397",
-    "product": "OXYNAZ %0.01 PED SPR.",
+    "product": "OXYNAZ %0.01 PEDIATRI BURUN SPR",
     "kalan": 0,
     "creatorPharmacy": "Çatalçam Eczanesi",
     "expiry": "2028-12-31",
@@ -6553,7 +6637,7 @@
   },
   {
     "id": "3393",
-    "product": "FLUREND %0.25 GARGARA",
+    "product": "FLUREND %0.25  SPR 30 ML",
     "kalan": 0,
     "creatorPharmacy": "Simge Eczanesi",
     "expiry": "2027-11-30",
@@ -6577,7 +6661,7 @@
   },
   {
     "id": "3391",
-    "product": "CIPRALEX 20 MG 28 FTB.",
+    "product": "CIPRALEX 20 MG 28 TABLET",
     "kalan": 0,
     "creatorPharmacy": "Simge Eczanesi",
     "expiry": "2027-10-31",
@@ -6661,7 +6745,7 @@
   },
   {
     "id": "3383",
-    "product": "MAGNORM 365 MG 30 TB.",
+    "product": "MAGNORM 365 MG 30 EFF TB",
     "kalan": 0,
     "creatorPharmacy": "Sahil Eczanesi",
     "expiry": "2029-04-05",
@@ -6721,7 +6805,7 @@
   },
   {
     "id": "3377",
-    "product": "CIPRALEX 20 MG 28 FTB.",
+    "product": "CIPRALEX 20 MG 28 TABLET",
     "kalan": 0,
     "creatorPharmacy": "Terme Gümüş Eczanesi",
     "expiry": "2028-10-31",
@@ -6997,7 +7081,7 @@
   },
   {
     "id": "3353",
-    "product": "VIDAPTIN  MET 50MG/850MG 60 TB",
+    "product": "VIDAPTIN  MET 50MG/1000MG 60 TB",
     "kalan": 0,
     "creatorPharmacy": "Annelerparkı eczanesi",
     "expiry": "2028-10-01",
@@ -7112,90 +7196,6 @@
     "depoPrice": 161.7,
     "salePrice": 64.68,
     "discountRule": "(50+75)",
-    "note": "",
-    "date": "2026-10-01"
-  },
-  {
-    "id": "3342",
-    "product": "MODET 1000 MG 60 TB",
-    "kalan": 0,
-    "creatorPharmacy": "Dokuz Eylül Eczanesi",
-    "expiry": "2029-12-31",
-    "depoPrice": 533.06,
-    "salePrice": 459.53,
-    "discountRule": "(50+8)",
-    "note": "",
-    "date": "2026-10-01"
-  },
-  {
-    "id": "3341",
-    "product": "ILIADIN 10 ML PED SPREY",
-    "kalan": 0,
-    "creatorPharmacy": "Malkoçoğlu Eczanesi",
-    "expiry": "2027-10-08",
-    "depoPrice": 76.23,
-    "salePrice": 76.23,
-    "discountRule": "(1+0)",
-    "note": "",
-    "date": "2026-10-01"
-  },
-  {
-    "id": "3340",
-    "product": "ARVELES 25 MG 20 TB",
-    "kalan": 0,
-    "creatorPharmacy": "Malkoçoğlu Eczanesi",
-    "expiry": "2027-10-08",
-    "depoPrice": 65.78,
-    "salePrice": 65.78,
-    "discountRule": "(1+0)",
-    "note": "",
-    "date": "2026-10-01"
-  },
-  {
-    "id": "3339",
-    "product": "DROPIA 45 MG 30 TB.",
-    "kalan": 0,
-    "creatorPharmacy": "Hülya Eczanesi",
-    "expiry": "2027-10-01",
-    "depoPrice": 450.53,
-    "salePrice": 450.53,
-    "discountRule": "(1+0)",
-    "note": "",
-    "date": "2026-10-01"
-  },
-  {
-    "id": "3338",
-    "product": "AUGMENTIN-ES 600 MG 100 ML SRP",
-    "kalan": 0,
-    "creatorPharmacy": "Annelerparkı eczanesi",
-    "expiry": "2028-10-01",
-    "depoPrice": 167.79,
-    "salePrice": 167.79,
-    "discountRule": "(1+0)",
-    "note": "",
-    "date": "2026-10-01"
-  },
-  {
-    "id": "3336",
-    "product": "FONKSERA 10 MG 28 FTB",
-    "kalan": 0,
-    "creatorPharmacy": "Akalın Eczanesi",
-    "expiry": "2028-10-06",
-    "depoPrice": 285.14,
-    "salePrice": 247.95,
-    "discountRule": "(20+3)",
-    "note": "",
-    "date": "2026-10-01"
-  },
-  {
-    "id": "3334",
-    "product": "AUGMENTIN-ES 600 MG 100 ML SRP",
-    "kalan": 0,
-    "creatorPharmacy": "Annelerparkı eczanesi",
-    "expiry": "2028-10-01",
-    "depoPrice": 251.69,
-    "salePrice": 167.79,
-    "discountRule": "(100+50)",
     "note": "",
     "date": "2026-10-01"
   }
