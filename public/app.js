@@ -560,7 +560,10 @@ function renderMarketTables(offers) {
     const depoStr = depoNum.toFixed(2);
     const saleStr = saleNum.toFixed(2);
     const boxSaving = depoNum > saleNum ? (depoNum - saleNum) : 0;
-    const baremRuleStr = o.discountRule ? `<div style="font-size: 11px; color: #7e8299; margin-top: 2px;">${escapeHtml(o.discountRule)}</div>` : '';
+    const hasSupportBadge = (Number(o.ekDestekTl) > 0) || String(o.discountRule || '').includes('Firma Desteği');
+    const baremRuleStr = o.discountRule
+      ? `<div style="font-size: 11px; color: ${hasSupportBadge ? '#0369a1' : '#7e8299'}; font-weight: ${hasSupportBadge ? '700' : '400'}; margin-top: 2px;">${escapeHtml(o.discountRule)}</div>`
+      : '';
     const netCashBadge = boxSaving >= 0.5
       ? `<div style="font-size: 10px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; padding: 2px 6px; border-radius: 4px; font-weight: 700; display: inline-block; margin-top: 3px;">💰 +₺${boxSaving.toFixed(2)}/kutu kâr</div>`
       : '';
@@ -880,6 +883,29 @@ function collectSpecialOfferTargets(prefix) {
   };
 }
 
+function formatOfferSupportTl(val) {
+  const num = Number(val) || 0;
+  const isWhole = Math.abs(num - Math.round(num)) < 0.001;
+  return num.toLocaleString('tr-TR', {
+    minimumFractionDigits: isWhole ? 0 : 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function buildOfferDiscountRuleText({ alimSarti, komisyonOrani, ekDestekTl }) {
+  const parts = [];
+  if (alimSarti) {
+    parts.push(`(${String(alimSarti).replace(/[()]/g, '')})`);
+  }
+  if (komisyonOrani > 0) {
+    parts.push(alimSarti ? `%${komisyonOrani} İsk.` : `%${komisyonOrani} İskonto`);
+  }
+  if (ekDestekTl > 0) {
+    parts.push(`₺${formatOfferSupportTl(ekDestekTl)} Firma Desteği`);
+  }
+  return parts.join(' - ');
+}
+
 // 1. Admin Sekmesindeki Form Submit
 const formAdminNewOffer = document.getElementById('formAdminNewOffer');
 if (formAdminNewOffer) {
@@ -901,6 +927,7 @@ if (formAdminNewOffer) {
     const adminMf = parseInt(document.getElementById('adminOfferAlimSartiMf')?.value, 10) || 0;
     const alimSarti = adminMf > 0 ? `${adminAna}+${adminMf}` : (adminAna > 1 ? `${adminAna}+0` : '');
     const komisyonOrani = parseFloat(document.getElementById('adminOfferKomisyonOrani')?.value) || 0;
+    const ekDestekTl = parseFloat(document.getElementById('adminOfferEkDestekTl')?.value) || 0;
     const hedef = parseInt(document.getElementById('adminOfferHedef')?.value, 10) || 0;
     const creatorPharmacyOverride = (document.getElementById('adminOfferCreatorSelect')?.value || '').trim();
     const specialData = collectSpecialOfferTargets('admin');
@@ -920,12 +947,28 @@ if (formAdminNewOffer) {
         if (!quantity || quantity !== specialData.quotaSum) {
           quantity = specialData.quotaSum;
           document.getElementById('adminOfferQuantity').value = String(quantity);
+          document.getElementById('adminOfferQuantity').dispatchEvent(new Event('input', { bubbles: true }));
         }
       }
     }
 
+    const ekDestekAdet = ekDestekTl > 0
+      ? (parseInt(document.getElementById('adminOfferEkDestekAdet')?.value, 10) || quantity || 0)
+      : 0;
+    if (ekDestekTl > 0 && ekDestekAdet <= 0) {
+      alert('Ek Firma Desteği (TL) girdiğinizde lütfen destek alınan kutu adedini giriniz.');
+      return;
+    }
+
+    // Son satış fiyatını güncel oku (kota veya destek kutusu az önce değiştiyse)
+    const finalSalePrice = parseFloat(document.getElementById('adminOfferSalePrice').value) || salePrice;
+    if (!finalSalePrice || finalSalePrice <= 0) {
+      alert('Geçerli bir teklif satış fiyatı hesaplanamadı. Lütfen ürün fiyatını ve firma desteği tutarını kontrol ediniz.');
+      return;
+    }
+
     const note = (document.getElementById('adminOfferNote')?.value || '').trim();
-    const discountRule = alimSarti ? `(${alimSarti})${komisyonOrani > 0 ? ' - %' + komisyonOrani + ' İsk.' : ''}` : (komisyonOrani > 0 ? `%${komisyonOrani} İskonto` : '');
+    const discountRule = buildOfferDiscountRuleText({ alimSarti, komisyonOrani, ekDestekTl });
     const msgEl = document.getElementById('adminNewOfferMsg');
 
     try {
@@ -939,10 +982,12 @@ if (formAdminNewOffer) {
           sourceType,
           expiry,
           depoPrice,
-          salePrice,
+          salePrice: finalSalePrice,
           discountRule,
           alimSarti,
           komisyonOrani,
+          ekDestekTl,
+          ekDestekAdet,
           hedef,
           hedefEczaneler,
           hedefKotalar,
@@ -1000,6 +1045,7 @@ if (formNewOffer) {
     const phMf = parseInt(document.getElementById('offerAlimSartiMf')?.value, 10) || 0;
     const alimSarti = phMf > 0 ? `${phAna}+${phMf}` : (phAna > 1 ? `${phAna}+0` : '');
     const komisyonOrani = parseFloat(document.getElementById('offerKomisyonOrani')?.value) || 0;
+    const ekDestekTl = parseFloat(document.getElementById('offerEkDestekTl')?.value) || 0;
     const hedef = parseInt(document.getElementById('offerHedef')?.value, 10) || 0;
     const specialData = collectSpecialOfferTargets('ph');
     const hedefEczaneler = hedef === 1 ? specialData.hedefEczaneler : [];
@@ -1018,12 +1064,27 @@ if (formNewOffer) {
         if (!quantity || quantity !== specialData.quotaSum) {
           quantity = specialData.quotaSum;
           document.getElementById('offerQuantity').value = String(quantity);
+          document.getElementById('offerQuantity').dispatchEvent(new Event('input', { bubbles: true }));
         }
       }
     }
 
+    const ekDestekAdet = ekDestekTl > 0
+      ? (parseInt(document.getElementById('offerEkDestekAdet')?.value, 10) || quantity || 0)
+      : 0;
+    if (ekDestekTl > 0 && ekDestekAdet <= 0) {
+      alert('Ek Firma Desteği (TL) girdiğinizde lütfen destek alınan kutu adedini giriniz.');
+      return;
+    }
+
+    const finalSalePrice = parseFloat(document.getElementById('offerSalePrice').value) || salePrice;
+    if (!finalSalePrice || finalSalePrice <= 0) {
+      alert('Geçerli bir teklif satış fiyatı hesaplanamadı. Lütfen ürün fiyatını ve firma desteği tutarını kontrol ediniz.');
+      return;
+    }
+
     const note = (document.getElementById('offerNote')?.value || '').trim();
-    const discountRule = alimSarti ? `(${alimSarti})${komisyonOrani > 0 ? ' - %' + komisyonOrani + ' İsk.' : ''}` : (komisyonOrani > 0 ? `%${komisyonOrani} İskonto` : '');
+    const discountRule = buildOfferDiscountRuleText({ alimSarti, komisyonOrani, ekDestekTl });
     const msgEl = document.getElementById('newOfferMsg');
 
     try {
@@ -1037,10 +1098,12 @@ if (formNewOffer) {
           sourceType,
           expiry,
           depoPrice,
-          salePrice,
+          salePrice: finalSalePrice,
           discountRule,
           alimSarti,
           komisyonOrani,
+          ekDestekTl,
+          ekDestekAdet,
           hedef,
           hedefEczaneler,
           hedefKotalar,
@@ -2958,13 +3021,21 @@ document.getElementById('btnRefresh').addEventListener('click', async () => {
 });
 
 // ==================== DİNAMİK MALİYET & TAKAS FİYATI HESAPLAMA ====================
-// Kural: Alım Şartı 10+1 ise: Depo Satış Fiyatı * 10 / 11 = Birim Maliyet
-// Komisyon Oranı örneğin 5 veya 10 ise: Birim Maliyetten %5 veya %10 iskonto düşülerek Takas Satış Fiyatı elde edilir.
+// Kural:
+// 1) Alım Şartı 10+1 ise: Depo Satış Fiyatı * 10 / 11 = Birim Maliyet
+// 2) İskonto / Komisyon (%) girilmişse: Birim Maliyetten yüzde iskonto düşülür
+// 3) Ek Firma / Depo Desteği (TL) girilmişse: TL tutar "Destek Alınan Toplam Kutu"ya bölünerek kutu başı maliyetten düşülür
 function setupDynamicPricingCalculator(depoPriceId, alimAnaId, alimMfId, komisyonId, salePriceId, calcBoxId, calcDetailsId) {
+  const isAdm = String(depoPriceId).startsWith('admin');
   const depoEl = document.getElementById(depoPriceId);
   const alimAnaEl = document.getElementById(alimAnaId);
   const alimMfEl = document.getElementById(alimMfId);
   const komEl = document.getElementById(komisyonId);
+  const qtyEl = document.getElementById(isAdm ? 'adminOfferQuantity' : 'offerQuantity');
+  const ekDestekTlEl = document.getElementById(isAdm ? 'adminOfferEkDestekTl' : 'offerEkDestekTl');
+  const ekDestekBazBoxEl = document.getElementById(isAdm ? 'adminEkDestekBazBox' : 'phEkDestekBazBox');
+  const ekDestekAdetEl = document.getElementById(isAdm ? 'adminOfferEkDestekAdet' : 'offerEkDestekAdet');
+  const ekDestekPerBoxEl = document.getElementById(isAdm ? 'adminEkDestekPerBoxInfo' : 'phEkDestekPerBoxInfo');
   const saleEl = document.getElementById(salePriceId);
   const calcBox = document.getElementById(calcBoxId);
   const calcDetails = document.getElementById(calcDetailsId);
@@ -2974,9 +3045,42 @@ function setupDynamicPricingCalculator(depoPriceId, alimAnaId, alimMfId, komisyo
 
   if (!depoEl || !saleEl) return null;
 
+  function syncSupportBoxVisibilityAndDefaultQty() {
+    const rawTl = (ekDestekTlEl ? ekDestekTlEl.value : '').toString().trim().replace(',', '.');
+    const supportTl = parseFloat(rawTl) || 0;
+    if (ekDestekBazBoxEl) {
+      ekDestekBazBoxEl.style.display = supportTl > 0 ? 'block' : 'none';
+    }
+    if (supportTl > 0 && ekDestekAdetEl && ekDestekAdetEl.dataset.manualEdited !== '1') {
+      const offerQty = parseInt(qtyEl ? qtyEl.value : '', 10) || 0;
+      if (offerQty > 0) {
+        ekDestekAdetEl.value = String(offerQty);
+      }
+    }
+  }
+
   function calculate() {
+    syncSupportBoxVisibilityAndDefaultQty();
+
     const rawDepo = (depoEl.value || '').toString().trim().replace(',', '.');
     const depo = parseFloat(rawDepo);
+    const rawTl = (ekDestekTlEl ? ekDestekTlEl.value : '').toString().trim().replace(',', '.');
+    const ekDestekTl = Math.max(0, parseFloat(rawTl) || 0);
+    const bazAdet = parseInt(ekDestekAdetEl ? ekDestekAdetEl.value : '', 10)
+      || parseInt(qtyEl ? qtyEl.value : '', 10)
+      || 0;
+
+    if (ekDestekPerBoxEl) {
+      if (ekDestekTl > 0 && bazAdet > 0) {
+        const perBox = ekDestekTl / bazAdet;
+        ekDestekPerBoxEl.innerText = `Kutu başı -₺${perBox.toFixed(2)}`;
+      } else if (ekDestekTl > 0) {
+        ekDestekPerBoxEl.innerText = 'Kutu adedi bekleniyor';
+      } else {
+        ekDestekPerBoxEl.innerText = '-';
+      }
+    }
+
     if (isNaN(depo) || depo <= 0) {
       if (calcBox) calcBox.style.display = 'none';
       return;
@@ -2988,19 +3092,44 @@ function setupDynamicPricingCalculator(depoPriceId, alimAnaId, alimMfId, komisyo
     const komPercent = parseFloat(komRaw) || 0;
 
     let birimMaliyet = depo;
-    let baremInfo = '';
+    const steps = [];
 
-    // Barem hesaplama: Ana kutu + MF kutu (Örn: 10 + 1)
+    // 1. Barem hesaplama: Ana kutu + MF kutu (Örn: 10 + 1)
     if (ana > 0 && mf > 0) {
       birimMaliyet = (depo * ana) / (ana + mf);
-      baremInfo = `(${ana}+${mf}) baremi: ${depo.toFixed(2)} × ${ana} ÷ ${ana + mf} = ${birimMaliyet.toFixed(2)} TL`;
+      steps.push(`(${ana}+${mf}) baremi: ${depo.toFixed(2)} × ${ana} ÷ ${ana + mf} = ${birimMaliyet.toFixed(2)} TL`);
+    } else {
+      steps.push(`Depo Fiyatı: ${depo.toFixed(2)} TL`);
     }
 
+    // 2. Yüzdesel iskonto / komisyon
     let finalPrice = birimMaliyet;
-    let iskontoInfo = '';
     if (komPercent > 0) {
-      finalPrice = birimMaliyet * (1 - (komPercent / 100));
-      iskontoInfo = `%${komPercent} iskonto uygulandı`;
+      finalPrice = finalPrice * (1 - (komPercent / 100));
+      steps.push(`%${komPercent} iskonto`);
+    }
+
+    // 3. Ek Nakit / Firma Desteği (TL)
+    let waitingSupportQtyHint = '';
+    if (ekDestekTl > 0) {
+      if (bazAdet > 0) {
+        const perBoxDrop = ekDestekTl / bazAdet;
+        finalPrice = finalPrice - perBoxDrop;
+        steps.push(`₺${formatOfferSupportTl(ekDestekTl)} Firma Desteği (${bazAdet} kutuda -${perBoxDrop.toFixed(2)} TL/kutu)`);
+      } else {
+        waitingSupportQtyHint = ` <span style="color:#b45309;font-weight:700;">(💡 ₺${formatOfferSupportTl(ekDestekTl)} desteğin düşülmesi için Adet / Toplam Kutu giriniz)</span>`;
+      }
+    }
+
+    if (finalPrice <= 0) {
+      saleEl.value = '0';
+      if (intEl) intEl.value = '0';
+      if (decEl) decEl.value = '00';
+      if (calcBox && calcDetails) {
+        calcDetails.innerHTML = `<span style="color:#dc2626;font-weight:700;">⚠️ Girilen firma desteği toplam ürün maliyetini aşıyor (Birim maliyet 0 TL'nin altına düştü). Lütfen kutu adedini veya TL tutarını kontrol ediniz.</span>`;
+        calcBox.style.display = 'block';
+      }
+      return;
     }
 
     finalPrice = Math.round(finalPrice * 100) / 100;
@@ -3013,19 +3142,8 @@ function setupDynamicPricingCalculator(depoPriceId, alimAnaId, alimMfId, komisyo
     if (decEl) decEl.value = isNaN(decPart) ? '00' : String(decPart).padStart(2, '0');
 
     if (calcBox && calcDetails) {
-      if (baremInfo && iskontoInfo) {
-        calcDetails.innerHTML = `${baremInfo} ➔ ${iskontoInfo} ➔ <strong>Net Takas Fiyatı: ${finalPrice.toFixed(2)} TL</strong>`;
-        calcBox.style.display = 'block';
-      } else if (baremInfo) {
-        calcDetails.innerHTML = `${baremInfo} ➔ <strong>Net Takas Fiyatı: ${finalPrice.toFixed(2)} TL</strong>`;
-        calcBox.style.display = 'block';
-      } else if (iskontoInfo) {
-        calcDetails.innerHTML = `Depo Fiyatı: ${depo.toFixed(2)} TL ➔ ${iskontoInfo} ➔ <strong>Net Takas Fiyatı: ${finalPrice.toFixed(2)} TL</strong>`;
-        calcBox.style.display = 'block';
-      } else {
-        calcDetails.innerHTML = `Depo Satış Fiyatı: <strong>${depo.toFixed(2)} TL</strong>`;
-        calcBox.style.display = 'block';
-      }
+      calcDetails.innerHTML = `${steps.join(' ➔ ')} ➔ <strong>Net Birim Maliyet: ${finalPrice.toFixed(2)} TL</strong>${waitingSupportQtyHint}`;
+      calcBox.style.display = 'block';
     }
   }
 
@@ -3041,6 +3159,21 @@ function setupDynamicPricingCalculator(depoPriceId, alimAnaId, alimMfId, komisyo
   if (alimAnaEl) alimAnaEl.addEventListener('input', calculate);
   if (alimMfEl) alimMfEl.addEventListener('input', calculate);
   if (komEl) komEl.addEventListener('input', calculate);
+  if (ekDestekTlEl) ekDestekTlEl.addEventListener('input', calculate);
+  if (qtyEl) {
+    qtyEl.addEventListener('input', () => {
+      if (ekDestekAdetEl && ekDestekAdetEl.dataset.manualEdited !== '1') {
+        ekDestekAdetEl.value = qtyEl.value || '';
+      }
+      calculate();
+    });
+  }
+  if (ekDestekAdetEl) {
+    ekDestekAdetEl.addEventListener('input', () => {
+      ekDestekAdetEl.dataset.manualEdited = ekDestekAdetEl.value.trim() !== '' ? '1' : '0';
+      calculate();
+    });
+  }
   if (intEl) intEl.addEventListener('input', onManualPriceInput);
   if (decEl) decEl.addEventListener('input', onManualPriceInput);
 
@@ -3213,6 +3346,17 @@ window.resetNewOfferForm = function(prefix = 'ph', shouldFocus = false) {
   if (mfEl) mfEl.value = '0';
   const komEl = document.getElementById(isAdminPrefix ? 'adminOfferKomisyonOrani' : 'offerKomisyonOrani');
   if (komEl) komEl.value = '0';
+  const ekTlEl = document.getElementById(isAdminPrefix ? 'adminOfferEkDestekTl' : 'offerEkDestekTl');
+  if (ekTlEl) ekTlEl.value = '';
+  const ekAdetEl = document.getElementById(isAdminPrefix ? 'adminOfferEkDestekAdet' : 'offerEkDestekAdet');
+  if (ekAdetEl) {
+    ekAdetEl.value = '';
+    ekAdetEl.dataset.manualEdited = '0';
+  }
+  const ekBoxEl = document.getElementById(isAdminPrefix ? 'adminEkDestekBazBox' : 'phEkDestekBazBox');
+  if (ekBoxEl) ekBoxEl.style.display = 'none';
+  const ekPerBoxEl = document.getElementById(isAdminPrefix ? 'adminEkDestekPerBoxInfo' : 'phEkDestekPerBoxInfo');
+  if (ekPerBoxEl) ekPerBoxEl.innerText = '-';
 
   const calcBox = document.getElementById(isAdminPrefix ? 'adminOfferCalcBox' : 'offerCalcBox');
   if (calcBox) calcBox.style.display = 'none';
@@ -4390,7 +4534,10 @@ function renderMyOffers(filterQuery = '') {
 
       const depoStr = Number(o.depoPrice || 0).toFixed(2);
       const saleStr = Number(o.salePrice || 0).toFixed(2);
-      const baremRuleStr = o.discountRule ? `<div style="font-size: 11px; color: #7e8299; margin-top: 2px;">${escapeHtml(o.discountRule)}</div>` : '';
+      const hasSupportBadge = (Number(o.ekDestekTl) > 0) || String(o.discountRule || '').includes('Firma Desteği');
+    const baremRuleStr = o.discountRule
+      ? `<div style="font-size: 11px; color: ${hasSupportBadge ? '#0369a1' : '#7e8299'}; font-weight: ${hasSupportBadge ? '700' : '400'}; margin-top: 2px;">${escapeHtml(o.discountRule)}</div>`
+      : '';
 
       const ozelBadge = (o.hedef === 1) ? '<div style="font-size: 11px; color: #e11d48; margin-top: 2px;">🎯 Özel Teklif</div>' : '';
       const scaleBadge = o.isProportionallyScaled ? '<span class="badge" style="background: #e0f2fe; color: #0284c7; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 4px;">⚡ Orantılandı</span>' : '';

@@ -648,6 +648,8 @@ const server = http.createServer(async (req, res) => {
         discountRule: body.discountRule,
         alimSarti: body.alimSarti,
         komisyonOrani: body.komisyonOrani,
+        ekDestekTl: body.ekDestekTl,
+        ekDestekAdet: body.ekDestekAdet,
         baremler: body.baremler,
         hedef: body.hedef,
         hedefEczaneler: body.hedefEczaneler,

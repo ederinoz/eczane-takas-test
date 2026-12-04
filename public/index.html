@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Eczane Takas BI & Üye Portalı</title>
-  <link rel="stylesheet" href="style.css?v=20261203_2">
+  <link rel="stylesheet" href="style.css?v=20261204_1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1873,12 +1873,39 @@
                 </div>
               </div>
 
-              <!-- Komisyon Oranı (20-30-40 gibi) * -->
-              <div class="form-group" style="margin-bottom: 18px;">
-                <label style="display: block; font-size: 13px; font-weight: 600; color: #3f4254; margin-bottom: 8px;">
-                  Komisyon Oranı (20-30-40 gibi) <span style="color: #f1416c;">*</span>
-                </label>
-                <input type="number" step="0.5" min="0" max="100" id="adminOfferKomisyonOrani" value="0" placeholder="0" class="form-control et-input" style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid #e4e6ef; font-size: 13px;">
+              <!-- İskonto (%) ve Ek Nakit / Firma Desteği (TL) Yan Yana -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label style="display: block; font-size: 13px; font-weight: 600; color: #3f4254; margin-bottom: 8px;">
+                    İskonto / Komisyon (%)
+                  </label>
+                  <input type="number" step="0.5" min="0" max="100" id="adminOfferKomisyonOrani" value="0" placeholder="0" class="form-control et-input" style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid #e4e6ef; font-size: 13px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label style="display: block; font-size: 13px; font-weight: 700; color: #047857; margin-bottom: 8px;">
+                    💵 Ek Firma / Depo Desteği (TL)
+                  </label>
+                  <div style="position: relative; display: flex; align-items: center;">
+                    <span style="position: absolute; left: 11px; font-weight: 800; color: #047857; font-size: 13px; pointer-events: none;">₺</span>
+                    <input type="number" step="0.01" min="0" id="adminOfferEkDestekTl" value="" placeholder="Örn: 2000" class="form-control et-input" style="width: 100%; padding: 10px 12px 10px 26px; border-radius: 6px; border: 1px solid #a7f3d0; background: #f0fdf4; font-size: 13px; font-weight: 700; color: #065f46;">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Destek Alınan Toplam Kutu Alanı (TL Destek girildiğinde otomatik açılır) -->
+              <div id="adminEkDestekBazBox" style="display: none; margin-bottom: 18px; padding: 10px 12px; background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 8px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                  <label for="adminOfferEkDestekAdet" style="font-size: 12px; font-weight: 700; color: #065f46; margin: 0;">
+                    📦 Destek Alınan Toplam Kutu:
+                  </label>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <input type="number" min="1" step="1" id="adminOfferEkDestekAdet" placeholder="Kutu Adedi" class="form-control et-input" style="width: 105px; padding: 6px 10px; border-radius: 6px; border: 1px solid #34d399; background: #ffffff; font-size: 13px; font-weight: 800; text-align: center; color: #064e3b;">
+                    <span id="adminEkDestekPerBoxInfo" style="font-size: 11.5px; font-weight: 800; background: #059669; color: #ffffff; padding: 4px 8px; border-radius: 6px; white-space: nowrap;">-</span>
+                  </div>
+                </div>
+                <div style="margin-top: 5px; font-size: 11px; color: #047857; font-weight: 500;">
+                  💡 Teklif adediniz otomatik alınır; kendinize mal ayırdıysanız firmacıdan aldığınız toplam kutuyu (örn: 100) yazabilirsiniz.
+                </div>
               </div>
 
               <!-- Teklif Fiyatı [ 00 ] . [ 00 ] -->
@@ -2821,12 +2848,39 @@
                 </div>
               </div>
 
-              <!-- Komisyon Oranı (20-30-40 gibi) * -->
-              <div class="form-group" style="margin-bottom: 18px;">
-                <label style="display: block; font-size: 13px; font-weight: 600; color: #3f4254; margin-bottom: 8px;">
-                  Komisyon Oranı (20-30-40 gibi) <span style="color: #f1416c;">*</span>
-                </label>
-                <input type="number" step="0.5" min="0" max="100" id="offerKomisyonOrani" value="0" placeholder="0" class="form-control et-input" style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid #e4e6ef; font-size: 13px;">
+              <!-- İskonto (%) ve Ek Nakit / Firma Desteği (TL) Yan Yana -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label style="display: block; font-size: 13px; font-weight: 600; color: #3f4254; margin-bottom: 8px;">
+                    İskonto / Komisyon (%)
+                  </label>
+                  <input type="number" step="0.5" min="0" max="100" id="offerKomisyonOrani" value="0" placeholder="0" class="form-control et-input" style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid #e4e6ef; font-size: 13px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label style="display: block; font-size: 13px; font-weight: 700; color: #047857; margin-bottom: 8px;">
+                    💵 Ek Firma / Depo Desteği (TL)
+                  </label>
+                  <div style="position: relative; display: flex; align-items: center;">
+                    <span style="position: absolute; left: 11px; font-weight: 800; color: #047857; font-size: 13px; pointer-events: none;">₺</span>
+                    <input type="number" step="0.01" min="0" id="offerEkDestekTl" value="" placeholder="Örn: 2000" class="form-control et-input" style="width: 100%; padding: 10px 12px 10px 26px; border-radius: 6px; border: 1px solid #a7f3d0; background: #f0fdf4; font-size: 13px; font-weight: 700; color: #065f46;">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Destek Alınan Toplam Kutu Alanı (TL Destek girildiğinde otomatik açılır) -->
+              <div id="phEkDestekBazBox" style="display: none; margin-bottom: 18px; padding: 10px 12px; background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 8px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                  <label for="offerEkDestekAdet" style="font-size: 12px; font-weight: 700; color: #065f46; margin: 0;">
+                    📦 Destek Alınan Toplam Kutu:
+                  </label>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <input type="number" min="1" step="1" id="offerEkDestekAdet" placeholder="Kutu Adedi" class="form-control et-input" style="width: 105px; padding: 6px 10px; border-radius: 6px; border: 1px solid #34d399; background: #ffffff; font-size: 13px; font-weight: 800; text-align: center; color: #064e3b;">
+                    <span id="phEkDestekPerBoxInfo" style="font-size: 11.5px; font-weight: 800; background: #059669; color: #ffffff; padding: 4px 8px; border-radius: 6px; white-space: nowrap;">-</span>
+                  </div>
+                </div>
+                <div style="margin-top: 5px; font-size: 11px; color: #047857; font-weight: 500;">
+                  💡 Teklif adediniz otomatik alınır; kendinize mal ayırdıysanız firmacıdan aldığınız toplam kutuyu (örn: 100) yazabilirsiniz.
+                </div>
               </div>
 
               <!-- Teklif Fiyatı [ 00 ] . [ 00 ] -->
@@ -4375,6 +4429,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261203_2"></script>
+  <script src="app.js?v=20261204_1"></script>
 </body>
 </html>

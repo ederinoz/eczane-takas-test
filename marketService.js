@@ -174,7 +174,16 @@ function getActiveOffers(user = null) {
 /**
  * Yeni Teklif Oluştur (Eczanenin Pazar Yerine Teklif Açması)
  */
-function createOffer({ pharmacyName, createdByAdmin, createdByAdminPharmacy, product, quantity, minAlim, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, hedef, hedefEczaneler, hedefKotalar, note, targetQuantity, baremler, sourceType }) {
+function formatSupportTlNode(val) {
+  const num = Number(val) || 0;
+  const isWhole = Math.abs(num - Math.round(num)) < 0.001;
+  return num.toLocaleString('tr-TR', {
+    minimumFractionDigits: isWhole ? 0 : 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function createOffer({ pharmacyName, createdByAdmin, createdByAdminPharmacy, product, quantity, minAlim, expiry, depoPrice, salePrice, discountRule, alimSarti, komisyonOrani, ekDestekTl, ekDestekAdet, hedef, hedefEczaneler, hedefKotalar, note, targetQuantity, baremler, sourceType }) {
   if (!pharmacyName || !product || !quantity || !salePrice) {
     throw new Error('Eczane adı, ürün, adet ve satış fiyatı zorunludur');
   }
@@ -189,15 +198,19 @@ function createOffer({ pharmacyName, createdByAdmin, createdByAdminPharmacy, pro
   }
   const newId = String(maxId + 1);
 
-  let ruleText = discountRule || '';
+  const parsedKom = parseFloat(komisyonOrani) || 0;
+  const parsedSupportTl = Math.max(0, parseFloat(ekDestekTl) || 0);
+  const ruleParts = [];
   if (alimSarti) {
-    ruleText = `(${alimSarti.replace(/[()]/g, '')})`;
-    if (komisyonOrani && parseFloat(komisyonOrani) > 0) {
-      ruleText += ` - %${komisyonOrani} İsk.`;
-    }
-  } else if (komisyonOrani && parseFloat(komisyonOrani) > 0) {
-    ruleText = `%${komisyonOrani} İskonto`;
+    ruleParts.push(`(${String(alimSarti).replace(/[()]/g, '')})`);
   }
+  if (parsedKom > 0) {
+    ruleParts.push(alimSarti ? `%${parsedKom} İsk.` : `%${parsedKom} İskonto`);
+  }
+  if (parsedSupportTl > 0) {
+    ruleParts.push(`₺${formatSupportTlNode(parsedSupportTl)} Firma Desteği`);
+  }
+  const ruleText = ruleParts.length > 0 ? ruleParts.join(' - ') : (discountRule || '');
 
   const isOzel = parseInt(hedef, 10) === 1;
   const cleanCreator = String(pharmacyName).replace(/\s*\(Admin\)\s*/i, '').trim();
@@ -260,14 +273,18 @@ function createOffer({ pharmacyName, createdByAdmin, createdByAdminPharmacy, pro
     depoPrice: parseFloat(depoPrice) || (parseFloat(salePrice) * 1.2),
     salePrice: parseFloat(salePrice),
     alimSarti: alimSarti || '',
-    komisyonOrani: parseFloat(komisyonOrani) || 0,
+    komisyonOrani: parsedKom,
+    ekDestekTl: parsedSupportTl,
+    ekDestekAdet: parsedSupportTl > 0 ? (parseInt(ekDestekAdet, 10) || finalQty) : 0,
     baremler: Array.isArray(baremler) ? baremler : [],
     hedef: isOzel ? 1 : 0,
     hedefEczaneler: isOzel ? eczanelerList : [],
     hedefKotalar: (isOzel && quotaSum > 0) ? cleanKotalar : {},
     kullanilanKotalar: {},
     note: (note || '').trim(),
-    discountRule: ruleText ? (ruleText.startsWith('(') ? ruleText : `(${ruleText})`) : '',
+    discountRule: ruleText
+      ? ((ruleText.startsWith('(') || ruleText.includes('Firma Desteği')) ? ruleText : `(${ruleText})`)
+      : '',
     createdInNewPortal: true,
     date: new Date().toISOString().split('T')[0],
     createdAt: Date.now()
