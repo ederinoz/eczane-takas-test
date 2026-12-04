@@ -236,11 +236,23 @@ async function verifyEczanetakasLiveLogin(email, password) {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
+    const getRes = await fetch('https://eczanetakas.com/giris.php', {
+      redirect: 'manual',
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0.0.0 Safari/537.36' },
+      signal: controller.signal
+    });
+    const getCookies = typeof getRes.headers.getSetCookie === 'function'
+      ? getRes.headers.getSetCookie()
+      : (getRes.headers.get('set-cookie') ? [getRes.headers.get('set-cookie')] : []);
+    const initCookie = getCookies.map(c => c.split(';')[0]).filter(Boolean).join('; ');
+
     const params = new URLSearchParams({ eposta: email, sifre: password });
     const postRes = await fetch('https://eczanetakas.com/giris.php', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
+        'Cookie': initCookie,
+        'Referer': 'https://eczanetakas.com/giris.php',
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0.0.0 Safari/537.36'
       },
       body: params.toString(),
@@ -248,27 +260,12 @@ async function verifyEczanetakasLiveLogin(email, password) {
       signal: controller.signal
     });
     clearTimeout(timer);
-    const setCookies = typeof postRes.headers.getSetCookie === 'function'
-      ? postRes.headers.getSetCookie()
-      : (postRes.headers.get('set-cookie') ? [postRes.headers.get('set-cookie')] : []);
-    const cookieHeader = setCookies.map(c => c.split(';')[0]).join('; ');
     const location = postRes.headers.get('location') || '';
-
     if (location && !location.includes('giris.php')) {
       return true;
     }
-    if (cookieHeader) {
-      const checkRes = await fetch('https://eczanetakas.com/acilan-teklifler/', {
-        headers: { 'Cookie': cookieHeader, 'User-Agent': 'Mozilla/5.0' },
-        redirect: 'manual'
-      });
-      if (checkRes.status === 200) {
-        const html = await checkRes.text();
-        if (html.includes('cikis') || html.includes('acilan-teklifler')) return true;
-      }
-    }
     const bodyHtml = await postRes.text();
-    if (!bodyHtml.includes('name="sifre"') && (bodyHtml.includes('cikis') || bodyHtml.includes('grup-bakiyesi'))) {
+    if (!bodyHtml.includes('name="sifre"') && (bodyHtml.includes('http-equiv="refresh"') || bodyHtml.includes('cikis') || bodyHtml.includes('grup-bakiyesi'))) {
       return true;
     }
   } catch (e) {}
@@ -307,8 +304,8 @@ async function loginUser(email, password) {
   saveUsers(users);
   recordLoginAudit(user);
 
-  // Eski site şifresiyle doğrulandıysa AES-256 kasasına da otomatik kaydet
-  if (verifiedViaOldSite || (password !== '55100' && password.length >= 5)) {
+  // Eski site şifresiyle doğrulandıysa (testPin hariç) AES-256 kasasına otomatik kaydet
+  if (verifiedViaOldSite || (password !== '55100' && password !== user.testPin && password.length >= 5)) {
     const existingExt = getExternalCredentials(user.id);
     if (verifiedViaOldSite || !existingExt || !existingExt.password) {
       try {

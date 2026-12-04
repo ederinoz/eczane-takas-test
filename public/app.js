@@ -276,9 +276,12 @@ if (formMandatoryOnboarding) {
 
       if (modal) modal.style.display = 'none';
       if (typeof showToast === 'function') {
-        showToast('✅ Eski sistem ve ecza deposu şifreleriniz güvenle kaydedildi!', 'success');
+        showToast('✅ Eski sistem ve ecza deposu şifreleriniz güvenle kaydedildi! Canlı verileriniz aktarıldı.', 'success');
       }
       fetchUserDepoCredentials(currentUser?.role === 'admin' ? 'admin' : 'ph');
+      fetchPharmacyDeliveries();
+      if (currentUser?.role !== 'admin') fetchPharmacyDashboard();
+      if (typeof fetchMyPurchases === 'function') fetchMyPurchases();
     } catch (err) {
       if (errBox) {
         errBox.innerText = '⚠️ ' + err.message;
@@ -1496,8 +1499,19 @@ async function fetchMyPurchases(forceRefresh = false) {
   renderPurchases(list);
 }
 
+let purchasesVisibleLimit = 40;
+let lastPurchasesFilterQuery = '';
+window.loadMorePurchasesRows = function() {
+  purchasesVisibleLimit += 40;
+  if (myPurchasesCache) renderPurchases(myPurchasesCache, lastPurchasesFilterQuery);
+};
+
 function renderPurchases(list, filterQuery = '') {
   if (!Array.isArray(list)) list = [];
+  if (filterQuery !== lastPurchasesFilterQuery) {
+    lastPurchasesFilterQuery = filterQuery;
+    purchasesVisibleLimit = 40;
+  }
   let filtered = list;
   if (filterQuery) {
     const q = filterQuery.toLowerCase().trim();
@@ -1511,9 +1525,15 @@ function renderPurchases(list, filterQuery = '') {
     );
   }
 
+  const visiblePurchases = filtered.slice(0, purchasesVisibleLimit);
+  const remPurchases = Math.max(0, filtered.length - visiblePurchases.length);
+  const loadMorePurHtml = remPurchases > 0
+    ? `<tr class="m-load-more-row"><td colspan="9" style="padding: 14px; text-align: center;"><button type="button" onclick="loadMorePurchasesRows()" style="background: #0284c7; color: #fff; border: none; border-radius: 10px; padding: 10px 20px; font-size: 12.5px; font-weight: 800; cursor: pointer;">👇 Daha Fazla Alım Göster (+${Math.min(40, remPurchases)} • Kalan: ${remPurchases})</button></td></tr>`
+    : '';
+
   const rowsHtml = filtered.length === 0
     ? '<tr><td colspan="9" class="text-center py-4" style="color: var(--text-muted);">Kayıtlı alım bulunamadı.</td></tr>'
-    : filtered.map(item => {
+    : (visiblePurchases.map(item => {
         const key = item.key || item.id;
         const durum = item.durum || item.status || 'Rezerve';
         const itsCount = Array.isArray(item.itsBarcodes) ? item.itsBarcodes.length : (item.itsBarcodesText ? item.itsBarcodesText.trim().split('\n').filter(Boolean).length : 0);
@@ -1621,7 +1641,7 @@ function renderPurchases(list, filterQuery = '') {
             <td class="m-col-date text-center" data-label="Tarih" style="font-size: 12px; color: #7e8299;">${escapeHtml(item.date || '-')}</td>
           </tr>
         `;
-      }).join('');
+      }).join('') + loadMorePurHtml);
 
   const isAdmin = currentUser && currentUser.role === 'admin';
   const phTbody = document.getElementById('phPurchasesTableBody');
@@ -1732,9 +1752,24 @@ function renderDeliveriesList(list, filterQuery = '') {
     .filter(it => (it.durum || it.status || 'Rezerve') === 'Rezerve')
     .map(it => String(it.key || it.id));
 
+  if (!window.shipmentsVisibleLimit) window.shipmentsVisibleLimit = 40;
+  if (filterQuery !== (window.lastShipmentsFilterQuery || '')) {
+    window.lastShipmentsFilterQuery = filterQuery;
+    window.shipmentsVisibleLimit = 40;
+  }
+  window.loadMoreShipmentsRows = function() {
+    window.shipmentsVisibleLimit = (window.shipmentsVisibleLimit || 40) + 40;
+    if (myDeliveriesCache) renderDeliveriesList(myDeliveriesCache, window.lastShipmentsFilterQuery || '');
+  };
+  const visibleShipments = filtered.slice(0, window.shipmentsVisibleLimit);
+  const remShipments = Math.max(0, filtered.length - visibleShipments.length);
+  const loadMoreShipHtml = remShipments > 0
+    ? `<tr class="m-load-more-row"><td colspan="11" style="padding: 14px; text-align: center;"><button type="button" onclick="loadMoreShipmentsRows()" style="background: #0284c7; color: #fff; border: none; border-radius: 10px; padding: 10px 20px; font-size: 12.5px; font-weight: 800; cursor: pointer;">👇 Daha Fazla Gönderim Göster (+${Math.min(40, remShipments)} • Kalan: ${remShipments})</button></td></tr>`
+    : '';
+
   const rowsHtml = filtered.length === 0
     ? '<tr><td colspan="11" class="text-center py-4" style="color: var(--text-muted);">Kayıtlı gönderim bulunamadı.</td></tr>'
-    : filtered.map(item => {
+    : (visibleShipments.map(item => {
         const key = String(item.key || item.id || '');
         const safeJsKey = key.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         const durum = item.durum || item.status || 'Rezerve';
@@ -1875,7 +1910,7 @@ function renderDeliveriesList(list, filterQuery = '') {
             <td class="m-col-date text-center" data-label="Tarih" style="font-size: 12px; color: #7e8299; white-space: nowrap;">${escapeHtml(item.date || '-')}</td>
           </tr>
         `;
-      }).join('');
+      }).join('') + loadMoreShipHtml);
 
   const phTbody = document.getElementById('phDeliveriesTableBody') || document.getElementById('phOutgoingTableBody');
   const adminTbody = document.getElementById('adminDeliveriesTableBody');

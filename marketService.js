@@ -737,6 +737,7 @@ function checkAutoApprovePendingShipments() {
     queue.forEach(tx => {
       const isShipped = tx.durum === 'Gönderildi' || tx.status === 'Gönderildi';
       if (!isShipped) return;
+      if (tx.syncedFromLiveSite && !tx.shippedAt) return;
 
       const shippedTime = tx.shippedAt ? new Date(tx.shippedAt).getTime() : (tx.createdAt || (tx.date ? new Date(tx.date).getTime() : 0));
       if (!shippedTime) return;

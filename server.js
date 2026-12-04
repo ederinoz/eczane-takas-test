@@ -256,6 +256,10 @@ const server = http.createServer(async (req, res) => {
           externalEmail: extEmail,
           externalPassword: extPass
         });
+        try {
+          const { syncLiveUserPersonalTransactions } = require('./liveOfferService');
+          await syncLiveUserPersonalTransactions(session, true);
+        } catch (e) {}
       }
 
       const selUser = String(body.selcuk?.username || '').trim();
@@ -957,6 +961,10 @@ const server = http.createServer(async (req, res) => {
         externalEmail,
         externalPassword
       });
+      try {
+        const { syncLiveUserPersonalTransactions } = require('./liveOfferService');
+        await syncLiveUserPersonalTransactions(session, true);
+      } catch (e) {}
       return sendJson(200, resData);
     } catch (err) {
       return sendJson(400, { error: err.message });
@@ -1123,6 +1131,12 @@ const server = http.createServer(async (req, res) => {
   // 4. Kargo & Teslimat Takibi (Gelen ve Giden Paketler)
   if (req.method === 'GET' && pathname === '/api/pharmacy/deliveries') {
     const session = getSessionFromReq(req);
+    if (session) {
+      try {
+        const { syncLiveUserPersonalTransactions } = require('./liveOfferService');
+        await syncLiveUserPersonalTransactions(session, false);
+      } catch (e) {}
+    }
     const rawName = (session ? session.pharmacyName : 'Soğuksu Eczanesi');
     const deliveries = getPharmacyDeliveries(rawName);
     return sendJson(200, deliveries);
@@ -1132,6 +1146,10 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && pathname === '/api/pharmacy/my-purchases') {
     const session = getSessionFromReq(req);
     if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    try {
+      const { syncLiveUserPersonalTransactions } = require('./liveOfferService');
+      await syncLiveUserPersonalTransactions(session, false);
+    } catch (e) {}
 
     const rawName = (session.role === 'admin' && parsedUrl.searchParams.get('pharmacy'))
       ? parsedUrl.searchParams.get('pharmacy')
@@ -1191,6 +1209,10 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && pathname === '/api/pharmacy/my-deliveries') {
     const session = getSessionFromReq(req);
     if (!session) return sendJson(401, { error: 'Oturum açmanız gerekmektedir' });
+    try {
+      const { syncLiveUserPersonalTransactions } = require('./liveOfferService');
+      await syncLiveUserPersonalTransactions(session, false);
+    } catch (e) {}
 
     const rawName = (session.role === 'admin' && parsedUrl.searchParams.get('pharmacy'))
       ? parsedUrl.searchParams.get('pharmacy')
@@ -1249,6 +1271,12 @@ const server = http.createServer(async (req, res) => {
   // 4a-1. Eczane Özel: Alımlarım (Resmi Screenshot Tasarımı)
   if (req.method === 'GET' && pathname === '/api/pharmacy/purchases') {
     const session = getSessionFromReq(req);
+    if (session) {
+      try {
+        const { syncLiveUserPersonalTransactions } = require('./liveOfferService');
+        await syncLiveUserPersonalTransactions(session, false);
+      } catch (e) {}
+    }
     const rawName = (session && session.role === 'admin' && parsedUrl.searchParams.get('pharmacy'))
       ? parsedUrl.searchParams.get('pharmacy')
       : (session ? session.pharmacyName : 'Soğuksu Eczanesi');
@@ -1260,6 +1288,12 @@ const server = http.createServer(async (req, res) => {
   // 4b-1. Eczane Özel: Gönderimlerim (Resmi Screenshot Tasarımı)
   if (req.method === 'GET' && pathname === '/api/pharmacy/shipments') {
     const session = getSessionFromReq(req);
+    if (session) {
+      try {
+        const { syncLiveUserPersonalTransactions } = require('./liveOfferService');
+        await syncLiveUserPersonalTransactions(session, false);
+      } catch (e) {}
+    }
     const rawName = (session && session.role === 'admin' && parsedUrl.searchParams.get('pharmacy'))
       ? parsedUrl.searchParams.get('pharmacy')
       : (session ? session.pharmacyName : 'Soğuksu Eczanesi');
