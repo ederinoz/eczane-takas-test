@@ -515,33 +515,96 @@ document.querySelectorAll('.ph-nav-link').forEach(btn => {
 });
 
 // ==================== PAZAR YERİ (TEKLİF LİSTESİ) ====================
+let allMarketOffersMaster = [];
+let currentMarketSearchQuery = '';
+let marketVisibleLimit = 0;
+let lastMarketFingerprint = '';
+let lastLiveOfferSyncAt = 0;
+let marketSearchDebounceTimer = null;
+
+function getDefaultMarketBatchSize() {
+  return (typeof window !== 'undefined' && window.innerWidth <= 768) ? 30 : 80;
+}
+
+function filterOffersByQueryClient(list, rawQuery) {
+  if (!Array.isArray(list)) return [];
+  const q = String(rawQuery || '').toLocaleLowerCase('tr-TR').trim();
+  if (!q) return list;
+  return list.filter(o =>
+    String(o.product || '').toLocaleLowerCase('tr-TR').includes(q) ||
+    String(o.creatorPharmacy || '').toLocaleLowerCase('tr-TR').includes(q) ||
+    String(o.id || '').includes(q) ||
+    String(o.barcode || '').includes(q)
+  );
+}
+
+window.loadMoreMarketOffers = function() {
+  const step = getDefaultMarketBatchSize();
+  marketVisibleLimit = (marketVisibleLimit || step) + step;
+  renderMarketTables(currentMarketOffers, true);
+};
+
+window.handleMarketSearchInput = function(rawVal) {
+  const cleanQuery = String(rawVal || '').trim();
+  currentMarketSearchQuery = cleanQuery;
+  marketVisibleLimit = getDefaultMarketBatchSize();
+  if (allMarketOffersMaster.length > 0) {
+    currentMarketOffers = filterOffersByQueryClient(allMarketOffersMaster, currentMarketSearchQuery);
+    renderMarketTables(currentMarketOffers);
+  } else {
+    fetchMarketOffers(cleanQuery, false);
+  }
+};
+
 async function fetchMarketOffers(query = '', live = false) {
+  const cleanQuery = String(query || '').trim();
+  if (cleanQuery !== currentMarketSearchQuery) {
+    currentMarketSearchQuery = cleanQuery;
+    marketVisibleLimit = getDefaultMarketBatchSize();
+  }
+
+  // Sekmeye tıklandığında elde hazır veri varsa ekranı 0ms'de anında çiz; arka planda gereksiz çift çizimi önle
+  const isAdmin = currentUser && currentUser.role === 'admin';
+  const activeTbody = document.getElementById(isAdmin ? 'adminMarketTableBody' : 'phMarketTableBody');
+  const needsInitialPaint = !activeTbody || !activeTbody.querySelector('.m-card-row, .m-empty-row');
+  if (allMarketOffersMaster.length > 0 && needsInitialPaint) {
+    currentMarketOffers = filterOffersByQueryClient(allMarketOffersMaster, currentMarketSearchQuery);
+    renderMarketTables(currentMarketOffers);
+  }
+
+  // Çok sık canlı dış-site tarama isteklerini dizginle (20 sn kalkanı — yerel sunucu yenilemesini engellemez)
+  const effectiveLive = Boolean(live && (allMarketOffersMaster.length === 0 || (Date.now() - lastLiveOfferSyncAt >= 20000)));
+
   try {
     const adminLoader = document.getElementById('adminLiveLoader');
     const phLoader = document.getElementById('phLiveLoader');
-    const adminSpinner = document.getElementById('adminLiveSpinner');
-    const phSpinner = document.getElementById('phLiveSpinner');
 
-    if (live) {
-      if (adminLoader) adminLoader.style.display = 'block';
-      if (phLoader) phLoader.style.display = 'block';
+    if (effectiveLive) {
+      if (isAdmin && adminLoader) adminLoader.style.display = 'block';
+      if (!isAdmin && phLoader) phLoader.style.display = 'block';
     }
 
-    let url = query ? `/api/market/offers?q=${encodeURIComponent(query)}` : '/api/market/offers';
-    if (live) {
-      url += (url.includes('?') ? '&' : '?') + 'live=true';
-    }
-
+    const url = effectiveLive ? '/api/market/offers?live=true' : '/api/market/offers';
     const res = await fetch(url, { headers: authHeaders() });
     if (!res.ok) return;
     const data = await res.json();
-    currentMarketOffers = data.offers || [];
-    renderMarketTables(currentMarketOffers);
-    renderMyOffers();
+    if (effectiveLive) lastLiveOfferSyncAt = Date.now();
+
+    allMarketOffersMaster = Array.isArray(data.offers) ? data.offers : [];
+    currentMarketOffers = filterOffersByQueryClient(allMarketOffersMaster, currentMarketSearchQuery);
+
+    const fp = `${isAdmin ? 'A' : 'P'}:${currentUser ? currentUser.id : ''}:${currentMarketSearchQuery}:${allMarketOffersMaster.length}:` +
+      allMarketOffersMaster.slice(0, 80).map(o => `${o.id}_${o.kalan}_${o.salePrice}_${o.hedef || 0}_${JSON.stringify(o.kullanilanKotalar || {})}`).join('|');
+
+    if (fp !== lastMarketFingerprint || needsInitialPaint) {
+      lastMarketFingerprint = fp;
+      renderMarketTables(currentMarketOffers);
+      renderMyOffers();
+    }
     updateDashboardStats();
 
     const timeStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    const infoText = `Son Canlı Güncelleme: ${timeStr} (${currentMarketOffers.length} Aktif Teklif)`;
+    const infoText = `Son Canlı Güncelleme: ${timeStr} (${allMarketOffersMaster.length} Aktif Teklif)`;
     const adminSyncInfo = document.getElementById('adminMarketSyncInfo');
     const phSyncInfo = document.getElementById('phMarketSyncInfo');
     if (adminSyncInfo) adminSyncInfo.innerText = infoText;
@@ -778,40 +841,66 @@ function renderMarketTables(offers) {
     `;
   };
 
-  // 1. Eczane Görünümü
-  const phTbody = document.getElementById('phMarketTableBody');
-  if (phTbody) {
-    if (phTbody.closest('table')) phTbody.closest('table').classList.add('m-card-table', 'm-offers-table');
-    if (!sortedOffers || sortedOffers.length === 0) {
-      phTbody.innerHTML = '<tr class="m-empty-row"><td colspan="9" class="text-center py-4" style="color: #7e8299;">Aranan kriterde açık teklif bulunamadı.</td></tr>';
-    } else {
-      phTbody.innerHTML = sortedOffers.map(generateRowHtml).join('');
-    }
+  const batchSize = getDefaultMarketBatchSize();
+  if (!marketVisibleLimit || marketVisibleLimit < batchSize) {
+    marketVisibleLimit = batchSize;
   }
+  const visibleOffers = sortedOffers.slice(0, marketVisibleLimit);
+  const remainingCount = Math.max(0, sortedOffers.length - visibleOffers.length);
+  const loadMoreHtml = remainingCount > 0 ? `
+    <tr class="m-load-more-row">
+      <td colspan="9" style="padding: 16px 12px; text-align: center;">
+        <button type="button" onclick="loadMoreMarketOffers()" style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; border: none; border-radius: 10px; padding: 11px 22px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 8px rgba(2,132,199,0.25);">
+          👇 Daha Fazla Teklif Göster (+${Math.min(batchSize, remainingCount)} • Kalan: ${remainingCount})
+        </button>
+        <div style="font-size: 11.5px; color: #64748b; margin-top: 6px;">
+          Toplam <strong>${sortedOffers.length}</strong> aktif teklifin ilk <strong>${visibleOffers.length}</strong> tanesi listeleniyor. Arama kutusundan tüm teklifler içinde anında filtreleme yapabilirsiniz.
+        </div>
+      </td>
+    </tr>
+  ` : '';
 
-  // 2. Admin Görünümü
+  const phTbody = document.getElementById('phMarketTableBody');
   const adminTbody = document.getElementById('adminMarketTableBody');
-  if (adminTbody) {
-    if (adminTbody.closest('table')) adminTbody.closest('table').classList.add('m-card-table', 'm-offers-table');
-    if (!sortedOffers || sortedOffers.length === 0) {
-      adminTbody.innerHTML = '<tr class="m-empty-row"><td colspan="9" class="text-center py-4" style="color: #7e8299;">Açık teklif bulunamadı.</td></tr>';
-    } else {
-      adminTbody.innerHTML = sortedOffers.map(generateRowHtml).join('');
+
+  if (!isAdmin) {
+    if (adminTbody) adminTbody.innerHTML = '';
+    if (phTbody) {
+      if (phTbody.closest('table')) phTbody.closest('table').classList.add('m-card-table', 'm-offers-table');
+      if (!sortedOffers || sortedOffers.length === 0) {
+        phTbody.innerHTML = '<tr class="m-empty-row"><td colspan="9" class="text-center py-4" style="color: #7e8299;">Aranan kriterde açık teklif bulunamadı.</td></tr>';
+      } else {
+        phTbody.innerHTML = visibleOffers.map(generateRowHtml).join('') + loadMoreHtml;
+      }
+    }
+  } else {
+    if (phTbody) phTbody.innerHTML = '';
+    if (adminTbody) {
+      if (adminTbody.closest('table')) adminTbody.closest('table').classList.add('m-card-table', 'm-offers-table');
+      if (!sortedOffers || sortedOffers.length === 0) {
+        adminTbody.innerHTML = '<tr class="m-empty-row"><td colspan="9" class="text-center py-4" style="color: #7e8299;">Açık teklif bulunamadı.</td></tr>';
+      } else {
+        adminTbody.innerHTML = visibleOffers.map(generateRowHtml).join('') + loadMoreHtml;
+      }
     }
   }
 }
 
-// Arama Filtreleri
+// Arama Filtreleri (Anlık Yerel + Debounce Korumalı)
 const phMarketSearch = document.getElementById('phMarketSearch');
 if (phMarketSearch) {
   phMarketSearch.addEventListener('input', (e) => {
-    fetchMarketOffers(e.target.value.trim());
+    const val = e.target.value;
+    clearTimeout(marketSearchDebounceTimer);
+    marketSearchDebounceTimer = setTimeout(() => window.handleMarketSearchInput(val), 60);
   });
 }
 const adminMarketSearch = document.getElementById('adminMarketSearch');
 if (adminMarketSearch) {
   adminMarketSearch.addEventListener('input', (e) => {
-    fetchMarketOffers(e.target.value.trim());
+    const val = e.target.value;
+    clearTimeout(marketSearchDebounceTimer);
+    marketSearchDebounceTimer = setTimeout(() => window.handleMarketSearchInput(val), 60);
   });
 }
 
@@ -1534,15 +1623,21 @@ function renderPurchases(list, filterQuery = '') {
         `;
       }).join('');
 
+  const isAdmin = currentUser && currentUser.role === 'admin';
   const phTbody = document.getElementById('phPurchasesTableBody');
   const adminTbody = document.getElementById('adminPurchasesTableBody');
-  if (phTbody) {
-    if (phTbody.closest('table')) phTbody.closest('table').classList.add('m-card-table', 'm-tx-table');
-    phTbody.innerHTML = rowsHtml;
-  }
-  if (adminTbody) {
-    if (adminTbody.closest('table')) adminTbody.closest('table').classList.add('m-card-table', 'm-tx-table');
-    adminTbody.innerHTML = rowsHtml;
+  if (!isAdmin) {
+    if (adminTbody) adminTbody.innerHTML = '';
+    if (phTbody) {
+      if (phTbody.closest('table')) phTbody.closest('table').classList.add('m-card-table', 'm-tx-table');
+      phTbody.innerHTML = rowsHtml;
+    }
+  } else {
+    if (phTbody) phTbody.innerHTML = '';
+    if (adminTbody) {
+      if (adminTbody.closest('table')) adminTbody.closest('table').classList.add('m-card-table', 'm-tx-table');
+      adminTbody.innerHTML = rowsHtml;
+    }
   }
 }
 
@@ -1784,13 +1879,19 @@ function renderDeliveriesList(list, filterQuery = '') {
 
   const phTbody = document.getElementById('phDeliveriesTableBody') || document.getElementById('phOutgoingTableBody');
   const adminTbody = document.getElementById('adminDeliveriesTableBody');
-  if (phTbody) {
-    if (phTbody.closest('table')) phTbody.closest('table').classList.add('m-card-table', 'm-shipments-table');
-    phTbody.innerHTML = rowsHtml;
-  }
-  if (adminTbody) {
-    if (adminTbody.closest('table')) adminTbody.closest('table').classList.add('m-card-table', 'm-shipments-table');
-    adminTbody.innerHTML = rowsHtml;
+  const isAdmin = currentUser && currentUser.role === 'admin';
+  if (!isAdmin) {
+    if (adminTbody) adminTbody.innerHTML = '';
+    if (phTbody) {
+      if (phTbody.closest('table')) phTbody.closest('table').classList.add('m-card-table', 'm-shipments-table');
+      phTbody.innerHTML = rowsHtml;
+    }
+  } else {
+    if (phTbody) phTbody.innerHTML = '';
+    if (adminTbody) {
+      if (adminTbody.closest('table')) adminTbody.closest('table').classList.add('m-card-table', 'm-shipments-table');
+      adminTbody.innerHTML = rowsHtml;
+    }
   }
 
   updateBulkShipmentUI();
@@ -5069,29 +5170,38 @@ function renderMyOffers(filterQuery = '') {
   const activeOffers = myOffers.filter(o => !(o.durum === 'PASİF' || (o.kalan === 0 && o.durum !== 'AKTİF')));
   const closedOffers = myOffers.filter(o => (o.durum === 'PASİF' || (o.kalan === 0 && o.durum !== 'AKTİF')));
 
-  // 1. Açık Teklifler (En Yukarıda)
+  const activeRowsHtml = renderRows(activeOffers, true);
+  const closedRowsHtml = renderRows(closedOffers, false);
+
+  // 1. Açık Teklifler & 2. Kapanan Teklifler (Sadece aktif rolün tablosunu çiz, gizli DOM şişmesini önle)
   const adminActiveTbody = document.getElementById('adminMyOffersActiveTableBody');
   const phActiveTbody = document.getElementById('phMyOffersActiveTableBody');
-  if (adminActiveTbody) {
-    if (adminActiveTbody.closest('table')) adminActiveTbody.closest('table').classList.add('m-card-table', 'm-myoffers-table');
-    adminActiveTbody.innerHTML = renderRows(activeOffers, true);
-  }
-  if (phActiveTbody) {
-    if (phActiveTbody.closest('table')) phActiveTbody.closest('table').classList.add('m-card-table', 'm-myoffers-table');
-    phActiveTbody.innerHTML = renderRows(activeOffers, true);
-  }
-
-  // 2. Kapanan / Sonlandırılan Teklifler (Sayfanın Aşağısında)
   const adminClosedTbody = document.getElementById('adminMyOffersClosedTableBody');
   const phClosedTbody = document.getElementById('phMyOffersClosedTableBody');
-  if (adminClosedTbody) adminClosedTbody.innerHTML = renderRows(closedOffers, false);
-  if (phClosedTbody) phClosedTbody.innerHTML = renderRows(closedOffers, false);
-
-  // Geriye dönük uyumluluk için eski tbody
   const adminTbody = document.getElementById('adminMyOffersTableBody');
   const phTbody = document.getElementById('phMyOffersTableBody');
-  if (adminTbody) adminTbody.innerHTML = renderRows(myOffers, true);
-  if (phTbody) phTbody.innerHTML = renderRows(myOffers, true);
+
+  if (isAdmin) {
+    if (phActiveTbody) phActiveTbody.innerHTML = '';
+    if (phClosedTbody) phClosedTbody.innerHTML = '';
+    if (phTbody) phTbody.innerHTML = '';
+    if (adminActiveTbody) {
+      if (adminActiveTbody.closest('table')) adminActiveTbody.closest('table').classList.add('m-card-table', 'm-myoffers-table');
+      adminActiveTbody.innerHTML = activeRowsHtml;
+    }
+    if (adminClosedTbody) adminClosedTbody.innerHTML = closedRowsHtml;
+    if (adminTbody) adminTbody.innerHTML = renderRows(myOffers, true);
+  } else {
+    if (adminActiveTbody) adminActiveTbody.innerHTML = '';
+    if (adminClosedTbody) adminClosedTbody.innerHTML = '';
+    if (adminTbody) adminTbody.innerHTML = '';
+    if (phActiveTbody) {
+      if (phActiveTbody.closest('table')) phActiveTbody.closest('table').classList.add('m-card-table', 'm-myoffers-table');
+      phActiveTbody.innerHTML = activeRowsHtml;
+    }
+    if (phClosedTbody) phClosedTbody.innerHTML = closedRowsHtml;
+    if (phTbody) phTbody.innerHTML = renderRows(myOffers, true);
+  }
 
   // Açık Teklif Rozetleri
   const adminBadge = document.getElementById('adminActiveOffersCountBadge');
@@ -5511,10 +5621,17 @@ function renderMovementsTable(list) {
     }).join('');
   };
 
+  const isAdmin = currentUser && currentUser.role === 'admin';
   const adminTbody = document.getElementById('adminMovementsTableBody');
   const phTbody = document.getElementById('phMovementsTableBody');
-  if (adminTbody) adminTbody.innerHTML = renderRows(list);
-  if (phTbody) phTbody.innerHTML = renderRows(list);
+  const rowsMarkup = renderRows(list);
+  if (isAdmin) {
+    if (phTbody) phTbody.innerHTML = '';
+    if (adminTbody) adminTbody.innerHTML = rowsMarkup;
+  } else {
+    if (adminTbody) adminTbody.innerHTML = '';
+    if (phTbody) phTbody.innerHTML = rowsMarkup;
+  }
 }
 
 // Hesap Hareketleri Filtresi

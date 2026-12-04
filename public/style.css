@@ -2394,21 +2394,23 @@ tr.special-offer-row-me {
     border: none !important;
   }
 
-  /* Mobil İlaç / İşlem Kartı Gövdesi */
+  /* Mobil İlaç / İşlem Kartı Gövdesi (iOS Safari WebKit GPU bellek dostu) */
   table.m-card-table tr.m-card-row {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 8px 10px !important;
     background: var(--card-bg) !important;
     border: 1px solid #dbe3ee !important;
-    border-radius: 16px !important;
-    padding: 14px !important;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+    border-radius: 14px !important;
+    padding: 13px !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
     position: relative;
+    content-visibility: auto;
+    contain-intrinsic-size: 0 185px;
   }
   [data-theme="dark"] table.m-card-table tr.m-card-row {
     border-color: #223050 !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
   }
 
   table.m-card-table tr.m-card-row.special-offer-row-me {
@@ -2522,7 +2524,7 @@ tr.special-offer-row-me {
     border-radius: 9px !important;
   }
 
-  /* 6. SABİT ALT MOBİL UYGULAMA BARI (5 SEKMELİ NATIVE BOTTOM TAB BAR) */
+  /* 6. SABİT ALT MOBİL UYGULAMA BARI (5 SEKMELİ NATIVE BOTTOM TAB BAR — iOS Safari Jetsam Korumalı) */
   .mobile-bottom-app-nav.is-auth-ready {
     display: grid !important;
     grid-template-columns: repeat(5, 1fr);
@@ -2532,17 +2534,15 @@ tr.special-offer-row-me {
     right: 0;
     bottom: 0;
     z-index: 95;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: #ffffff;
     border-top: 1px solid #dbe3ee;
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)) 4px;
-    box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.1);
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
   }
   [data-theme="dark"] .mobile-bottom-app-nav.is-auth-ready {
-    background: rgba(15, 23, 42, 0.96);
+    background: #0f172a;
     border-top-color: #223050;
-    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.4);
   }
 
   .m-nav-item {
